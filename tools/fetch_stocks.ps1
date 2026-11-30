@@ -45,9 +45,9 @@ $CO = @(
   @{ id='yny';    code='sz002428'; name='云南锗业';  v=@('germanium','gallium','indium') },
   @{ id='btgf';   code='sh600456'; name='宝钛股份';  v=@('titanium-sponge') },
   @{ id='lbjt';   code='sz002601'; name='龙佰集团';  v=@('titanium-sponge') },
-  @{ id='zgt';    code='sz002057'; name='中钢天源';  v=@('mn-si','electrolytic-manganese') },
-  @{ id='xtdh';   code='sz002125'; name='湘潭电化';  v=@('electrolytic-manganese') },
-  @{ id='hsgy';   code='sh603260'; name='合盛硅业';  v=@('silicon-metal','ferrosilicon') },
+  @{ id='zgt';    code='sz002057'; name='中钢天源';  v=@('mn-si','electrolytic-mn') },
+  @{ id='xtdh';   code='sz002125'; name='湘潭电化';  v=@('electrolytic-mn') },
+  @{ id='hsgy';   code='sh603260'; name='合盛硅业';  v=@('industrial-silicon','silicon-metal','ferrosilicon') },
   @{ id='egds';   code='sh600295'; name='鄂尔多斯';  v=@('ferrosilicon','mn-si') },
   @{ id='zwgx';   code='sz000657'; name='中钨高新';  v=@('tungsten-conc','apt') },
   @{ id='xmwy';   code='sh600549'; name='厦门钨业';  v=@('tungsten-conc','apt') },
@@ -65,7 +65,12 @@ $CO = @(
   @{ id='jlky';   code='sz000655'; name='金岭矿业';  v=@('iron-ore') },
   @{ id='twgf';   code='sh600438'; name='通威股份';  v=@('polysilicon') },
   @{ id='dqny';   code='sh688303'; name='大全能源';  v=@('polysilicon') },
-  @{ id='tbdg';   code='sh600089'; name='特变电工';  v=@('polysilicon') }
+  @{ id='tbdg';   code='sh600089'; name='特变电工';  v=@('polysilicon') },
+  @{ id='bwmy';   code='sz002182'; name='宝武镁业';  v=@('magnesium') },
+  @{ id='zghq';   code='hk01378';  name='中国宏桥';  v=@('al','lme-al') },
+  @{ id='wku';    code='hk01208';  name='五矿资源';  v=@('cu','lme-cu') },
+  @{ id='zjhk';   code='hk02899';  name='紫金矿业H'; v=@('au','cu') },
+  @{ id='zjhkg';  code='hk01818';  name='招金矿业';  v=@('au') }
 )
 
 $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
