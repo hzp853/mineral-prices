@@ -179,6 +179,59 @@
     });
   }
 
+  /* 上市公司行情（可选；取不到就不显示这块，不影响主流程） */
+  function loadStocks() {
+    return fetch('data/stocks.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('stocks ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      D.stocks = j;
+    }).catch(function () {
+      if (window.__MINE_BUNDLE__ && window.__MINE_BUNDLE__.stocks) {
+        D.stocks = window.__MINE_BUNDLE__.stocks;
+      }
+    });
+  }
+
+  /* 品种 -> 公司列表（保持 stocks.json 里的登记顺序，头部龙头在前） */
+  function companiesOf(vid) {
+    if (!D.stocks || !D.stocks.companies) return [];
+    return D.stocks.companies.filter(function (c) {
+      return c.varieties && c.varieties.indexOf(vid) >= 0;
+    });
+  }
+
+  function mktLabel(c) { return c.market === 'HK' ? '港股' : 'A股'; }
+
+  function stocksCard(v) {
+    var list = companiesOf(v.id);
+    if (!list.length) return '';
+    var stamp = D.stocks.generatedAt ? D.stocks.generatedAt.replace('T', ' ').slice(0, 16) : '—';
+    var rows = list.map(function (c) {
+      var cls = trendCls(c.changePct);
+      return '<tr>' +
+        '<td data-label="公司">' + esc(c.name) +
+        ' <span class="muted" style="font-size:11px">' + mktLabel(c) + '</span></td>' +
+        '<td data-label="代码" class="muted">' + esc(c.code.replace(/^(sh|sz|hk)/, '')) + '</td>' +
+        '<td data-label="最新价">' + fmtNum(c.price, '') +
+          ' <span class="price-unit">' + (c.currency === 'HKD' ? '港元' : '元') + '</span></td>' +
+        '<td data-label="涨跌" class="' + cls + '">' + (c.change == null ? '—' : fmtSigned(c.change, '')) + '</td>' +
+        '<td data-label="涨跌幅" class="' + cls + '">' +
+          (c.changePct == null ? '—' : (arrow(c.changePct) ? arrow(c.changePct) + ' ' : '') + fmtPct(c.changePct)) + '</td>' +
+        '</tr>';
+    }).join('');
+    return '<div class="card" style="overflow:hidden">' +
+      '<div class="toolbar" style="padding:14px 14px 0;margin-bottom:10px">' +
+      '<strong style="font-size:13px">相关上市公司</strong>' +
+      '<span class="gap-note">共 ' + list.length + ' 家 · 行情 ' + esc(stamp) + '</span>' +
+      '<span class="spacer"></span>' +
+      '<span class="gap-note">股价来自新浪财经，与矿价不同源、不同口径</span>' +
+      '</div>' +
+      '<div class="table-wrap"><table class="data stack"><thead><tr>' +
+      '<th>公司</th><th>代码</th><th>最新价</th><th>涨跌</th><th>涨跌幅</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+  }
+
   /* 日内分时索引（可选；取不到就当作没有分时功能，不影响主流程） */
   var intradayIndex = null;
   var intradayCache = {};
@@ -745,6 +798,9 @@
     } else {
       h += '<div class="card"><div class="empty">所选区间内数据点不足，无法统计</div></div>';
     }
+
+    /* --- 相关上市公司（有 stocks.json 才显示） --- */
+    h += stocksCard(v);
 
     /* --- 日内分时（仅当该序列有分钟数据时出现） --- */
     var ivMeta = intradayIndex && intradayIndex.series && intradayIndex.series[sid];
@@ -1459,6 +1515,8 @@
     loadData().then(function () {
       buildMaps();
       updateChrome();
+      return loadStocks();
+    }).then(function () {
       return loadIntradayIndex();
     }).then(function () {
       route();

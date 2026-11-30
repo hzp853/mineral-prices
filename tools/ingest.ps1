@@ -820,10 +820,17 @@ Write-JsonFile (Join-Path $DataDir 'series.json') $seriesNew
     series = (ConvertTo-Json -InputObject $seriesNew -Depth 12)
     catalog = (ConvertTo-Json -InputObject $catalog -Depth 12)
   }
+  $keys = @('meta', 'categories', 'varieties', 'sources', 'series', 'catalog')
+  # 上市公司行情（可选；fetch_stocks.ps1 生成，file:// 下也一并打包）
+  $stocksPath = Join-Path $DataDir 'stocks.json'
+  if (Test-Path $stocksPath) {
+    $stocksObj = [System.IO.File]::ReadAllText($stocksPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $parts['stocks'] = (ConvertTo-Json -InputObject $stocksObj -Depth 12)
+    $keys += 'stocks'
+  }
   $sb = New-Object System.Text.StringBuilder
   [void]$sb.AppendLine('/* 自动生成：file:// 打开时的后备数据源。请勿手工编辑。 */')
   [void]$sb.AppendLine('window.__MINE_BUNDLE__ = {')
-  $keys = @('meta', 'categories', 'varieties', 'sources', 'series', 'catalog')
   for ($i = 0; $i -lt $keys.Count; $i++) {
     $k = $keys[$i]
     $comma = if ($i -lt $keys.Count - 1) { ',' } else { '' }

@@ -38,6 +38,15 @@ jobs:
         shell: pwsh
         run: ./tools/update_data.ps1 -Days 3
 
+      - name: 抓取上市公司股价（新浪财经，54 家）
+        shell: pwsh
+        run: |
+          if (Test-Path ./tools/fetch_stocks.ps1) {
+            ./tools/fetch_stocks.ps1 -Quiet
+          } else {
+            Write-Host "没有 fetch_stocks.ps1，跳过"
+          }
+
       - name: 抓取多源行情（新浪 8 + 中国有色网 12 + 科矿网 3 + LME 6）
         shell: pwsh
         run: |
