@@ -1,4 +1,4 @@
-<#
+﻿<#
 用途：为「矿产品价格中枢」示例站点生成 6 个数据文件（meta/categories/varieties/sources/series/catalog）
      以及 file:// 双击打开时使用的后备数据包 bundle.js（浏览器在 file:// 下无法 fetch 本地 JSON）。
 输入：本脚本内定义的品种与序列配置（示例数据，量级参考现实行情，非真实报价）。

@@ -1,4 +1,4 @@
-<#
+﻿<#
   ingest.ps1 —— 多源真实数据装配
   1) 上期所/上金所 8 条官方序列：保留 update_data.ps1 的成果（不重抓）
   2) 新浪期货日线：其余国内期货品种，回补约一年历史
@@ -12,7 +12,8 @@ param(
   [switch]$DryRun,
   [switch]$Quiet,
   [int]$HistoryDays = 380,
-  [int]$KekuangIssues = 60
+  [int]$KekuangIssues = 60,
+  [int]$CnmnPages = 2   # 中国有色网历史回扫页数（每页约 5 个交易日；0=只抓当日）
 )
 
 # 在 Linux / .NET Core 上启用 GBK 等代码页（GitHub Actions 的 ubuntu 环境需要）
@@ -243,6 +244,70 @@ function Get-PpiList($id, $name) {
   return @{ points = $pl; latest = $newest; raw = $seen; url = "https://www.100ppi.com/data/dlist-14--$id-1.html" }
 }
 
+function Get-CnmnArticle($id) {
+  # 抓单篇「上海金属现货报价（小金属）」：返回日期 + 名称->中间值
+  $artUrl = 'https://www.cnmn.com.cn/ShowNews1.aspx?id=' + $id
+  $ah = Get-WebText $artUrl 'UTF8'
+  $plain = Get-PlainText $ah
+  $dm = [regex]::Match($plain, '(20\d{2})[-年/](\d{1,2})[-月/](\d{1,2})')
+  $date = if ($dm.Success) { '{0:d4}-{1:d2}-{2:d2}' -f [int]$dm.Groups[1].Value, [int]$dm.Groups[2].Value, [int]$dm.Groups[3].Value } else { $null }
+  $rows = @{}
+  foreach ($row in [regex]::Matches($ah, '(?is)<tr[^>]*>(.*?)</tr>')) {
+    $cells = @([regex]::Matches($row.Groups[1].Value, '(?is)<t[dh][^>]*>(.*?)</t[dh]') | ForEach-Object {
+      (Get-PlainText $_.Groups[1].Value)
+    })
+    if ($cells.Count -lt 3) { continue }
+    $name = $cells[0]
+    $mid = $cells[2]
+    if ($mid -notmatch '^\d+(\.\d+)?$') { continue }
+    $rows[$name] = [double]$mid
+  }
+  return @{ date = $date; rows = $rows; url = $artUrl }
+}
+
+function Get-CnmnListPage($pageindex) {
+  # 中国有色网「上海金属报价」栏目第 N 页（分页参数是 pageindex，不是 page）
+  $u = 'https://www.cnmn.com.cn/ShowNewsList.aspx?id=59&pageindex=' + $pageindex
+  $h = Get-WebText $u 'UTF8'
+  $out = @()
+  foreach ($x in [regex]::Matches($h, '(?is)<a[^>]*href="[^"]*ShowNews1\.aspx\?id=(\d+)"[^>]*>(.*?)</a>')) {
+    $title = (($x.Groups[2].Value -replace '<[^>]+>', '') -replace '\s+', ' ').Trim()
+    $dm = [regex]::Match($title, '^(20\d{2})年(\d{1,2})月(\d{1,2})日.*小金属')
+    if ($dm.Success) {
+      $out += @{
+        id   = $x.Groups[1].Value
+        date = ('{0:d4}-{1:d2}-{2:d2}' -f [int]$dm.Groups[1].Value, [int]$dm.Groups[2].Value, [int]$dm.Groups[3].Value)
+      }
+    }
+  }
+  return $out
+}
+
+function Get-CnmnHistory($maxPages) {
+  # 回扫若干页，得到 名称 -> (日期 -> 中间值)
+  $collected = @{}
+  $byDay = @{}
+  for ($pg = 1; $pg -le $maxPages; $pg++) {
+    try { $items = @(Get-CnmnListPage $pg) } catch { Log ("  [cnmn] 列表页 $pg 失败 :: " + $_.Exception.Message); break }
+    if ($items.Count -eq 0) { break }
+    foreach ($it in $items) { $byDay[$it.date] = $it.id }
+    Start-Sleep -Milliseconds 120
+  }
+  $days = @($byDay.Keys | Sort-Object)
+  Log ("  [cnmn] 历史候选 " + $days.Count + " 天（" + ($days | Select-Object -First 1) + " ~ " + ($days | Select-Object -Last 1) + "）")
+  foreach ($d in $days) {
+    try {
+      $a = Get-CnmnArticle $byDay[$d]
+      $dd = if ($a.date) { $a.date } else { $d }
+      foreach ($k in $a.rows.Keys) {
+        if (-not $collected.ContainsKey($k)) { $collected[$k] = @{} }
+        $collected[$k][$dd] = $a.rows[$k]
+      }
+    } catch { Log ("  [cnmn] 文章 " + $byDay[$d] + " 失败 :: " + $_.Exception.Message) }
+    Start-Sleep -Milliseconds 100
+  }
+  return $collected
+}
 function Get-CnmnSpot() {  # 返回 hashtable: 名称 -> @{value=中间值; low; high; date; raw}
   # 注意：NewsMarket.html 实际是 UTF-8（meta 里写 GBK 是错的）
   $listUrl = 'https://www.cnmn.com.cn/NewsMarket.html'
@@ -308,6 +373,10 @@ function Parse-KekuangArticle($itemid) {
   $plain = Get-PlainText $html
   $dm = [regex]::Match($plain, '(20\d{2})[-年/](\d{1,2})[-月/](\d{1,2})')
   $date = if ($dm.Success) { '{0:d4}-{1:d2}-{2:d2}' -f [int]$dm.Groups[1].Value, [int]$dm.Groups[2].Value, [int]$dm.Groups[3].Value } else { (Get-Date).ToString('yyyy-MM-dd') }
+  # 优先用标题里的日期；并且不允许未来日期（正文里可能出现预测年份）
+  $td = [regex]::Match($title, '(20\d{2})年(\d{1,2})月(\d{1,2})日')
+  if ($td.Success) { $date = '{0:d4}-{1:d2}-{2:d2}' -f [int]$td.Groups[1].Value, [int]$td.Groups[2].Value, [int]$td.Groups[3].Value }
+  if ($date -gt (Get-Date).ToString('yyyy-MM-dd')) { $date = ([datetime]$date).AddYears(-1).ToString('yyyy-MM-dd') }
   $rows = @()
   # 科矿的表格 HTML 被站点的行内样式破坏（<td style="…!i> mportant;"> 之类），<tr>/<td> 结构不可靠。
   # 改为「文本令牌流 + 以单位结尾切行」：遇到 元/xxx 就收一行，行首是品名，倒数第二个是报价，中间是规格。
@@ -449,6 +518,11 @@ try {
   }
 }
 
+$cnmnHist = @{}
+if ($CnmnPages -gt 0) {
+  try { $cnmnHist = Get-CnmnHistory $CnmnPages } catch { Log ("  [cnmn] 历史失败 :: " + $_.Exception.Message) }
+}
+
 if ($cnmn) {
   foreach ($v in $Varieties) {
     if ($v.mode -ne 'cnmn') { continue }
@@ -459,12 +533,18 @@ if ($cnmn) {
     }
     if (-not $hit) { $missing += @{ variety = $v.name; reason = '有色网未找到 ' + $v.match }; continue }
     $row = $cnmn.rows[$hit]
+    # 历史（回扫所得）+ 当日，按日期升序
+    $dict = @{}
+    if ($cnmnHist.ContainsKey($hit)) { foreach ($d in $cnmnHist[$hit].Keys) { $dict[$d] = [double]$cnmnHist[$hit][$d] } }
+    $dict[$cnmn.date] = [double]$row.value
+    $pts = @()
+    foreach ($d in ($dict.Keys | Sort-Object)) { $pts += , @($d, $dict[$d]) }
     $sid = $v.id + '-cnmn'
     $seriesNew += @{
       id = $sid; varietyId = $v.id; sourceId = 'cnmn'; label = ($v.name + ' ' + $hit)
       spec = @{ grade = $hit; tax = '含税'; region = '上海'; delivery = '现货'; currency = 'CNY'; quote = $row.quote }
-      unit = $v.unit; freq = 'daily'; updatedAt = $cnmn.date
-      historyStart = $cnmn.date; points = @(, @($cnmn.date, [double]$row.value))
+      unit = $v.unit; freq = 'daily'; updatedAt = $pts[$pts.Count - 1][0]
+      historyStart = $pts[0][0]; points = $pts
     }
     $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $false; defaultSeriesId = $sid; description = $v.desc; aliases = @() }
     Log ("  [cnmn] " + $v.name + " " + $row.quote + " -> " + $row.value + " (" + $cnmn.date + ")")
@@ -605,14 +685,42 @@ if (Test-Path $ManualP) {
   }
 }
 
+# ---------------- 与上一次的 series.json 合并：每天抓到的点要累积，不能覆盖昨天 ----------------
+if ($seriesOld -and @($seriesOld).Count -gt 0) {
+  $oldMap = @{}
+  foreach ($s0 in $seriesOld) { $oldMap[$s0.id] = $s0 }
+  $merged = 0
+  foreach ($s in $seriesNew) {
+    $prev = $oldMap[$s.id]
+    if ($prev -and $prev.points -and @($prev.points).Count -gt 0) {
+      $dict = @{}
+      foreach ($q in @($prev.points)) { $d0 = [string]$q[0]; if ($d0 -match '^\d{4}-\d{2}-\d{2}$') { $dict[$d0] = [double]$q[1] } }
+      foreach ($q in @($s.points)) { $dict[[string]$q[0]] = [double]$q[1] }
+      $pl = @()
+      foreach ($k in ($dict.Keys | Sort-Object)) { $pl += , @($k, [double]$dict[$k]) }
+      if ($pl.Count -gt @($s.points).Count) { $merged++ }
+      $s.points = $pl
+      if ($s -is [System.Collections.IDictionary]) { $s.historyStart = $pl[0][0] }
+      $s.updatedAt = $pl[$pl.Count - 1][0]
+    }
+  }
+  Log ("  [merge] 与历史 series.json 合并，$merged 条序列补回旧点")
+}
+
 # ---------------- 计算 catalog ----------------
 function Get-Freshness($freq, $asOf) {
   if (-not $asOf) { return 'stopped' }
   $a = [datetime]::ParseExact($asOf, 'yyyy-MM-dd', $null)
   $days = ((Get-Date).Date - $a.Date).Days
   if ($days -lt 0) { $days = 0 }
+  # 交易日口径：daily 序列跳过周末，避免"周五数据在周一被判成 stale"
+  $bizDays = 0
+  for ($i = 1; $i -le $days; $i++) {
+    $dd = $a.Date.AddDays($i).DayOfWeek
+    if ($dd -ne 'Saturday' -and $dd -ne 'Sunday') { $bizDays++ }
+  }
   switch ($freq) {
-    'daily'     { if ($days -le 1) { return 'normal' } elseif ($days -le 5) { return 'stale' } else { return 'stopped' } }
+    'daily'     { if ($bizDays -le 1) { return 'normal' } elseif ($bizDays -le 5) { return 'stale' } else { return 'stopped' } }
     'weekly'    { if ($days -le 7) { return 'normal' } elseif ($days -le 21) { return 'stale' } else { return 'stopped' } }
     'irregular' { if ($days -le 21) { return 'normal' } elseif ($days -le 45) { return 'stale' } else { return 'stopped' } }
     'monthly'   { if ($days -le 31) { return 'normal' } elseif ($days -le 62) { return 'stale' } else { return 'stopped' } }
@@ -681,7 +789,24 @@ if (-not $DryRun) {
   Write-JsonFile (Join-Path $DataDir 'categories.json') $Categories
   Write-JsonFile (Join-Path $DataDir 'sources.json') $Sources
   Write-JsonFile (Join-Path $DataDir 'varieties.json') $sortedVarieties
-  Write-JsonFile (Join-Path $DataDir 'series.json') $seriesNew
+  # 落盘前统一规范化：points 必须是 [[yyyy-MM-dd, number], ...]，丢弃任何形状异常的旧点
+foreach ($s in $seriesNew) {
+  $clean = @()
+  foreach ($q in @($s.points)) {
+    $d0 = [string]$q[0]
+    if ($d0 -notmatch '^\d{4}-\d{2}-\d{2}$') { continue }
+    $v0 = 0.0
+    if (-not [double]::TryParse([string]$q[1], [ref]$v0)) { continue }
+    $clean += , @($d0, $v0)
+  }
+  $s.points = $clean
+  if ($clean.Count -gt 0) {
+    if ($s -is [System.Collections.IDictionary]) { $s.historyStart = $clean[0][0] }
+    $s.updatedAt = $clean[$clean.Count - 1][0]
+  }
+}
+
+Write-JsonFile (Join-Path $DataDir 'series.json') $seriesNew
   Write-JsonFile (Join-Path $DataDir 'catalog.json') $catalog
   Write-JsonFile (Join-Path $DataDir 'meta.json') $meta
 

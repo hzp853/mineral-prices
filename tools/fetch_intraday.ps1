@@ -1,4 +1,4 @@
-<#
+﻿<#
   fetch_intraday.ps1 — 抓取新浪期货"分时线"（1 分钟），供站点"日内"图使用。
 
   数据源：https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20t=/InnerFuturesNewService.getMinLine?symbol=AU0
