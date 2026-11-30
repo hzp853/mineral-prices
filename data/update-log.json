@@ -1,108 +1,106 @@
 [
-    {
-        "ranAt":  "2026-11-30T09:50:24+08:00",
-        "dataAsOf":  "2026-11-27",
-        "demoSeries":  [
-
-                       ],
-        "realSeries":  [
-                           "iron-ore-sina-main",
-                           "ferrosilicon-sina-main",
-                           "mn-si-sina-main",
-                           "alumina-sina-main",
-                           "intl-copper-sina-main",
-                           "lithium-carbonate-sina-main",
-                           "industrial-silicon-sina-main",
-                           "polysilicon-sina-main",
-                           "lme-cu-westmetall",
-                           "lme-al-westmetall",
-                           "lme-zn-westmetall",
-                           "lme-pb-westmetall",
-                           "lme-ni-westmetall",
-                           "lme-sn-westmetall",
-                           "cu-shfe-cathode",
-                           "al-shfe-a00",
-                           "pb-shfe-1",
-                           "zn-shfe-0",
-                           "ni-shfe-1",
-                           "sn-shfe-1",
-                           "au-sge-9999",
-                           "ag-sge-td",
-                           "cobalt-cnmn",
-                           "antimony-cnmn",
-                           "magnesium-cnmn",
-                           "bismuth-cnmn",
-                           "indium-cnmn",
-                           "gallium-cnmn",
-                           "cadmium-cnmn",
-                           "tellurium-cnmn",
-                           "titanium-sponge-cnmn",
-                           "electrolytic-mn-cnmn",
-                           "silicon-metal-cnmn",
-                           "lithium-hydroxide-cnmn",
-                           "tungsten-conc-kekuang",
-                           "apt-kekuang",
-                           "moly-conc-kekuang",
-                           "fluorite-100ppi",
-                           "phosphate-rock-100ppi"
-                       ],
-        "steps":  [
-                      {
-                          "seriesId":  "cu-shfe-cathode",
-                          "added":  3,
-                          "status":  "ok"
-                      },
-                      {
-                          "seriesId":  "al-shfe-a00",
-                          "added":  3,
-                          "status":  "ok"
-                      },
-                      {
-                          "seriesId":  "pb-shfe-1",
-                          "added":  3,
-                          "status":  "ok"
-                      },
-                      {
-                          "seriesId":  "zn-shfe-0",
-                          "added":  3,
-                          "status":  "ok"
-                      },
-                      {
-                          "seriesId":  "ni-shfe-1",
-                          "added":  3,
-                          "status":  "ok"
-                      },
-                      {
-                          "seriesId":  "sn-shfe-1",
-                          "added":  3,
-                          "status":  "ok"
-                      },
-                      {
-                          "seriesId":  "au-sge-9999",
-                          "added":  4,
-                          "status":  "ok"
-                      },
-                      {
-                          "seriesId":  "ag-sge-td",
-                          "added":  4,
-                          "status":  "ok"
-                      }
-                  ]
-    },
-    {
-        "varieties":  39,
-        "dataAsOf":  "2026-11-27",
-        "series":  39,
-        "missing":  [
-                        {
-                            "reason":  "科矿网未找到 鳞片石墨",
-                            "variety":  "石墨"
-                        },
-                        {
-                            "reason":  "科矿网未找到 硫磺",
-                            "variety":  "硫磺"
-                        }
-                    ],
-        "at":  "2026-11-30T09:51:09"
-    }
+  {
+    "ranAt": "2026-11-30T01:54:24+00:00",
+    "dataAsOf": "2026-11-27",
+    "demoSeries": [],
+    "realSeries": [
+      "iron-ore-sina-main",
+      "ferrosilicon-sina-main",
+      "mn-si-sina-main",
+      "alumina-sina-main",
+      "intl-copper-sina-main",
+      "lithium-carbonate-sina-main",
+      "industrial-silicon-sina-main",
+      "polysilicon-sina-main",
+      "lme-cu-westmetall",
+      "lme-al-westmetall",
+      "lme-zn-westmetall",
+      "lme-pb-westmetall",
+      "lme-ni-westmetall",
+      "lme-sn-westmetall",
+      "cu-shfe-cathode",
+      "al-shfe-a00",
+      "pb-shfe-1",
+      "zn-shfe-0",
+      "ni-shfe-1",
+      "sn-shfe-1",
+      "au-sge-9999",
+      "ag-sge-td",
+      "cobalt-cnmn",
+      "antimony-cnmn",
+      "magnesium-cnmn",
+      "bismuth-cnmn",
+      "indium-cnmn",
+      "gallium-cnmn",
+      "cadmium-cnmn",
+      "tellurium-cnmn",
+      "titanium-sponge-cnmn",
+      "electrolytic-mn-cnmn",
+      "silicon-metal-cnmn",
+      "lithium-hydroxide-cnmn",
+      "tungsten-conc-kekuang",
+      "apt-kekuang",
+      "moly-conc-kekuang",
+      "fluorite-100ppi",
+      "phosphate-rock-100ppi"
+    ],
+    "steps": [
+      {
+        "seriesId": "cu-shfe-cathode",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "al-shfe-a00",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "pb-shfe-1",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "zn-shfe-0",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "ni-shfe-1",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "sn-shfe-1",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "au-sge-9999",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "ag-sge-td",
+        "added": 0,
+        "status": "noop"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T01:56:41",
+    "missing": [
+      {
+        "variety": "石墨",
+        "reason": "科矿网未找到 鳞片石墨"
+      },
+      {
+        "variety": "硫磺",
+        "reason": "科矿网未找到 硫磺"
+      }
+    ],
+    "dataAsOf": "2026-11-27",
+    "varieties": 39,
+    "series": 39
+  }
 ]
