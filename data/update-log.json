@@ -1,7 +1,7 @@
 [
   {
-    "ranAt": "2026-12-02T04:37:06+00:00",
-    "dataAsOf": "2026-12-01",
+    "ranAt": "2026-12-02T07:55:02+00:00",
+    "dataAsOf": "2026-12-02",
     "demoSeries": [],
     "realSeries": [
       "iron-ore-sina-main",
@@ -77,17 +77,21 @@
       },
       {
         "seriesId": "au-sge-9999",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "ag-sge-td",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       }
     ]
   },
   {
+    "dataAsOf": "2026-12-02",
+    "varieties": 39,
+    "at": "2026-12-02T07:57:47",
+    "series": 39,
     "missing": [
       {
         "variety": "石墨",
@@ -97,10 +101,6 @@
         "variety": "硫磺",
         "reason": "科矿网未找到 硫磺"
       }
-    ],
-    "series": 39,
-    "varieties": 39,
-    "dataAsOf": "2026-12-01",
-    "at": "2026-12-02T04:39:03"
+    ]
   }
 ]
