@@ -2,36 +2,36 @@
   {
     "desc": "铁矿石、硅铁、锰硅",
     "icon": "▲",
+    "name": "黑色金属",
     "order": 1,
-    "id": "ferrous",
-    "name": "黑色金属"
+    "id": "ferrous"
   },
   {
     "desc": "铜、铝、铅、锌、镍、锡、氧化铝、钴、锑、镁、铋、铟、镓、镉、碲、海绵钛、电解锰、金属硅、LME 六种基本金属",
     "icon": "■",
+    "name": "有色金属",
     "order": 2,
-    "id": "nonferrous",
-    "name": "有色金属"
+    "id": "nonferrous"
   },
   {
     "desc": "黄金、白银",
     "icon": "◆",
+    "name": "贵金属",
     "order": 3,
-    "id": "precious",
-    "name": "贵金属"
+    "id": "precious"
   },
   {
     "desc": "碳酸锂、氢氧化锂、工业硅、多晶硅、钨精矿、仲钨酸铵、钼精矿",
     "icon": "●",
+    "name": "稀有与新能源",
     "order": 4,
-    "id": "rare",
-    "name": "稀有与新能源"
+    "id": "rare"
   },
   {
     "desc": "萤石（磷矿石、石墨数据源待接入）",
     "icon": "○",
+    "name": "非金属矿",
     "order": 5,
-    "id": "nonmetal",
-    "name": "非金属矿"
+    "id": "nonmetal"
   }
 ]
