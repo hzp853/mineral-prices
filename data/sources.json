@@ -1,65 +1,65 @@
 [
   {
-    "name": "上海期货交易所",
-    "type": "exchange",
-    "url": "https://www.shfe.com.cn/",
     "trust": "A",
-    "freq": "daily",
     "id": "shfe",
-    "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。"
-  },
-  {
-    "name": "上海黄金交易所",
     "type": "exchange",
-    "url": "https://www.sge.com.cn/",
+    "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。",
+    "name": "上海期货交易所",
+    "freq": "daily",
+    "url": "https://www.shfe.com.cn/"
+  },
+  {
     "trust": "A",
-    "freq": "daily",
     "id": "sge",
-    "note": "交易所官方每日行情。"
+    "type": "exchange",
+    "note": "交易所官方每日行情。",
+    "name": "上海黄金交易所",
+    "freq": "daily",
+    "url": "https://www.sge.com.cn/"
   },
   {
-    "name": "新浪财经",
-    "type": "media",
-    "url": "https://finance.sina.com.cn/futures/",
     "trust": "B",
-    "freq": "daily",
     "id": "sina",
-    "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。"
+    "type": "media",
+    "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。",
+    "name": "新浪财经",
+    "freq": "daily",
+    "url": "https://finance.sina.com.cn/futures/"
   },
   {
-    "name": "中国有色网",
-    "type": "media",
-    "url": "https://www.cnmn.com.cn/",
     "trust": "B",
-    "freq": "daily",
     "id": "cnmn",
-    "note": "上海金属现货报价（小金属），每日 10:00/11:30 更新，取区间中间值。"
+    "type": "media",
+    "note": "上海金属现货报价（小金属），每日 10:00/11:30 更新，取区间中间值。",
+    "name": "中国有色网",
+    "freq": "daily",
+    "url": "https://www.cnmn.com.cn/"
   },
   {
-    "name": "科矿网",
-    "type": "media",
-    "url": "http://www.kekuang.cn/",
     "trust": "B",
-    "freq": "irregular",
     "id": "kekuang",
-    "note": "稀土与非金属矿报价，不定期更新（偏周更）。"
+    "type": "media",
+    "note": "稀土与非金属矿报价，不定期更新（偏周更）。",
+    "name": "科矿网",
+    "freq": "irregular",
+    "url": "http://www.kekuang.cn/"
   },
   {
-    "name": "Westmetall（LME 镜像）",
-    "type": "media",
-    "url": "https://www.westmetall.com/en/markdaten.php",
     "trust": "B",
-    "freq": "daily",
     "id": "westmetall",
-    "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。"
+    "type": "media",
+    "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。",
+    "name": "Westmetall（LME 镜像）",
+    "freq": "daily",
+    "url": "https://www.westmetall.com/en/markdaten.php"
   },
   {
-    "name": "生意社（100ppi）",
-    "type": "media",
-    "url": "https://www.100ppi.com/",
     "trust": "B",
-    "freq": "daily",
     "id": "100ppi",
-    "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价，历史约半年。"
+    "type": "media",
+    "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价，历史约半年。",
+    "name": "生意社（100ppi）",
+    "freq": "daily",
+    "url": "https://www.100ppi.com/"
   }
 ]
