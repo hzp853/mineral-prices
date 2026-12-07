@@ -1,525 +1,514 @@
 /* 自动生成：file:// 打开时的后备数据源。请勿手工编辑。 */
 window.__MINE_BUNDLE__ = {
   meta: {
-  "version": "2.0.0",
   "countSeries": 39,
-  "generatedAt": "2026-12-07T20:52:34",
+  "generatedAt": "2026-12-07T23:49:42",
+  "countVariety": 39,
+  "version": "2.0.0",
+  "disclaimer": "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。",
   "dataAsOf": "2026-12-07",
   "demoData": false,
-  "siteName": "矿产品价格中枢",
-  "countVariety": 39,
-  "disclaimer": "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。"
+  "siteName": "矿产品价格中枢"
 },
   categories: [
   {
     "name": "黑色金属",
-    "id": "ferrous",
     "order": 1,
-    "desc": "铁矿石、硅铁、锰硅",
-    "icon": "▲"
+    "id": "ferrous",
+    "icon": "▲",
+    "desc": "铁矿石、硅铁、锰硅"
   },
   {
     "name": "有色金属",
-    "id": "nonferrous",
     "order": 2,
-    "desc": "铜、铝、铅、锌、镍、锡、氧化铝、钴、锑、镁、铋、铟、镓、镉、碲、海绵钛、电解锰、金属硅、LME 六种基本金属",
-    "icon": "■"
+    "id": "nonferrous",
+    "icon": "■",
+    "desc": "铜、铝、铅、锌、镍、锡、氧化铝、钴、锑、镁、铋、铟、镓、镉、碲、海绵钛、电解锰、金属硅、LME 六种基本金属"
   },
   {
     "name": "贵金属",
-    "id": "precious",
     "order": 3,
-    "desc": "黄金、白银",
-    "icon": "◆"
+    "id": "precious",
+    "icon": "◆",
+    "desc": "黄金、白银"
   },
   {
     "name": "稀有与新能源",
-    "id": "rare",
     "order": 4,
-    "desc": "碳酸锂、氢氧化锂、工业硅、多晶硅、钨精矿、仲钨酸铵、钼精矿",
-    "icon": "●"
+    "id": "rare",
+    "icon": "●",
+    "desc": "碳酸锂、氢氧化锂、工业硅、多晶硅、钨精矿、仲钨酸铵、钼精矿"
   },
   {
     "name": "非金属矿",
-    "id": "nonmetal",
     "order": 5,
-    "desc": "萤石（磷矿石、石墨数据源待接入）",
-    "icon": "○"
+    "id": "nonmetal",
+    "icon": "○",
+    "desc": "萤石（磷矿石、石墨数据源待接入）"
   }
 ],
   varieties: [
   {
-    "defaultSeriesId": "ferrosilicon-sina-main",
-    "id": "ferrosilicon",
-    "hasFutures": true,
     "name": "硅铁",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "硅铁期货主力连续收盘价。",
-    "category": "ferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "ferrosilicon-sina-main",
+    "category": "ferrous",
+    "id": "ferrosilicon",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "iron-ore-sina-main",
-    "id": "iron-ore",
-    "hasFutures": true,
     "name": "铁矿石",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "进口铁矿石主力合约折算价，元/吨。",
-    "category": "ferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "iron-ore-sina-main",
+    "category": "ferrous",
+    "id": "iron-ore",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "mn-si-sina-main",
-    "id": "mn-si",
-    "hasFutures": true,
     "name": "锰硅",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "锰硅合金期货主力连续收盘价。",
-    "category": "ferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "mn-si-sina-main",
+    "category": "ferrous",
+    "id": "mn-si",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "al-shfe-a00",
-    "id": "al",
-    "hasFutures": true,
     "name": "铝",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海期货交易所铝主力合约收盘价。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "al-shfe-a00",
+    "category": "nonferrous",
+    "id": "al",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "alumina-sina-main",
-    "id": "alumina",
-    "hasFutures": true,
     "name": "氧化铝",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "氧化铝期货主力连续收盘价。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "alumina-sina-main",
+    "category": "nonferrous",
+    "id": "alumina",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "antimony-cnmn",
-    "id": "antimony",
-    "hasFutures": false,
     "name": "锑",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），锑 0# 中间值。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "antimony-cnmn",
+    "category": "nonferrous",
+    "id": "antimony",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "bismuth-cnmn",
-    "id": "bismuth",
-    "hasFutures": false,
     "name": "铋",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），铋 99.99% 中间值。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "bismuth-cnmn",
+    "category": "nonferrous",
+    "id": "bismuth",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "cadmium-cnmn",
-    "id": "cadmium",
-    "hasFutures": false,
     "name": "镉",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），镉 99.99% 中间值。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "cadmium-cnmn",
+    "category": "nonferrous",
+    "id": "cadmium",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "cobalt-cnmn",
-    "id": "cobalt",
-    "hasFutures": false,
     "name": "钴",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），钴 99.8% 中间值。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "cobalt-cnmn",
+    "category": "nonferrous",
+    "id": "cobalt",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "cu-shfe-cathode",
-    "id": "cu",
-    "hasFutures": true,
     "name": "铜",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海期货交易所阴极铜主力合约收盘价。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "cu-shfe-cathode",
+    "category": "nonferrous",
+    "id": "cu",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "electrolytic-mn-cnmn",
-    "id": "electrolytic-mn",
-    "hasFutures": false,
     "name": "电解锰",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），电解锰 1# 中间值。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "electrolytic-mn-cnmn",
+    "category": "nonferrous",
+    "id": "electrolytic-mn",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "gallium-cnmn",
-    "id": "gallium",
-    "hasFutures": false,
     "name": "镓",
-    "aliases": [],
-    "unit": "元/千克",
     "description": "上海金属现货报价（小金属），镓 99.99% 中间值。",
-    "category": "nonferrous"
+    "unit": "元/千克",
+    "aliases": [],
+    "defaultSeriesId": "gallium-cnmn",
+    "category": "nonferrous",
+    "id": "gallium",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "indium-cnmn",
-    "id": "indium",
-    "hasFutures": false,
     "name": "铟",
-    "aliases": [],
-    "unit": "元/千克",
     "description": "上海金属现货报价（小金属），铟 99.99% 中间值。",
-    "category": "nonferrous"
+    "unit": "元/千克",
+    "aliases": [],
+    "defaultSeriesId": "indium-cnmn",
+    "category": "nonferrous",
+    "id": "indium",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "intl-copper-sina-main",
-    "id": "intl-copper",
-    "hasFutures": true,
     "name": "国际铜",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "国际铜期货主力连续收盘价（不含税）。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "intl-copper-sina-main",
+    "category": "nonferrous",
+    "id": "intl-copper",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "lme-al-westmetall",
-    "id": "lme-al",
-    "hasFutures": true,
     "name": "LME铝",
-    "aliases": [],
-    "unit": "美元/吨",
     "description": "LME 铝现货结算价（美元/吨）。",
-    "category": "nonferrous"
+    "unit": "美元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lme-al-westmetall",
+    "category": "nonferrous",
+    "id": "lme-al",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "lme-cu-westmetall",
-    "id": "lme-cu",
-    "hasFutures": true,
     "name": "LME铜",
-    "aliases": [],
-    "unit": "美元/吨",
     "description": "LME 铜现货结算价（美元/吨）。",
-    "category": "nonferrous"
+    "unit": "美元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lme-cu-westmetall",
+    "category": "nonferrous",
+    "id": "lme-cu",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "lme-ni-westmetall",
-    "id": "lme-ni",
-    "hasFutures": true,
     "name": "LME镍",
-    "aliases": [],
-    "unit": "美元/吨",
     "description": "LME 镍现货结算价（美元/吨）。",
-    "category": "nonferrous"
+    "unit": "美元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lme-ni-westmetall",
+    "category": "nonferrous",
+    "id": "lme-ni",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "lme-pb-westmetall",
-    "id": "lme-pb",
-    "hasFutures": true,
     "name": "LME铅",
-    "aliases": [],
-    "unit": "美元/吨",
     "description": "LME 铅现货结算价（美元/吨）。",
-    "category": "nonferrous"
+    "unit": "美元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lme-pb-westmetall",
+    "category": "nonferrous",
+    "id": "lme-pb",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "lme-sn-westmetall",
-    "id": "lme-sn",
-    "hasFutures": true,
     "name": "LME锡",
-    "aliases": [],
-    "unit": "美元/吨",
     "description": "LME 锡现货结算价（美元/吨）。",
-    "category": "nonferrous"
-  },
-  {
-    "defaultSeriesId": "lme-zn-westmetall",
-    "id": "lme-zn",
-    "hasFutures": true,
-    "name": "LME锌",
-    "aliases": [],
     "unit": "美元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lme-sn-westmetall",
+    "category": "nonferrous",
+    "id": "lme-sn",
+    "hasFutures": true
+  },
+  {
+    "name": "LME锌",
     "description": "LME 锌现货结算价（美元/吨）。",
-    "category": "nonferrous"
+    "unit": "美元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lme-zn-westmetall",
+    "category": "nonferrous",
+    "id": "lme-zn",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "magnesium-cnmn",
-    "id": "magnesium",
-    "hasFutures": false,
     "name": "镁",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），镁 1# 中间值。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "magnesium-cnmn",
+    "category": "nonferrous",
+    "id": "magnesium",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "ni-shfe-1",
-    "id": "ni",
-    "hasFutures": true,
     "name": "镍",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海期货交易所镍主力合约收盘价。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "ni-shfe-1",
+    "category": "nonferrous",
+    "id": "ni",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "pb-shfe-1",
-    "id": "pb",
-    "hasFutures": true,
     "name": "铅",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海期货交易所铅主力合约收盘价。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "pb-shfe-1",
+    "category": "nonferrous",
+    "id": "pb",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "silicon-metal-cnmn",
-    "id": "silicon-metal",
-    "hasFutures": false,
     "name": "金属硅",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），金属硅 553# 中间值。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "silicon-metal-cnmn",
+    "category": "nonferrous",
+    "id": "silicon-metal",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "sn-shfe-1",
-    "id": "sn",
-    "hasFutures": true,
     "name": "锡",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海期货交易所锡主力合约收盘价。",
-    "category": "nonferrous"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "sn-shfe-1",
+    "category": "nonferrous",
+    "id": "sn",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "tellurium-cnmn",
-    "id": "tellurium",
-    "hasFutures": false,
     "name": "碲",
-    "aliases": [],
-    "unit": "元/千克",
     "description": "上海金属现货报价（小金属），碲中间值。",
-    "category": "nonferrous"
-  },
-  {
-    "defaultSeriesId": "titanium-sponge-cnmn",
-    "id": "titanium-sponge",
-    "hasFutures": false,
-    "name": "海绵钛",
-    "aliases": [],
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），海绵钛中间值。",
-    "category": "nonferrous"
-  },
-  {
-    "defaultSeriesId": "zn-shfe-0",
-    "id": "zn",
-    "hasFutures": true,
-    "name": "锌",
-    "aliases": [],
-    "unit": "元/吨",
-    "description": "上海期货交易所锌主力合约收盘价。",
-    "category": "nonferrous"
-  },
-  {
-    "defaultSeriesId": "ag-sge-td",
-    "id": "ag",
-    "hasFutures": true,
-    "name": "白银",
-    "aliases": [],
     "unit": "元/千克",
+    "aliases": [],
+    "defaultSeriesId": "tellurium-cnmn",
+    "category": "nonferrous",
+    "id": "tellurium",
+    "hasFutures": false
+  },
+  {
+    "name": "海绵钛",
+    "description": "上海金属现货报价（小金属），海绵钛中间值。",
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "titanium-sponge-cnmn",
+    "category": "nonferrous",
+    "id": "titanium-sponge",
+    "hasFutures": false
+  },
+  {
+    "name": "锌",
+    "description": "上海期货交易所锌主力合约收盘价。",
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "zn-shfe-0",
+    "category": "nonferrous",
+    "id": "zn",
+    "hasFutures": true
+  },
+  {
+    "name": "白银",
     "description": "上海黄金交易所 Ag(T+D) 收盘价。",
-    "category": "precious"
+    "unit": "元/千克",
+    "aliases": [],
+    "defaultSeriesId": "ag-sge-td",
+    "category": "precious",
+    "id": "ag",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "au-sge-9999",
-    "id": "au",
-    "hasFutures": true,
     "name": "黄金",
-    "aliases": [],
-    "unit": "元/克",
     "description": "上海黄金交易所 Au99.99 收盘价。",
-    "category": "precious"
+    "unit": "元/克",
+    "aliases": [],
+    "defaultSeriesId": "au-sge-9999",
+    "category": "precious",
+    "id": "au",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "apt-kekuang",
-    "id": "apt",
-    "hasFutures": false,
     "name": "仲钨酸铵",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "仲钨酸铵 APT 报价。",
-    "category": "rare"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "apt-kekuang",
+    "category": "rare",
+    "id": "apt",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "industrial-silicon-sina-main",
-    "id": "industrial-silicon",
-    "hasFutures": true,
     "name": "工业硅",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "工业硅期货主力连续收盘价。",
-    "category": "rare"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "industrial-silicon-sina-main",
+    "category": "rare",
+    "id": "industrial-silicon",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "lithium-carbonate-sina-main",
-    "id": "lithium-carbonate",
-    "hasFutures": true,
     "name": "碳酸锂",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "碳酸锂期货主力连续收盘价。",
-    "category": "rare"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lithium-carbonate-sina-main",
+    "category": "rare",
+    "id": "lithium-carbonate",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "lithium-hydroxide-cnmn",
-    "id": "lithium-hydroxide",
-    "hasFutures": false,
     "name": "氢氧化锂",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "上海金属现货报价（小金属），电池级氢氧化锂中间值。",
-    "category": "rare"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "lithium-hydroxide-cnmn",
+    "category": "rare",
+    "id": "lithium-hydroxide",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "moly-conc-kekuang",
-    "id": "moly-conc",
-    "hasFutures": false,
     "name": "钼精矿",
-    "aliases": [],
-    "unit": "元/吨度",
     "description": "钼精矿报价，元/吨度。",
-    "category": "rare"
+    "unit": "元/吨度",
+    "aliases": [],
+    "defaultSeriesId": "moly-conc-kekuang",
+    "category": "rare",
+    "id": "moly-conc",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "polysilicon-sina-main",
-    "id": "polysilicon",
-    "hasFutures": true,
     "name": "多晶硅",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "多晶硅期货主力连续收盘价。",
-    "category": "rare"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "polysilicon-sina-main",
+    "category": "rare",
+    "id": "polysilicon",
+    "hasFutures": true
   },
   {
-    "defaultSeriesId": "tungsten-conc-kekuang",
-    "id": "tungsten-conc",
-    "hasFutures": false,
     "name": "钨精矿",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "黑钨精矿 65% 报价。",
-    "category": "rare"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "tungsten-conc-kekuang",
+    "category": "rare",
+    "id": "tungsten-conc",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "fluorite-100ppi",
-    "id": "fluorite",
-    "hasFutures": false,
     "name": "萤石",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "萤石 97% 湿粉，生意社基准价（全国主流，出厂参考）。生意社公开数据列表缺 2026 年 6–7 月，该段不补点、图上断开。",
-    "category": "nonmetal"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "fluorite-100ppi",
+    "category": "nonmetal",
+    "id": "fluorite",
+    "hasFutures": false
   },
   {
-    "defaultSeriesId": "phosphate-rock-100ppi",
-    "id": "phosphate-rock",
-    "hasFutures": false,
     "name": "磷矿石",
-    "aliases": [],
-    "unit": "元/吨",
     "description": "磷矿石，生意社基准价（全国主流，出厂参考），日频。",
-    "category": "nonmetal"
+    "unit": "元/吨",
+    "aliases": [],
+    "defaultSeriesId": "phosphate-rock-100ppi",
+    "category": "nonmetal",
+    "id": "phosphate-rock",
+    "hasFutures": false
   }
 ],
   sources: [
   {
     "id": "shfe",
-    "freq": "daily",
     "type": "exchange",
     "url": "https://www.shfe.com.cn/",
-    "trust": "A",
+    "name": "上海期货交易所",
+    "freq": "daily",
     "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。",
-    "name": "上海期货交易所"
+    "trust": "A"
   },
   {
     "id": "sge",
-    "freq": "daily",
     "type": "exchange",
     "url": "https://www.sge.com.cn/",
-    "trust": "A",
+    "name": "上海黄金交易所",
+    "freq": "daily",
     "note": "交易所官方每日行情。",
-    "name": "上海黄金交易所"
+    "trust": "A"
   },
   {
     "id": "sina",
-    "freq": "daily",
     "type": "media",
     "url": "https://finance.sina.com.cn/futures/",
-    "trust": "B",
+    "name": "新浪财经",
+    "freq": "daily",
     "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。",
-    "name": "新浪财经"
+    "trust": "B"
   },
   {
     "id": "cnmn",
-    "freq": "daily",
     "type": "media",
     "url": "https://www.cnmn.com.cn/",
-    "trust": "B",
+    "name": "中国有色网",
+    "freq": "daily",
     "note": "上海金属现货报价（小金属），每日 10:00/11:30 更新，取区间中间值。",
-    "name": "中国有色网"
+    "trust": "B"
   },
   {
     "id": "kekuang",
-    "freq": "irregular",
     "type": "media",
     "url": "http://www.kekuang.cn/",
-    "trust": "B",
+    "name": "科矿网",
+    "freq": "irregular",
     "note": "稀土与非金属矿报价，不定期更新（偏周更）。",
-    "name": "科矿网"
+    "trust": "B"
   },
   {
     "id": "westmetall",
-    "freq": "daily",
     "type": "media",
     "url": "https://www.westmetall.com/en/markdaten.php",
-    "trust": "B",
+    "name": "Westmetall（LME 镜像）",
+    "freq": "daily",
     "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。",
-    "name": "Westmetall（LME 镜像）"
+    "trust": "B"
   },
   {
     "id": "100ppi",
-    "freq": "daily",
     "type": "media",
     "url": "https://www.100ppi.com/",
-    "trust": "B",
+    "name": "生意社（100ppi）",
+    "freq": "daily",
     "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价，历史约半年。",
-    "name": "生意社（100ppi）"
+    "trust": "B"
   }
 ],
   series: [
   {
-    "label": "铁矿石 主力连续",
-    "id": "iron-ore-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
-    "freq": "daily",
-    "spec": {
-      "grade": "62% 干基",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "日照港",
-      "currency": "CNY"
-    },
-    "varietyId": "iron-ore",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "iron-ore-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -1550,23 +1539,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         649.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "sina",
+    "label": "铁矿石 主力连续",
+    "varietyId": "iron-ore",
+    "spec": {
+      "tax": "含税",
+      "region": "日照港",
+      "currency": "CNY",
+      "grade": "62% 干基",
+      "delivery": "交易所交割"
+    }
   },
   {
-    "label": "硅铁 主力连续",
-    "id": "ferrosilicon-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
-    "freq": "daily",
-    "spec": {
-      "grade": "72# 合格块",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "宁夏",
-      "currency": "CNY"
-    },
-    "varietyId": "ferrosilicon",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "ferrosilicon-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -2597,23 +2586,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         5774.0
       ]
-    ]
-  },
-  {
-    "label": "锰硅 主力连续",
-    "id": "mn-si-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
+    ],
     "freq": "daily",
+    "sourceId": "sina",
+    "label": "硅铁 主力连续",
+    "varietyId": "ferrosilicon",
     "spec": {
-      "grade": "FeMn68Si18",
-      "delivery": "交易所交割",
       "tax": "含税",
       "region": "宁夏",
-      "currency": "CNY"
-    },
-    "varietyId": "mn-si",
+      "currency": "CNY",
+      "grade": "72# 合格块",
+      "delivery": "交易所交割"
+    }
+  },
+  {
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "mn-si-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -3644,23 +3633,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         5764.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "sina",
+    "label": "锰硅 主力连续",
+    "varietyId": "mn-si",
+    "spec": {
+      "tax": "含税",
+      "region": "宁夏",
+      "currency": "CNY",
+      "grade": "FeMn68Si18",
+      "delivery": "交易所交割"
+    }
   },
   {
-    "label": "氧化铝 主力连续",
-    "id": "alumina-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
-    "freq": "daily",
-    "spec": {
-      "grade": "AO-1",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "alumina",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "alumina-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -4691,23 +4680,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         2571.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "sina",
+    "label": "氧化铝 主力连续",
+    "varietyId": "alumina",
+    "spec": {
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY",
+      "grade": "AO-1",
+      "delivery": "交易所交割"
+    }
   },
   {
-    "label": "国际铜 主力连续",
-    "id": "intl-copper-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
-    "freq": "daily",
-    "spec": {
-      "grade": "BC-1",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "保税区",
-      "currency": "CNY"
-    },
-    "varietyId": "intl-copper",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "intl-copper-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -5738,23 +5727,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         83810.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "sina",
+    "label": "国际铜 主力连续",
+    "varietyId": "intl-copper",
+    "spec": {
+      "tax": "含税",
+      "region": "保税区",
+      "currency": "CNY",
+      "grade": "BC-1",
+      "delivery": "交易所交割"
+    }
   },
   {
-    "label": "碳酸锂 主力连续",
-    "id": "lithium-carbonate-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
-    "freq": "daily",
-    "spec": {
-      "grade": "电池级",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "lithium-carbonate",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "lithium-carbonate-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -6785,23 +6774,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         83260.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "sina",
+    "label": "碳酸锂 主力连续",
+    "varietyId": "lithium-carbonate",
+    "spec": {
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY",
+      "grade": "电池级",
+      "delivery": "交易所交割"
+    }
   },
   {
-    "label": "工业硅 主力连续",
-    "id": "industrial-silicon-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
-    "freq": "daily",
-    "spec": {
-      "grade": "553# 通氧",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "新疆",
-      "currency": "CNY"
-    },
-    "varietyId": "industrial-silicon",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "industrial-silicon-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -7832,23 +7821,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         8330.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "sina",
+    "label": "工业硅 主力连续",
+    "varietyId": "industrial-silicon",
+    "spec": {
+      "tax": "含税",
+      "region": "新疆",
+      "currency": "CNY",
+      "grade": "553# 通氧",
+      "delivery": "交易所交割"
+    }
   },
   {
-    "label": "多晶硅 主力连续",
-    "id": "polysilicon-sina-main",
-    "unit": "元/吨",
-    "sourceId": "sina",
-    "freq": "daily",
-    "spec": {
-      "grade": "N型复投料",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "polysilicon",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "polysilicon-sina-main",
     "historyStart": "2025-11-17",
     "points": [
       [
@@ -8879,23 +8868,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         32510.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "sina",
+    "label": "多晶硅 主力连续",
+    "varietyId": "polysilicon",
+    "spec": {
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY",
+      "grade": "N型复投料",
+      "delivery": "交易所交割"
+    }
   },
   {
-    "label": "LME铜 现货结算",
-    "id": "lme-cu-westmetall",
-    "unit": "美元/吨",
-    "sourceId": "westmetall",
-    "freq": "daily",
-    "spec": {
-      "grade": "LME 标准",
-      "delivery": "现货结算",
-      "tax": "不含税",
-      "region": "伦敦",
-      "currency": "USD"
-    },
-    "varietyId": "lme-cu",
     "updatedAt": "2026-12-04",
+    "unit": "美元/吨",
+    "id": "lme-cu-westmetall",
     "historyStart": "2026-01-02",
     "points": [
       [
@@ -9842,23 +9831,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         12106.5
       ]
-    ]
-  },
-  {
-    "label": "LME铝 现货结算",
-    "id": "lme-al-westmetall",
-    "unit": "美元/吨",
-    "sourceId": "westmetall",
+    ],
     "freq": "daily",
+    "sourceId": "westmetall",
+    "label": "LME铜 现货结算",
+    "varietyId": "lme-cu",
     "spec": {
-      "grade": "LME 标准",
-      "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "currency": "USD"
-    },
-    "varietyId": "lme-al",
+      "currency": "USD",
+      "grade": "LME 标准",
+      "delivery": "现货结算"
+    }
+  },
+  {
     "updatedAt": "2026-12-04",
+    "unit": "美元/吨",
+    "id": "lme-al-westmetall",
     "historyStart": "2026-01-02",
     "points": [
       [
@@ -10805,23 +10794,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         2997.5
       ]
-    ]
-  },
-  {
-    "label": "LME锌 现货结算",
-    "id": "lme-zn-westmetall",
-    "unit": "美元/吨",
-    "sourceId": "westmetall",
+    ],
     "freq": "daily",
+    "sourceId": "westmetall",
+    "label": "LME铝 现货结算",
+    "varietyId": "lme-al",
     "spec": {
-      "grade": "LME 标准",
-      "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "currency": "USD"
-    },
-    "varietyId": "lme-zn",
+      "currency": "USD",
+      "grade": "LME 标准",
+      "delivery": "现货结算"
+    }
+  },
+  {
     "updatedAt": "2026-12-04",
+    "unit": "美元/吨",
+    "id": "lme-zn-westmetall",
     "historyStart": "2026-01-02",
     "points": [
       [
@@ -11768,23 +11757,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         3538.5
       ]
-    ]
-  },
-  {
-    "label": "LME铅 现货结算",
-    "id": "lme-pb-westmetall",
-    "unit": "美元/吨",
-    "sourceId": "westmetall",
+    ],
     "freq": "daily",
+    "sourceId": "westmetall",
+    "label": "LME锌 现货结算",
+    "varietyId": "lme-zn",
     "spec": {
-      "grade": "LME 标准",
-      "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "currency": "USD"
-    },
-    "varietyId": "lme-pb",
+      "currency": "USD",
+      "grade": "LME 标准",
+      "delivery": "现货结算"
+    }
+  },
+  {
     "updatedAt": "2026-12-04",
+    "unit": "美元/吨",
+    "id": "lme-pb-westmetall",
     "historyStart": "2026-01-02",
     "points": [
       [
@@ -12731,23 +12720,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         1860.0
       ]
-    ]
-  },
-  {
-    "label": "LME镍 现货结算",
-    "id": "lme-ni-westmetall",
-    "unit": "美元/吨",
-    "sourceId": "westmetall",
+    ],
     "freq": "daily",
+    "sourceId": "westmetall",
+    "label": "LME铅 现货结算",
+    "varietyId": "lme-pb",
     "spec": {
-      "grade": "LME 标准",
-      "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "currency": "USD"
-    },
-    "varietyId": "lme-ni",
+      "currency": "USD",
+      "grade": "LME 标准",
+      "delivery": "现货结算"
+    }
+  },
+  {
     "updatedAt": "2026-12-04",
+    "unit": "美元/吨",
+    "id": "lme-ni-westmetall",
     "historyStart": "2026-01-02",
     "points": [
       [
@@ -13694,23 +13683,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         15430.0
       ]
-    ]
-  },
-  {
-    "label": "LME锡 现货结算",
-    "id": "lme-sn-westmetall",
-    "unit": "美元/吨",
-    "sourceId": "westmetall",
+    ],
     "freq": "daily",
+    "sourceId": "westmetall",
+    "label": "LME镍 现货结算",
+    "varietyId": "lme-ni",
     "spec": {
-      "grade": "LME 标准",
-      "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "currency": "USD"
-    },
-    "varietyId": "lme-sn",
+      "currency": "USD",
+      "grade": "LME 标准",
+      "delivery": "现货结算"
+    }
+  },
+  {
     "updatedAt": "2026-12-04",
+    "unit": "美元/吨",
+    "id": "lme-sn-westmetall",
     "historyStart": "2026-01-02",
     "points": [
       [
@@ -14657,7 +14646,18 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         41700.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "westmetall",
+    "label": "LME锡 现货结算",
+    "varietyId": "lme-sn",
+    "spec": {
+      "tax": "不含税",
+      "region": "伦敦",
+      "currency": "USD",
+      "grade": "LME 标准",
+      "delivery": "现货结算"
+    }
   },
   {
     "id": "cu-shfe-cathode",
@@ -40372,21 +40372,9 @@ window.__MINE_BUNDLE__ = {
     "demo": false
   },
   {
-    "label": "钴 钴(99.8%)",
-    "id": "cobalt-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "345000-356000",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "钴(99.8%)"
-    },
-    "varietyId": "cobalt",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "cobalt-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -41601,24 +41589,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         350500.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "钴 钴(99.8%)",
+    "varietyId": "cobalt",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "345000-356000",
+      "grade": "钴(99.8%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "锑 锑(0#,99.91%)",
-    "id": "antimony-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "91000-95000",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "锑(0#,99.91%)"
-    },
-    "varietyId": "antimony",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "antimony-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -42833,24 +42821,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         93000.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "锑 锑(0#,99.91%)",
+    "varietyId": "antimony",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "91000-95000",
+      "grade": "锑(0#,99.91%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "镁 镁(1#，99.95%)",
-    "id": "magnesium-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "16800-16900",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "镁(1#，99.95%)"
-    },
-    "varietyId": "magnesium",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "magnesium-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -44065,24 +44053,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         16850.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "镁 镁(1#，99.95%)",
+    "varietyId": "magnesium",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "16800-16900",
+      "grade": "镁(1#，99.95%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "铋 铋(99.99%)",
-    "id": "bismuth-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "143000-145000",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "铋(99.99%)"
-    },
-    "varietyId": "bismuth",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "bismuth-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -45297,24 +45285,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         144000.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "铋 铋(99.99%)",
+    "varietyId": "bismuth",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "143000-145000",
+      "grade": "铋(99.99%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "铟 铟(99.99%)",
-    "id": "indium-cnmn",
-    "unit": "元/千克",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "4350-4450",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "铟(99.99%)"
-    },
-    "varietyId": "indium",
     "updatedAt": "2026-12-07",
+    "unit": "元/千克",
+    "id": "indium-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -46529,24 +46517,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         4400.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "铟 铟(99.99%)",
+    "varietyId": "indium",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "4350-4450",
+      "grade": "铟(99.99%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "镓 镓(99.99%)",
-    "id": "gallium-cnmn",
-    "unit": "元/千克",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "1740-1780",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "镓(99.99%)"
-    },
-    "varietyId": "gallium",
     "updatedAt": "2026-12-07",
+    "unit": "元/千克",
+    "id": "gallium-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -47761,24 +47749,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         1760.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "镓 镓(99.99%)",
+    "varietyId": "gallium",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "1740-1780",
+      "grade": "镓(99.99%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "镉 镉(1#，99.99%)",
-    "id": "cadmium-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "28500-29000",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "镉(1#，99.99%)"
-    },
-    "varietyId": "cadmium",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "cadmium-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -48993,24 +48981,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         28750.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "镉 镉(1#，99.99%)",
+    "varietyId": "cadmium",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "28500-29000",
+      "grade": "镉(1#，99.99%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "碲 碲(99.99%)",
-    "id": "tellurium-cnmn",
-    "unit": "元/千克",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "810-820",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "碲(99.99%)"
-    },
-    "varietyId": "tellurium",
     "updatedAt": "2026-12-07",
+    "unit": "元/千克",
+    "id": "tellurium-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -50225,24 +50213,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         815.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "碲 碲(99.99%)",
+    "varietyId": "tellurium",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "810-820",
+      "grade": "碲(99.99%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "海绵钛 海绵钛(&ge;97-98%)",
-    "id": "titanium-sponge-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "41000-42000",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "海绵钛(&ge;97-98%)"
-    },
-    "varietyId": "titanium-sponge",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "titanium-sponge-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -51457,24 +51445,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         41500.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "海绵钛 海绵钛(&ge;97-98%)",
+    "varietyId": "titanium-sponge",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "41000-42000",
+      "grade": "海绵钛(&ge;97-98%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "电解锰 电解锰(1#，袋装，99.7%)",
-    "id": "electrolytic-mn-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "18000-18200",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "电解锰(1#，袋装，99.7%)"
-    },
-    "varietyId": "electrolytic-mn",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "electrolytic-mn-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -52689,24 +52677,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         18100.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "电解锰 电解锰(1#，袋装，99.7%)",
+    "varietyId": "electrolytic-mn",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "18000-18200",
+      "grade": "电解锰(1#，袋装，99.7%)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "金属硅 金属硅(553#)",
-    "id": "silicon-metal-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "9400-9600",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "金属硅(553#)"
-    },
-    "varietyId": "silicon-metal",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "silicon-metal-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -53921,24 +53909,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         9500.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "金属硅 金属硅(553#)",
+    "varietyId": "silicon-metal",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "9400-9600",
+      "grade": "金属硅(553#)",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "氢氧化锂 电池级氢氧化锂",
-    "id": "lithium-hydroxide-cnmn",
-    "unit": "元/吨",
-    "sourceId": "cnmn",
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "quote": "75600-79100",
-      "region": "上海",
-      "tax": "含税",
-      "delivery": "现货",
-      "grade": "电池级氢氧化锂"
-    },
-    "varietyId": "lithium-hydroxide",
     "updatedAt": "2026-12-07",
+    "unit": "元/吨",
+    "id": "lithium-hydroxide-cnmn",
     "historyStart": "2025-04-30",
     "points": [
       [
@@ -55153,23 +55141,24 @@ window.__MINE_BUNDLE__ = {
         "2026-12-07",
         77350.0
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "cnmn",
+    "label": "氢氧化锂 电池级氢氧化锂",
+    "varietyId": "lithium-hydroxide",
+    "spec": {
+      "region": "上海",
+      "currency": "CNY",
+      "quote": "75600-79100",
+      "grade": "电池级氢氧化锂",
+      "delivery": "现货",
+      "tax": "含税"
+    }
   },
   {
-    "label": "钨精矿 30,000 元/千克",
-    "id": "tungsten-conc-kekuang",
-    "unit": "元/吨",
-    "sourceId": "kekuang",
-    "freq": "irregular",
-    "spec": {
-      "grade": "30,000 元/千克",
-      "delivery": "现货",
-      "tax": "未知",
-      "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "tungsten-conc",
     "updatedAt": "2026-12-04",
+    "unit": "元/吨",
+    "id": "tungsten-conc-kekuang",
     "historyStart": "2026-11-17",
     "points": [
       [
@@ -55216,23 +55205,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         393000.0
       ]
-    ]
-  },
-  {
-    "label": "仲钨酸铵 573000 元/吨",
-    "id": "apt-kekuang",
-    "unit": "元/吨",
-    "sourceId": "kekuang",
+    ],
     "freq": "irregular",
+    "sourceId": "kekuang",
+    "label": "钨精矿 30,000 元/千克",
+    "varietyId": "tungsten-conc",
     "spec": {
-      "grade": "573000 元/吨",
-      "delivery": "现货",
       "tax": "未知",
       "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "apt",
+      "currency": "CNY",
+      "grade": "30,000 元/千克",
+      "delivery": "现货"
+    }
+  },
+  {
     "updatedAt": "2026-12-04",
+    "unit": "元/吨",
+    "id": "apt-kekuang",
     "historyStart": "2026-11-17",
     "points": [
       [
@@ -55279,23 +55268,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         570000.0
       ]
-    ]
-  },
-  {
-    "label": "钼精矿 5,300-5,330 元/吨度",
-    "id": "moly-conc-kekuang",
-    "unit": "元/吨度",
-    "sourceId": "kekuang",
+    ],
     "freq": "irregular",
+    "sourceId": "kekuang",
+    "label": "仲钨酸铵 573000 元/吨",
+    "varietyId": "apt",
     "spec": {
-      "grade": "5,300-5,330 元/吨度",
-      "delivery": "现货",
       "tax": "未知",
       "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "moly-conc",
+      "currency": "CNY",
+      "grade": "573000 元/吨",
+      "delivery": "现货"
+    }
+  },
+  {
     "updatedAt": "2026-12-04",
+    "unit": "元/吨度",
+    "id": "moly-conc-kekuang",
     "historyStart": "2026-11-17",
     "points": [
       [
@@ -55318,23 +55307,23 @@ window.__MINE_BUNDLE__ = {
         "2026-12-04",
         5355.0
       ]
-    ]
+    ],
+    "freq": "irregular",
+    "sourceId": "kekuang",
+    "label": "钼精矿 5,300-5,330 元/吨度",
+    "varietyId": "moly-conc",
+    "spec": {
+      "tax": "未知",
+      "region": "全国",
+      "currency": "CNY",
+      "grade": "5,300-5,330 元/吨度",
+      "delivery": "现货"
+    }
   },
   {
-    "label": "萤石 生意社基准价",
-    "id": "fluorite-100ppi",
-    "unit": "元/吨",
-    "sourceId": "100ppi",
-    "freq": "weekly",
-    "spec": {
-      "grade": "CaF₂ 97% 湿粉",
-      "delivery": "出厂",
-      "tax": "含税",
-      "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "fluorite",
     "updatedAt": "2026-11-23",
+    "unit": "元/吨",
+    "id": "fluorite-100ppi",
     "historyStart": "2026-03-18",
     "points": [
       [
@@ -55753,23 +55742,23 @@ window.__MINE_BUNDLE__ = {
         "2026-11-23",
         3650.0
       ]
-    ]
-  },
-  {
-    "label": "磷矿石 生意社基准价",
-    "id": "phosphate-rock-100ppi",
-    "unit": "元/吨",
+    ],
+    "freq": "weekly",
     "sourceId": "100ppi",
-    "freq": "daily",
+    "label": "萤石 生意社基准价",
+    "varietyId": "fluorite",
     "spec": {
-      "grade": "综合基准价（品位未细分）",
-      "delivery": "出厂",
       "tax": "含税",
       "region": "全国",
-      "currency": "CNY"
-    },
-    "varietyId": "phosphate-rock",
+      "currency": "CNY",
+      "grade": "CaF₂ 97% 湿粉",
+      "delivery": "出厂"
+    }
+  },
+  {
     "updatedAt": "2026-11-01",
+    "unit": "元/吨",
+    "id": "phosphate-rock-100ppi",
     "historyStart": "2026-03-01",
     "points": [
       [
@@ -56048,24 +56037,29 @@ window.__MINE_BUNDLE__ = {
         "2026-11-01",
         663.33
       ]
-    ]
+    ],
+    "freq": "daily",
+    "sourceId": "100ppi",
+    "label": "磷矿石 生意社基准价",
+    "varietyId": "phosphate-rock",
+    "spec": {
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY",
+      "grade": "综合基准价（品位未细分）",
+      "delivery": "出厂"
+    }
   }
 ],
   catalog: [
   {
     "seriesId": "iron-ore-sina-main",
+    "freshness": "normal",
     "latest": 649.0,
-    "points": 257,
-    "varietyId": "iron-ore",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": -0.8403,
-    "change": -5.5,
-    "prev": 654.5,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       781.5,
       786.5,
@@ -56080,23 +56074,23 @@ window.__MINE_BUNDLE__ = {
       687.5,
       649.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 654.5,
+    "category": "ferrous",
+    "asOf": "2026-12-07",
     "varietyName": "铁矿石",
-    "category": "ferrous"
+    "varietyId": "iron-ore",
+    "change": -5.5
   },
   {
     "seriesId": "ferrosilicon-sina-main",
+    "freshness": "normal",
     "latest": 5774.0,
-    "points": 257,
-    "varietyId": "ferrosilicon",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": -0.5169,
-    "change": -30.0,
-    "prev": 5804.0,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       5644.0,
       5610.0,
@@ -56111,23 +56105,23 @@ window.__MINE_BUNDLE__ = {
       5712.0,
       5774.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 5804.0,
+    "category": "ferrous",
+    "asOf": "2026-12-07",
     "varietyName": "硅铁",
-    "category": "ferrous"
+    "varietyId": "ferrosilicon",
+    "change": -30.0
   },
   {
     "seriesId": "mn-si-sina-main",
+    "freshness": "normal",
     "latest": 5764.0,
-    "points": 257,
-    "varietyId": "mn-si",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": -0.3802,
-    "change": -22.0,
-    "prev": 5786.0,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       5840.0,
       5814.0,
@@ -56142,23 +56136,23 @@ window.__MINE_BUNDLE__ = {
       5808.0,
       5764.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 5786.0,
+    "category": "ferrous",
+    "asOf": "2026-12-07",
     "varietyName": "锰硅",
-    "category": "ferrous"
+    "varietyId": "mn-si",
+    "change": -22.0
   },
   {
     "seriesId": "alumina-sina-main",
+    "freshness": "normal",
     "latest": 2571.0,
-    "points": 257,
-    "varietyId": "alumina",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": -1.9451,
-    "change": -51.0,
-    "prev": 2622.0,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       2508.0,
       2717.0,
@@ -56173,23 +56167,23 @@ window.__MINE_BUNDLE__ = {
       2632.0,
       2571.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 2622.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "氧化铝",
-    "category": "nonferrous"
+    "varietyId": "alumina",
+    "change": -51.0
   },
   {
     "seriesId": "intl-copper-sina-main",
+    "freshness": "normal",
     "latest": 83810.0,
-    "points": 257,
-    "varietyId": "intl-copper",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": 2.5575,
-    "change": 2090.0,
-    "prev": 81720.0,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       84900.0,
       89330.0,
@@ -56204,23 +56198,23 @@ window.__MINE_BUNDLE__ = {
       92970.0,
       83810.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 81720.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "国际铜",
-    "category": "nonferrous"
+    "varietyId": "intl-copper",
+    "change": 2090.0
   },
   {
     "seriesId": "lithium-carbonate-sina-main",
+    "freshness": "normal",
     "latest": 83260.0,
-    "points": 257,
-    "varietyId": "lithium-carbonate",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": -2.4373,
-    "change": -2080.0,
-    "prev": 85340.0,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       114380.0,
       168780.0,
@@ -56235,23 +56229,23 @@ window.__MINE_BUNDLE__ = {
       92860.0,
       83260.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 85340.0,
+    "category": "rare",
+    "asOf": "2026-12-07",
     "varietyName": "碳酸锂",
-    "category": "rare"
+    "varietyId": "lithium-carbonate",
+    "change": -2080.0
   },
   {
     "seriesId": "industrial-silicon-sina-main",
+    "freshness": "normal",
     "latest": 8330.0,
-    "points": 257,
-    "varietyId": "industrial-silicon",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": -1.7689,
-    "change": -150.0,
-    "prev": 8480.0,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       8595.0,
       8825.0,
@@ -56266,23 +56260,23 @@ window.__MINE_BUNDLE__ = {
       8495.0,
       8330.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 8480.0,
+    "category": "rare",
+    "asOf": "2026-12-07",
     "varietyName": "工业硅",
-    "category": "rare"
+    "varietyId": "industrial-silicon",
+    "change": -150.0
   },
   {
     "seriesId": "polysilicon-sina-main",
+    "freshness": "normal",
     "latest": 32510.0,
-    "points": 257,
-    "varietyId": "polysilicon",
-    "asOf": "2026-12-07",
-    "sourceId": "sina",
     "trust": "B",
     "changePct": -1.1854,
-    "change": -390.0,
-    "prev": 32900.0,
-    "unit": "元/吨",
-    "historyStart": "2025-11-17",
-    "freshness": "normal",
+    "sourceId": "sina",
+    "points": 257,
     "spark": [
       58845.0,
       50515.0,
@@ -56297,23 +56291,23 @@ window.__MINE_BUNDLE__ = {
       34790.0,
       32510.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-11-17",
+    "prev": 32900.0,
+    "category": "rare",
+    "asOf": "2026-12-07",
     "varietyName": "多晶硅",
-    "category": "rare"
+    "varietyId": "polysilicon",
+    "change": -390.0
   },
   {
     "seriesId": "lme-cu-westmetall",
+    "freshness": "normal",
     "latest": 12106.5,
-    "points": 236,
-    "varietyId": "lme-cu",
-    "asOf": "2026-12-04",
-    "sourceId": "westmetall",
     "trust": "B",
     "changePct": -1.3848,
-    "change": -170.0,
-    "prev": 12276.5,
-    "unit": "美元/吨",
-    "historyStart": "2026-01-02",
-    "freshness": "normal",
+    "sourceId": "westmetall",
+    "points": 236,
     "spark": [
       12980.0,
       12808.0,
@@ -56328,23 +56322,23 @@ window.__MINE_BUNDLE__ = {
       14030.0,
       12106.5
     ],
+    "unit": "美元/吨",
+    "historyStart": "2026-01-02",
+    "prev": 12276.5,
+    "category": "nonferrous",
+    "asOf": "2026-12-04",
     "varietyName": "LME铜",
-    "category": "nonferrous"
+    "varietyId": "lme-cu",
+    "change": -170.0
   },
   {
     "seriesId": "lme-al-westmetall",
+    "freshness": "normal",
     "latest": 2997.5,
-    "points": 236,
-    "varietyId": "lme-al",
-    "asOf": "2026-12-04",
-    "sourceId": "westmetall",
     "trust": "B",
     "changePct": 2.9892,
-    "change": 87.0,
-    "prev": 2910.5,
-    "unit": "美元/吨",
-    "historyStart": "2026-01-02",
-    "freshness": "normal",
+    "sourceId": "westmetall",
+    "points": 236,
     "spark": [
       3083.5,
       3385.0,
@@ -56359,23 +56353,23 @@ window.__MINE_BUNDLE__ = {
       3147.0,
       2997.5
     ],
+    "unit": "美元/吨",
+    "historyStart": "2026-01-02",
+    "prev": 2910.5,
+    "category": "nonferrous",
+    "asOf": "2026-12-04",
     "varietyName": "LME铝",
-    "category": "nonferrous"
+    "varietyId": "lme-al",
+    "change": 87.0
   },
   {
     "seriesId": "lme-zn-westmetall",
+    "freshness": "normal",
     "latest": 3538.5,
-    "points": 236,
-    "varietyId": "lme-zn",
-    "asOf": "2026-12-04",
-    "sourceId": "westmetall",
     "trust": "B",
     "changePct": 0.3687,
-    "change": 13.0,
-    "prev": 3525.5,
-    "unit": "美元/吨",
-    "historyStart": "2026-01-02",
-    "freshness": "normal",
+    "sourceId": "westmetall",
+    "points": 236,
     "spark": [
       3325.5,
       3238.0,
@@ -56390,23 +56384,23 @@ window.__MINE_BUNDLE__ = {
       3754.0,
       3538.5
     ],
+    "unit": "美元/吨",
+    "historyStart": "2026-01-02",
+    "prev": 3525.5,
+    "category": "nonferrous",
+    "asOf": "2026-12-04",
     "varietyName": "LME锌",
-    "category": "nonferrous"
+    "varietyId": "lme-zn",
+    "change": 13.0
   },
   {
     "seriesId": "lme-pb-westmetall",
+    "freshness": "normal",
     "latest": 1860.0,
-    "points": 236,
-    "varietyId": "lme-pb",
-    "asOf": "2026-12-04",
-    "sourceId": "westmetall",
     "trust": "B",
     "changePct": 1.2245,
-    "change": 22.5,
-    "prev": 1837.5,
-    "unit": "美元/吨",
-    "historyStart": "2026-01-02",
-    "freshness": "normal",
+    "sourceId": "westmetall",
+    "points": 236,
     "spark": [
       1903.0,
       1900.5,
@@ -56421,23 +56415,23 @@ window.__MINE_BUNDLE__ = {
       1854.0,
       1860.0
     ],
+    "unit": "美元/吨",
+    "historyStart": "2026-01-02",
+    "prev": 1837.5,
+    "category": "nonferrous",
+    "asOf": "2026-12-04",
     "varietyName": "LME铅",
-    "category": "nonferrous"
+    "varietyId": "lme-pb",
+    "change": 22.5
   },
   {
     "seriesId": "lme-ni-westmetall",
+    "freshness": "normal",
     "latest": 15430.0,
-    "points": 236,
-    "varietyId": "lme-ni",
-    "asOf": "2026-12-04",
-    "sourceId": "westmetall",
     "trust": "B",
     "changePct": -1.248,
-    "change": -195.0,
-    "prev": 15625.0,
-    "unit": "美元/吨",
-    "historyStart": "2026-01-02",
-    "freshness": "normal",
+    "sourceId": "westmetall",
+    "points": 236,
     "spark": [
       17050.0,
       17200.0,
@@ -56452,23 +56446,23 @@ window.__MINE_BUNDLE__ = {
       16190.0,
       15430.0
     ],
+    "unit": "美元/吨",
+    "historyStart": "2026-01-02",
+    "prev": 15625.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-04",
     "varietyName": "LME镍",
-    "category": "nonferrous"
+    "varietyId": "lme-ni",
+    "change": -195.0
   },
   {
     "seriesId": "lme-sn-westmetall",
+    "freshness": "normal",
     "latest": 41700.0,
-    "points": 236,
-    "varietyId": "lme-sn",
-    "asOf": "2026-12-04",
-    "sourceId": "westmetall",
     "trust": "B",
     "changePct": -3.0233,
-    "change": -1300.0,
-    "prev": 43000.0,
-    "unit": "美元/吨",
-    "historyStart": "2026-01-02",
-    "freshness": "normal",
+    "sourceId": "westmetall",
+    "points": 236,
     "spark": [
       48110.0,
       50400.0,
@@ -56483,23 +56477,23 @@ window.__MINE_BUNDLE__ = {
       46350.0,
       41700.0
     ],
+    "unit": "美元/吨",
+    "historyStart": "2026-01-02",
+    "prev": 43000.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-04",
     "varietyName": "LME锡",
-    "category": "nonferrous"
+    "varietyId": "lme-sn",
+    "change": -1300.0
   },
   {
     "seriesId": "cu-shfe-cathode",
+    "freshness": "normal",
     "latest": 93580.0,
-    "points": 259,
-    "varietyId": "cu",
-    "asOf": "2026-12-07",
-    "sourceId": "shfe",
     "trust": "A",
     "changePct": 2.2285,
-    "change": 2040.0,
-    "prev": 91540.0,
-    "unit": "元/吨",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "shfe",
+    "points": 259,
     "spark": [
       93180.0,
       101280.0,
@@ -56514,23 +56508,23 @@ window.__MINE_BUNDLE__ = {
       106410.0,
       93580.0
     ],
+    "unit": "元/吨",
+    "historyStart": null,
+    "prev": 91540.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "铜",
-    "category": "nonferrous"
+    "varietyId": "cu",
+    "change": 2040.0
   },
   {
     "seriesId": "al-shfe-a00",
+    "freshness": "normal",
     "latest": 20075.0,
-    "points": 259,
-    "varietyId": "al",
-    "asOf": "2026-12-07",
-    "sourceId": "shfe",
     "trust": "A",
     "changePct": -2.2401,
-    "change": -460.0,
-    "prev": 20535.0,
-    "unit": "元/吨",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "shfe",
+    "points": 259,
     "spark": [
       22185.0,
       24155.0,
@@ -56545,23 +56539,23 @@ window.__MINE_BUNDLE__ = {
       23180.0,
       20075.0
     ],
+    "unit": "元/吨",
+    "historyStart": null,
+    "prev": 20535.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "铝",
-    "category": "nonferrous"
+    "varietyId": "al",
+    "change": -460.0
   },
   {
     "seriesId": "pb-shfe-1",
+    "freshness": "normal",
     "latest": 15325.0,
-    "points": 259,
-    "varietyId": "pb",
-    "asOf": "2026-12-07",
-    "sourceId": "shfe",
     "trust": "A",
     "changePct": -0.0978,
-    "change": -15.0,
-    "prev": 15340.0,
-    "unit": "元/吨",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "shfe",
+    "points": 259,
     "spark": [
       16880.0,
       17115.0,
@@ -56576,23 +56570,23 @@ window.__MINE_BUNDLE__ = {
       16140.0,
       15325.0
     ],
+    "unit": "元/吨",
+    "historyStart": null,
+    "prev": 15340.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "铅",
-    "category": "nonferrous"
+    "varietyId": "pb",
+    "change": -15.0
   },
   {
     "seriesId": "zn-shfe-0",
+    "freshness": "normal",
     "latest": 23780.0,
-    "points": 259,
-    "varietyId": "zn",
-    "asOf": "2026-12-07",
-    "sourceId": "shfe",
     "trust": "A",
     "changePct": 0.1052,
-    "change": 25.0,
-    "prev": 23755.0,
-    "unit": "元/吨",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "shfe",
+    "points": 259,
     "spark": [
       23075.0,
       24350.0,
@@ -56607,23 +56601,23 @@ window.__MINE_BUNDLE__ = {
       25800.0,
       23780.0
     ],
+    "unit": "元/吨",
+    "historyStart": null,
+    "prev": 23755.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "锌",
-    "category": "nonferrous"
+    "varietyId": "zn",
+    "change": 25.0
   },
   {
     "seriesId": "ni-shfe-1",
+    "freshness": "normal",
     "latest": 116860.0,
-    "points": 259,
-    "varietyId": "ni",
-    "asOf": "2026-12-07",
-    "sourceId": "shfe",
     "trust": "A",
     "changePct": -0.443,
-    "change": -520.0,
-    "prev": 117380.0,
-    "unit": "元/吨",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "shfe",
+    "points": 259,
     "spark": [
       117180.0,
       143060.0,
@@ -56638,23 +56632,23 @@ window.__MINE_BUNDLE__ = {
       122900.0,
       116860.0
     ],
+    "unit": "元/吨",
+    "historyStart": null,
+    "prev": 117380.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "镍",
-    "category": "nonferrous"
+    "varietyId": "ni",
+    "change": -520.0
   },
   {
     "seriesId": "sn-shfe-1",
+    "freshness": "normal",
     "latest": 313010.0,
-    "points": 259,
-    "varietyId": "sn",
-    "asOf": "2026-12-07",
-    "sourceId": "shfe",
     "trust": "A",
     "changePct": 2.6397,
-    "change": 8050.0,
-    "prev": 304960.0,
-    "unit": "元/吨",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "shfe",
+    "points": 259,
     "spark": [
       343970.0,
       419100.0,
@@ -56669,23 +56663,23 @@ window.__MINE_BUNDLE__ = {
       357400.0,
       313010.0
     ],
+    "unit": "元/吨",
+    "historyStart": null,
+    "prev": 304960.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "锡",
-    "category": "nonferrous"
+    "varietyId": "sn",
+    "change": 8050.0
   },
   {
     "seriesId": "au-sge-9999",
+    "freshness": "normal",
     "latest": 807.83,
-    "points": 2418,
-    "varietyId": "au",
-    "asOf": "2026-12-07",
-    "sourceId": "sge",
     "trust": "A",
     "changePct": 3.2384,
-    "change": 25.34,
-    "prev": 782.49,
-    "unit": "元/克",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "sge",
+    "points": 2418,
     "spark": [
       273.89,
       263.18,
@@ -56700,23 +56694,23 @@ window.__MINE_BUNDLE__ = {
       1140.3,
       807.83
     ],
+    "unit": "元/克",
+    "historyStart": null,
+    "prev": 782.49,
+    "category": "precious",
+    "asOf": "2026-12-07",
     "varietyName": "黄金",
-    "category": "precious"
+    "varietyId": "au",
+    "change": 25.34
   },
   {
     "seriesId": "ag-sge-td",
+    "freshness": "normal",
     "latest": 10812.0,
-    "points": 2418,
-    "varietyId": "ag",
-    "asOf": "2026-12-07",
-    "sourceId": "sge",
     "trust": "A",
     "changePct": 5.7615,
-    "change": 589.0,
-    "prev": 10223.0,
-    "unit": "元/千克",
-    "historyStart": null,
-    "freshness": "normal",
+    "sourceId": "sge",
+    "points": 2418,
     "spark": [
       3849.0,
       3479.0,
@@ -56731,23 +56725,23 @@ window.__MINE_BUNDLE__ = {
       23560.0,
       10812.0
     ],
+    "unit": "元/千克",
+    "historyStart": null,
+    "prev": 10223.0,
+    "category": "precious",
+    "asOf": "2026-12-07",
     "varietyName": "白银",
-    "category": "precious"
+    "varietyId": "ag",
+    "change": 589.0
   },
   {
     "seriesId": "cobalt-cnmn",
+    "freshness": "normal",
     "latest": 350500.0,
-    "points": 303,
-    "varietyId": "cobalt",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 350500.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       235000.0,
       260000.0,
@@ -56762,23 +56756,23 @@ window.__MINE_BUNDLE__ = {
       238500.0,
       350500.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 350500.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "钴",
-    "category": "nonferrous"
+    "varietyId": "cobalt",
+    "change": 0.0
   },
   {
     "seriesId": "antimony-cnmn",
+    "freshness": "normal",
     "latest": 93000.0,
-    "points": 303,
-    "varietyId": "antimony",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 1.6393,
-    "change": 1500.0,
-    "prev": 91500.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       193000.0,
       191000.0,
@@ -56793,23 +56787,23 @@ window.__MINE_BUNDLE__ = {
       90500.0,
       93000.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 91500.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "锑",
-    "category": "nonferrous"
+    "varietyId": "antimony",
+    "change": 1500.0
   },
   {
     "seriesId": "magnesium-cnmn",
+    "freshness": "normal",
     "latest": 16850.0,
-    "points": 303,
-    "varietyId": "magnesium",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": -0.59,
-    "change": -100.0,
-    "prev": 16950.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       17350.0,
       18150.0,
@@ -56824,23 +56818,23 @@ window.__MINE_BUNDLE__ = {
       16050.0,
       16850.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 16950.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "镁",
-    "category": "nonferrous"
+    "varietyId": "magnesium",
+    "change": -100.0
   },
   {
     "seriesId": "bismuth-cnmn",
+    "freshness": "normal",
     "latest": 144000.0,
-    "points": 303,
-    "varietyId": "bismuth",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 144000.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       131500.0,
       122500.0,
@@ -56855,23 +56849,23 @@ window.__MINE_BUNDLE__ = {
       121000.0,
       144000.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 144000.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "铋",
-    "category": "nonferrous"
+    "varietyId": "bismuth",
+    "change": 0.0
   },
   {
     "seriesId": "indium-cnmn",
+    "freshness": "normal",
     "latest": 4400.0,
-    "points": 303,
-    "varietyId": "indium",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 4400.0,
-    "unit": "元/千克",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       2495.0,
       2755.0,
@@ -56886,23 +56880,23 @@ window.__MINE_BUNDLE__ = {
       4750.0,
       4400.0
     ],
+    "unit": "元/千克",
+    "historyStart": "2025-04-30",
+    "prev": 4400.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "铟",
-    "category": "nonferrous"
+    "varietyId": "indium",
+    "change": 0.0
   },
   {
     "seriesId": "gallium-cnmn",
+    "freshness": "normal",
     "latest": 1760.0,
-    "points": 303,
-    "varietyId": "gallium",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 1760.0,
-    "unit": "元/千克",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       1725.0,
       1635.0,
@@ -56917,23 +56911,23 @@ window.__MINE_BUNDLE__ = {
       1740.0,
       1760.0
     ],
+    "unit": "元/千克",
+    "historyStart": "2025-04-30",
+    "prev": 1760.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "镓",
-    "category": "nonferrous"
+    "varietyId": "gallium",
+    "change": 0.0
   },
   {
     "seriesId": "cadmium-cnmn",
+    "freshness": "normal",
     "latest": 28750.0,
-    "points": 303,
-    "varietyId": "cadmium",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 28750.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       29250.0,
       27750.0,
@@ -56948,23 +56942,23 @@ window.__MINE_BUNDLE__ = {
       27750.0,
       28750.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 28750.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "镉",
-    "category": "nonferrous"
+    "varietyId": "cadmium",
+    "change": 0.0
   },
   {
     "seriesId": "tellurium-cnmn",
+    "freshness": "normal",
     "latest": 815.0,
-    "points": 303,
-    "varietyId": "tellurium",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 815.0,
-    "unit": "元/千克",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       705.0,
       605.0,
@@ -56979,23 +56973,23 @@ window.__MINE_BUNDLE__ = {
       815.0,
       815.0
     ],
+    "unit": "元/千克",
+    "historyStart": "2025-04-30",
+    "prev": 815.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "碲",
-    "category": "nonferrous"
+    "varietyId": "tellurium",
+    "change": 0.0
   },
   {
     "seriesId": "titanium-sponge-cnmn",
+    "freshness": "normal",
     "latest": 41500.0,
-    "points": 303,
-    "varietyId": "titanium-sponge",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 41500.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       50500.0,
       51500.0,
@@ -57010,23 +57004,23 @@ window.__MINE_BUNDLE__ = {
       44500.0,
       41500.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 41500.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "海绵钛",
-    "category": "nonferrous"
+    "varietyId": "titanium-sponge",
+    "change": 0.0
   },
   {
     "seriesId": "electrolytic-mn-cnmn",
+    "freshness": "normal",
     "latest": 18100.0,
-    "points": 303,
-    "varietyId": "electrolytic-mn",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 18100.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       13900.0,
       13950.0,
@@ -57041,23 +57035,23 @@ window.__MINE_BUNDLE__ = {
       18000.0,
       18100.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 18100.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "电解锰",
-    "category": "nonferrous"
+    "varietyId": "electrolytic-mn",
+    "change": 0.0
   },
   {
     "seriesId": "silicon-metal-cnmn",
+    "freshness": "normal",
     "latest": 9500.0,
-    "points": 303,
-    "varietyId": "silicon-metal",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 9500.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       8200.0,
       9800.0,
@@ -57072,23 +57066,23 @@ window.__MINE_BUNDLE__ = {
       9500.0,
       9500.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 9500.0,
+    "category": "nonferrous",
+    "asOf": "2026-12-07",
     "varietyName": "金属硅",
-    "category": "nonferrous"
+    "varietyId": "silicon-metal",
+    "change": 0.0
   },
   {
     "seriesId": "lithium-hydroxide-cnmn",
+    "freshness": "normal",
     "latest": 77350.0,
-    "points": 303,
-    "varietyId": "lithium-hydroxide",
-    "asOf": "2026-12-07",
-    "sourceId": "cnmn",
     "trust": "B",
     "changePct": -0.9603,
-    "change": -750.0,
-    "prev": 78100.0,
-    "unit": "元/吨",
-    "historyStart": "2025-04-30",
-    "freshness": "normal",
+    "sourceId": "cnmn",
+    "points": 303,
     "spark": [
       62600.0,
       67100.0,
@@ -57103,23 +57097,23 @@ window.__MINE_BUNDLE__ = {
       91100.0,
       77350.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2025-04-30",
+    "prev": 78100.0,
+    "category": "rare",
+    "asOf": "2026-12-07",
     "varietyName": "氢氧化锂",
-    "category": "rare"
+    "varietyId": "lithium-hydroxide",
+    "change": -750.0
   },
   {
     "seriesId": "tungsten-conc-kekuang",
+    "freshness": "normal",
     "latest": 393000.0,
-    "points": 11,
-    "varietyId": "tungsten-conc",
-    "asOf": "2026-12-04",
-    "sourceId": "kekuang",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 393000.0,
-    "unit": "元/吨",
-    "historyStart": "2026-11-17",
-    "freshness": "normal",
+    "sourceId": "kekuang",
+    "points": 11,
     "spark": [
       379000.0,
       382500.0,
@@ -57133,23 +57127,23 @@ window.__MINE_BUNDLE__ = {
       393000.0,
       393000.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2026-11-17",
+    "prev": 393000.0,
+    "category": "rare",
+    "asOf": "2026-12-04",
     "varietyName": "钨精矿",
-    "category": "rare"
+    "varietyId": "tungsten-conc",
+    "change": 0.0
   },
   {
     "seriesId": "apt-kekuang",
+    "freshness": "normal",
     "latest": 570000.0,
-    "points": 11,
-    "varietyId": "apt",
-    "asOf": "2026-12-04",
-    "sourceId": "kekuang",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 570000.0,
-    "unit": "元/吨",
-    "historyStart": "2026-11-17",
-    "freshness": "normal",
+    "sourceId": "kekuang",
+    "points": 11,
     "spark": [
       556667.0,
       730000.0,
@@ -57163,23 +57157,23 @@ window.__MINE_BUNDLE__ = {
       570000.0,
       570000.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2026-11-17",
+    "prev": 570000.0,
+    "category": "rare",
+    "asOf": "2026-12-04",
     "varietyName": "仲钨酸铵",
-    "category": "rare"
+    "varietyId": "apt",
+    "change": 0.0
   },
   {
     "seriesId": "moly-conc-kekuang",
+    "freshness": "normal",
     "latest": 5355.0,
-    "points": 5,
-    "varietyId": "moly-conc",
-    "asOf": "2026-12-04",
-    "sourceId": "kekuang",
     "trust": "B",
     "changePct": 0.1871,
-    "change": 10.0,
-    "prev": 5345.0,
-    "unit": "元/吨度",
-    "historyStart": "2026-11-17",
-    "freshness": "normal",
+    "sourceId": "kekuang",
+    "points": 5,
     "spark": [
       5320.0,
       5385.0,
@@ -57187,23 +57181,23 @@ window.__MINE_BUNDLE__ = {
       5345.0,
       5355.0
     ],
+    "unit": "元/吨度",
+    "historyStart": "2026-11-17",
+    "prev": 5345.0,
+    "category": "rare",
+    "asOf": "2026-12-04",
     "varietyName": "钼精矿",
-    "category": "rare"
+    "varietyId": "moly-conc",
+    "change": 10.0
   },
   {
     "seriesId": "fluorite-100ppi",
+    "freshness": "stale",
     "latest": 3650.0,
-    "points": 104,
-    "varietyId": "fluorite",
-    "asOf": "2026-11-23",
-    "sourceId": "100ppi",
     "trust": "B",
     "changePct": -1.1844,
-    "change": -43.75,
-    "prev": 3693.75,
-    "unit": "元/吨",
-    "historyStart": "2026-03-18",
-    "freshness": "stale",
+    "sourceId": "100ppi",
+    "points": 104,
     "spark": [
       3575.0,
       3537.5,
@@ -57218,23 +57212,23 @@ window.__MINE_BUNDLE__ = {
       3687.5,
       3650.0
     ],
+    "unit": "元/吨",
+    "historyStart": "2026-03-18",
+    "prev": 3693.75,
+    "category": "nonmetal",
+    "asOf": "2026-11-23",
     "varietyName": "萤石",
-    "category": "nonmetal"
+    "varietyId": "fluorite",
+    "change": -43.75
   },
   {
     "seriesId": "phosphate-rock-100ppi",
+    "freshness": "stopped",
     "latest": 663.33,
-    "points": 69,
-    "varietyId": "phosphate-rock",
-    "asOf": "2026-11-01",
-    "sourceId": "100ppi",
     "trust": "B",
     "changePct": 0.0,
-    "change": 0.0,
-    "prev": 663.33,
-    "unit": "元/吨",
-    "historyStart": "2026-03-01",
-    "freshness": "stopped",
+    "sourceId": "100ppi",
+    "points": 69,
     "spark": [
       800.0,
       530.0,
@@ -57249,12 +57243,18 @@ window.__MINE_BUNDLE__ = {
       643.33,
       663.33
     ],
+    "unit": "元/吨",
+    "historyStart": "2026-03-01",
+    "prev": 663.33,
+    "category": "nonmetal",
+    "asOf": "2026-11-01",
     "varietyName": "磷矿石",
-    "category": "nonmetal"
+    "varietyId": "phosphate-rock",
+    "change": 0.0
   }
 ],
   stocks: {
-  "generatedAt": "2026-12-07T20:50:48",
+  "generatedAt": "2026-12-07T23:47:12",
   "source": "新浪财经实时行情（A股：hq.sinajs.cn；港股同源）",
   "companies": [
     {
