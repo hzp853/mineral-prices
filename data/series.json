@@ -1,10 +1,20 @@
 [
   {
-    "id": "iron-ore-sina-main",
-    "historyStart": "2025-11-17",
     "label": "铁矿石 主力连续",
-    "varietyId": "iron-ore",
+    "id": "iron-ore-sina-main",
+    "unit": "元/吨",
     "sourceId": "sina",
+    "freq": "daily",
+    "spec": {
+      "grade": "62% 干基",
+      "delivery": "交易所交割",
+      "tax": "含税",
+      "region": "日照港",
+      "currency": "CNY"
+    },
+    "varietyId": "iron-ore",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -1029,25 +1039,29 @@
       [
         "2026-12-04",
         654.5
+      ],
+      [
+        "2026-12-07",
+        649.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "日照港",
-      "grade": "62% 干基"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "ferrosilicon-sina-main",
-    "historyStart": "2025-11-17",
     "label": "硅铁 主力连续",
-    "varietyId": "ferrosilicon",
+    "id": "ferrosilicon-sina-main",
+    "unit": "元/吨",
     "sourceId": "sina",
+    "freq": "daily",
+    "spec": {
+      "grade": "72# 合格块",
+      "delivery": "交易所交割",
+      "tax": "含税",
+      "region": "宁夏",
+      "currency": "CNY"
+    },
+    "varietyId": "ferrosilicon",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -2072,25 +2086,29 @@
       [
         "2026-12-04",
         5804.0
+      ],
+      [
+        "2026-12-07",
+        5774.0
       ]
-    ],
+    ]
+  },
+  {
+    "label": "锰硅 主力连续",
+    "id": "mn-si-sina-main",
+    "unit": "元/吨",
+    "sourceId": "sina",
     "freq": "daily",
     "spec": {
-      "currency": "CNY",
+      "grade": "FeMn68Si18",
       "delivery": "交易所交割",
       "tax": "含税",
       "region": "宁夏",
-      "grade": "72# 合格块"
+      "currency": "CNY"
     },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
-  },
-  {
-    "id": "mn-si-sina-main",
-    "historyStart": "2025-11-17",
-    "label": "锰硅 主力连续",
     "varietyId": "mn-si",
-    "sourceId": "sina",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -3115,25 +3133,29 @@
       [
         "2026-12-04",
         5786.0
+      ],
+      [
+        "2026-12-07",
+        5764.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "宁夏",
-      "grade": "FeMn68Si18"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "alumina-sina-main",
-    "historyStart": "2025-11-17",
     "label": "氧化铝 主力连续",
-    "varietyId": "alumina",
+    "id": "alumina-sina-main",
+    "unit": "元/吨",
     "sourceId": "sina",
+    "freq": "daily",
+    "spec": {
+      "grade": "AO-1",
+      "delivery": "交易所交割",
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY"
+    },
+    "varietyId": "alumina",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -4158,25 +4180,29 @@
       [
         "2026-12-04",
         2622.0
+      ],
+      [
+        "2026-12-07",
+        2571.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "全国",
-      "grade": "AO-1"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "intl-copper-sina-main",
-    "historyStart": "2025-11-17",
     "label": "国际铜 主力连续",
-    "varietyId": "intl-copper",
+    "id": "intl-copper-sina-main",
+    "unit": "元/吨",
     "sourceId": "sina",
+    "freq": "daily",
+    "spec": {
+      "grade": "BC-1",
+      "delivery": "交易所交割",
+      "tax": "含税",
+      "region": "保税区",
+      "currency": "CNY"
+    },
+    "varietyId": "intl-copper",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -5201,25 +5227,29 @@
       [
         "2026-12-04",
         81720.0
+      ],
+      [
+        "2026-12-07",
+        83810.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "保税区",
-      "grade": "BC-1"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "lithium-carbonate-sina-main",
-    "historyStart": "2025-11-17",
     "label": "碳酸锂 主力连续",
-    "varietyId": "lithium-carbonate",
+    "id": "lithium-carbonate-sina-main",
+    "unit": "元/吨",
     "sourceId": "sina",
+    "freq": "daily",
+    "spec": {
+      "grade": "电池级",
+      "delivery": "交易所交割",
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY"
+    },
+    "varietyId": "lithium-carbonate",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -6244,25 +6274,29 @@
       [
         "2026-12-04",
         85340.0
+      ],
+      [
+        "2026-12-07",
+        83260.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "全国",
-      "grade": "电池级"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "industrial-silicon-sina-main",
-    "historyStart": "2025-11-17",
     "label": "工业硅 主力连续",
-    "varietyId": "industrial-silicon",
+    "id": "industrial-silicon-sina-main",
+    "unit": "元/吨",
     "sourceId": "sina",
+    "freq": "daily",
+    "spec": {
+      "grade": "553# 通氧",
+      "delivery": "交易所交割",
+      "tax": "含税",
+      "region": "新疆",
+      "currency": "CNY"
+    },
+    "varietyId": "industrial-silicon",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -7287,25 +7321,29 @@
       [
         "2026-12-04",
         8480.0
+      ],
+      [
+        "2026-12-07",
+        8330.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "新疆",
-      "grade": "553# 通氧"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "polysilicon-sina-main",
-    "historyStart": "2025-11-17",
     "label": "多晶硅 主力连续",
-    "varietyId": "polysilicon",
+    "id": "polysilicon-sina-main",
+    "unit": "元/吨",
     "sourceId": "sina",
+    "freq": "daily",
+    "spec": {
+      "grade": "N型复投料",
+      "delivery": "交易所交割",
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY"
+    },
+    "varietyId": "polysilicon",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-11-17",
     "points": [
       [
         "2025-11-17",
@@ -8330,25 +8368,29 @@
       [
         "2026-12-04",
         32900.0
+      ],
+      [
+        "2026-12-07",
+        32510.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "交易所交割",
-      "tax": "含税",
-      "region": "全国",
-      "grade": "N型复投料"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "lme-cu-westmetall",
-    "historyStart": "2026-01-02",
     "label": "LME铜 现货结算",
-    "varietyId": "lme-cu",
+    "id": "lme-cu-westmetall",
+    "unit": "美元/吨",
     "sourceId": "westmetall",
+    "freq": "daily",
+    "spec": {
+      "grade": "LME 标准",
+      "delivery": "现货结算",
+      "tax": "不含税",
+      "region": "伦敦",
+      "currency": "USD"
+    },
+    "varietyId": "lme-cu",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-01-02",
     "points": [
       [
         "2026-01-02",
@@ -9289,25 +9331,29 @@
       [
         "2026-12-03",
         12276.5
+      ],
+      [
+        "2026-12-04",
+        12106.5
       ]
-    ],
+    ]
+  },
+  {
+    "label": "LME铝 现货结算",
+    "id": "lme-al-westmetall",
+    "unit": "美元/吨",
+    "sourceId": "westmetall",
     "freq": "daily",
     "spec": {
-      "currency": "USD",
+      "grade": "LME 标准",
       "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "grade": "LME 标准"
+      "currency": "USD"
     },
-    "updatedAt": "2026-12-03",
-    "unit": "美元/吨"
-  },
-  {
-    "id": "lme-al-westmetall",
-    "historyStart": "2026-01-02",
-    "label": "LME铝 现货结算",
     "varietyId": "lme-al",
-    "sourceId": "westmetall",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-01-02",
     "points": [
       [
         "2026-01-02",
@@ -10248,25 +10294,29 @@
       [
         "2026-12-03",
         2910.5
+      ],
+      [
+        "2026-12-04",
+        2997.5
       ]
-    ],
+    ]
+  },
+  {
+    "label": "LME锌 现货结算",
+    "id": "lme-zn-westmetall",
+    "unit": "美元/吨",
+    "sourceId": "westmetall",
     "freq": "daily",
     "spec": {
-      "currency": "USD",
+      "grade": "LME 标准",
       "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "grade": "LME 标准"
+      "currency": "USD"
     },
-    "updatedAt": "2026-12-03",
-    "unit": "美元/吨"
-  },
-  {
-    "id": "lme-zn-westmetall",
-    "historyStart": "2026-01-02",
-    "label": "LME锌 现货结算",
     "varietyId": "lme-zn",
-    "sourceId": "westmetall",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-01-02",
     "points": [
       [
         "2026-01-02",
@@ -11207,25 +11257,29 @@
       [
         "2026-12-03",
         3525.5
+      ],
+      [
+        "2026-12-04",
+        3538.5
       ]
-    ],
+    ]
+  },
+  {
+    "label": "LME铅 现货结算",
+    "id": "lme-pb-westmetall",
+    "unit": "美元/吨",
+    "sourceId": "westmetall",
     "freq": "daily",
     "spec": {
-      "currency": "USD",
+      "grade": "LME 标准",
       "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "grade": "LME 标准"
+      "currency": "USD"
     },
-    "updatedAt": "2026-12-03",
-    "unit": "美元/吨"
-  },
-  {
-    "id": "lme-pb-westmetall",
-    "historyStart": "2026-01-02",
-    "label": "LME铅 现货结算",
     "varietyId": "lme-pb",
-    "sourceId": "westmetall",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-01-02",
     "points": [
       [
         "2026-01-02",
@@ -12166,25 +12220,29 @@
       [
         "2026-12-03",
         1837.5
+      ],
+      [
+        "2026-12-04",
+        1860.0
       ]
-    ],
+    ]
+  },
+  {
+    "label": "LME镍 现货结算",
+    "id": "lme-ni-westmetall",
+    "unit": "美元/吨",
+    "sourceId": "westmetall",
     "freq": "daily",
     "spec": {
-      "currency": "USD",
+      "grade": "LME 标准",
       "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "grade": "LME 标准"
+      "currency": "USD"
     },
-    "updatedAt": "2026-12-03",
-    "unit": "美元/吨"
-  },
-  {
-    "id": "lme-ni-westmetall",
-    "historyStart": "2026-01-02",
-    "label": "LME镍 现货结算",
     "varietyId": "lme-ni",
-    "sourceId": "westmetall",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-01-02",
     "points": [
       [
         "2026-01-02",
@@ -13125,25 +13183,29 @@
       [
         "2026-12-03",
         15625.0
+      ],
+      [
+        "2026-12-04",
+        15430.0
       ]
-    ],
+    ]
+  },
+  {
+    "label": "LME锡 现货结算",
+    "id": "lme-sn-westmetall",
+    "unit": "美元/吨",
+    "sourceId": "westmetall",
     "freq": "daily",
     "spec": {
-      "currency": "USD",
+      "grade": "LME 标准",
       "delivery": "现货结算",
       "tax": "不含税",
       "region": "伦敦",
-      "grade": "LME 标准"
+      "currency": "USD"
     },
-    "updatedAt": "2026-12-03",
-    "unit": "美元/吨"
-  },
-  {
-    "id": "lme-sn-westmetall",
-    "historyStart": "2026-01-02",
-    "label": "LME锡 现货结算",
     "varietyId": "lme-sn",
-    "sourceId": "westmetall",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-01-02",
     "points": [
       [
         "2026-01-02",
@@ -14084,18 +14146,12 @@
       [
         "2026-12-03",
         43000.0
+      ],
+      [
+        "2026-12-04",
+        41700.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "USD",
-      "delivery": "现货结算",
-      "tax": "不含税",
-      "region": "伦敦",
-      "grade": "LME 标准"
-    },
-    "updatedAt": "2026-12-03",
-    "unit": "美元/吨"
+    ]
   },
   {
     "id": "cu-shfe-cathode",
@@ -14111,7 +14167,7 @@
     },
     "unit": "元/吨",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2025-11-12",
@@ -15144,6 +15200,10 @@
       [
         "2026-12-04",
         91540.0
+      ],
+      [
+        "2026-12-07",
+        93580.0
       ]
     ],
     "demo": false
@@ -15162,7 +15222,7 @@
     },
     "unit": "元/吨",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2025-11-12",
@@ -16195,6 +16255,10 @@
       [
         "2026-12-04",
         20535.0
+      ],
+      [
+        "2026-12-07",
+        20075.0
       ]
     ],
     "demo": false
@@ -16213,7 +16277,7 @@
     },
     "unit": "元/吨",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2025-11-12",
@@ -17246,6 +17310,10 @@
       [
         "2026-12-04",
         15340.0
+      ],
+      [
+        "2026-12-07",
+        15325.0
       ]
     ],
     "demo": false
@@ -17264,7 +17332,7 @@
     },
     "unit": "元/吨",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2025-11-12",
@@ -18297,6 +18365,10 @@
       [
         "2026-12-04",
         23755.0
+      ],
+      [
+        "2026-12-07",
+        23780.0
       ]
     ],
     "demo": false
@@ -18315,7 +18387,7 @@
     },
     "unit": "元/吨",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2025-11-12",
@@ -19348,6 +19420,10 @@
       [
         "2026-12-04",
         117380.0
+      ],
+      [
+        "2026-12-07",
+        116860.0
       ]
     ],
     "demo": false
@@ -19366,7 +19442,7 @@
     },
     "unit": "元/吨",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2025-11-12",
@@ -20399,6 +20475,10 @@
       [
         "2026-12-04",
         304960.0
+      ],
+      [
+        "2026-12-07",
+        313010.0
       ]
     ],
     "demo": false
@@ -20417,7 +20497,7 @@
     },
     "unit": "元/克",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2016-12-19",
@@ -30086,6 +30166,10 @@
       [
         "2026-12-04",
         782.49
+      ],
+      [
+        "2026-12-07",
+        807.83
       ]
     ],
     "demo": false
@@ -30104,7 +30188,7 @@
     },
     "unit": "元/千克",
     "freq": "daily",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-07",
     "points": [
       [
         "2016-12-16",
@@ -39773,16 +39857,31 @@
       [
         "2026-12-04",
         10223.0
+      ],
+      [
+        "2026-12-07",
+        10812.0
       ]
     ],
     "demo": false
   },
   {
-    "id": "cobalt-cnmn",
-    "historyStart": "2025-04-30",
     "label": "钴 钴(99.8%)",
-    "varietyId": "cobalt",
+    "id": "cobalt-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "345000-356000",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "钴(99.8%)"
+    },
+    "varietyId": "cobalt",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -40991,26 +41090,30 @@
       [
         "2026-12-04",
         350500.0
+      ],
+      [
+        "2026-12-07",
+        350500.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "钴(99.8%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "345000-356000",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "antimony-cnmn",
-    "historyStart": "2025-04-30",
     "label": "锑 锑(0#,99.91%)",
-    "varietyId": "antimony",
+    "id": "antimony-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "91000-95000",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "锑(0#,99.91%)"
+    },
+    "varietyId": "antimony",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -42219,26 +42322,30 @@
       [
         "2026-12-04",
         91500.0
+      ],
+      [
+        "2026-12-07",
+        93000.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "锑(0#,99.91%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "89000-94000",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "magnesium-cnmn",
-    "historyStart": "2025-04-30",
     "label": "镁 镁(1#，99.95%)",
-    "varietyId": "magnesium",
+    "id": "magnesium-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "16800-16900",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "镁(1#，99.95%)"
+    },
+    "varietyId": "magnesium",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -43447,26 +43554,30 @@
       [
         "2026-12-04",
         16950.0
+      ],
+      [
+        "2026-12-07",
+        16850.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "镁(1#，99.95%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "16900-17000",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "bismuth-cnmn",
-    "historyStart": "2025-04-30",
     "label": "铋 铋(99.99%)",
-    "varietyId": "bismuth",
+    "id": "bismuth-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "143000-145000",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "铋(99.99%)"
+    },
+    "varietyId": "bismuth",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -44675,26 +44786,30 @@
       [
         "2026-12-04",
         144000.0
+      ],
+      [
+        "2026-12-07",
+        144000.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "铋(99.99%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "143000-145000",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "indium-cnmn",
-    "historyStart": "2025-04-30",
     "label": "铟 铟(99.99%)",
-    "varietyId": "indium",
+    "id": "indium-cnmn",
+    "unit": "元/千克",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "4350-4450",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "铟(99.99%)"
+    },
+    "varietyId": "indium",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -45903,26 +46018,30 @@
       [
         "2026-12-04",
         4400.0
+      ],
+      [
+        "2026-12-07",
+        4400.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "铟(99.99%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "4350-4450",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/千克"
+    ]
   },
   {
-    "id": "gallium-cnmn",
-    "historyStart": "2025-04-30",
     "label": "镓 镓(99.99%)",
-    "varietyId": "gallium",
+    "id": "gallium-cnmn",
+    "unit": "元/千克",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "1740-1780",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "镓(99.99%)"
+    },
+    "varietyId": "gallium",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -47131,26 +47250,30 @@
       [
         "2026-12-04",
         1760.0
+      ],
+      [
+        "2026-12-07",
+        1760.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "镓(99.99%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "1740-1780",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/千克"
+    ]
   },
   {
-    "id": "cadmium-cnmn",
-    "historyStart": "2025-04-30",
     "label": "镉 镉(1#，99.99%)",
-    "varietyId": "cadmium",
+    "id": "cadmium-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "28500-29000",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "镉(1#，99.99%)"
+    },
+    "varietyId": "cadmium",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -48359,26 +48482,30 @@
       [
         "2026-12-04",
         28750.0
+      ],
+      [
+        "2026-12-07",
+        28750.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "镉(1#，99.99%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "28500-29000",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "tellurium-cnmn",
-    "historyStart": "2025-04-30",
     "label": "碲 碲(99.99%)",
-    "varietyId": "tellurium",
+    "id": "tellurium-cnmn",
+    "unit": "元/千克",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "810-820",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "碲(99.99%)"
+    },
+    "varietyId": "tellurium",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -49587,26 +49714,30 @@
       [
         "2026-12-04",
         815.0
+      ],
+      [
+        "2026-12-07",
+        815.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "碲(99.99%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "810-820",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/千克"
+    ]
   },
   {
-    "id": "titanium-sponge-cnmn",
-    "historyStart": "2025-04-30",
     "label": "海绵钛 海绵钛(&ge;97-98%)",
-    "varietyId": "titanium-sponge",
+    "id": "titanium-sponge-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "41000-42000",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "海绵钛(&ge;97-98%)"
+    },
+    "varietyId": "titanium-sponge",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -50815,26 +50946,30 @@
       [
         "2026-12-04",
         41500.0
+      ],
+      [
+        "2026-12-07",
+        41500.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "海绵钛(&ge;97-98%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "41000-42000",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "electrolytic-mn-cnmn",
-    "historyStart": "2025-04-30",
     "label": "电解锰 电解锰(1#，袋装，99.7%)",
-    "varietyId": "electrolytic-mn",
+    "id": "electrolytic-mn-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "18000-18200",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "电解锰(1#，袋装，99.7%)"
+    },
+    "varietyId": "electrolytic-mn",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -52043,26 +52178,30 @@
       [
         "2026-12-04",
         18100.0
+      ],
+      [
+        "2026-12-07",
+        18100.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "电解锰(1#，袋装，99.7%)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "18000-18200",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "silicon-metal-cnmn",
-    "historyStart": "2025-04-30",
     "label": "金属硅 金属硅(553#)",
-    "varietyId": "silicon-metal",
+    "id": "silicon-metal-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "9400-9600",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "金属硅(553#)"
+    },
+    "varietyId": "silicon-metal",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -53271,26 +53410,30 @@
       [
         "2026-12-04",
         9500.0
+      ],
+      [
+        "2026-12-07",
+        9500.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "金属硅(553#)",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "9400-9600",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
-    "id": "lithium-hydroxide-cnmn",
-    "historyStart": "2025-04-30",
     "label": "氢氧化锂 电池级氢氧化锂",
-    "varietyId": "lithium-hydroxide",
+    "id": "lithium-hydroxide-cnmn",
+    "unit": "元/吨",
     "sourceId": "cnmn",
+    "freq": "daily",
+    "spec": {
+      "currency": "CNY",
+      "quote": "75600-79100",
+      "region": "上海",
+      "tax": "含税",
+      "delivery": "现货",
+      "grade": "电池级氢氧化锂"
+    },
+    "varietyId": "lithium-hydroxide",
+    "updatedAt": "2026-12-07",
+    "historyStart": "2025-04-30",
     "points": [
       [
         "2025-04-30",
@@ -54499,26 +54642,29 @@
       [
         "2026-12-04",
         78100.0
+      ],
+      [
+        "2026-12-07",
+        77350.0
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "grade": "电池级氢氧化锂",
-      "currency": "CNY",
-      "region": "上海",
-      "quote": "76600-79600",
-      "delivery": "现货",
-      "tax": "含税"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
+    ]
   },
   {
+    "label": "钨精矿 30,000 元/千克",
     "id": "tungsten-conc-kekuang",
-    "historyStart": "2026-11-17",
-    "label": "钨精矿 393,000 元/吨",
-    "varietyId": "tungsten-conc",
+    "unit": "元/吨",
     "sourceId": "kekuang",
+    "freq": "irregular",
+    "spec": {
+      "grade": "30,000 元/千克",
+      "delivery": "现货",
+      "tax": "未知",
+      "region": "全国",
+      "currency": "CNY"
+    },
+    "varietyId": "tungsten-conc",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-11-17",
     "points": [
       [
         "2026-11-17",
@@ -54546,7 +54692,7 @@
       ],
       [
         "2026-11-26",
-        393000.0
+        30000.0
       ],
       [
         "2026-11-27",
@@ -54564,24 +54710,24 @@
         "2026-12-04",
         393000.0
       ]
-    ],
+    ]
+  },
+  {
+    "label": "仲钨酸铵 573000 元/吨",
+    "id": "apt-kekuang",
+    "unit": "元/吨",
+    "sourceId": "kekuang",
     "freq": "irregular",
     "spec": {
-      "currency": "CNY",
+      "grade": "573000 元/吨",
       "delivery": "现货",
       "tax": "未知",
       "region": "全国",
-      "grade": "393,000 元/吨"
+      "currency": "CNY"
     },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
-  },
-  {
-    "id": "apt-kekuang",
-    "historyStart": "2026-11-17",
-    "label": "仲钨酸铵 573000 元/吨",
     "varietyId": "apt",
-    "sourceId": "kekuang",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-11-17",
     "points": [
       [
         "2026-11-17",
@@ -54627,24 +54773,24 @@
         "2026-12-04",
         570000.0
       ]
-    ],
+    ]
+  },
+  {
+    "label": "钼精矿 5,300-5,330 元/吨度",
+    "id": "moly-conc-kekuang",
+    "unit": "元/吨度",
+    "sourceId": "kekuang",
     "freq": "irregular",
     "spec": {
-      "currency": "CNY",
+      "grade": "5,300-5,330 元/吨度",
       "delivery": "现货",
       "tax": "未知",
       "region": "全国",
-      "grade": "573000 元/吨"
+      "currency": "CNY"
     },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨"
-  },
-  {
-    "id": "moly-conc-kekuang",
-    "historyStart": "2026-11-17",
-    "label": "钼精矿 5,300-5,330 元/吨度",
     "varietyId": "moly-conc",
-    "sourceId": "kekuang",
+    "updatedAt": "2026-12-04",
+    "historyStart": "2026-11-17",
     "points": [
       [
         "2026-11-17",
@@ -54666,24 +54812,24 @@
         "2026-12-04",
         5355.0
       ]
-    ],
-    "freq": "irregular",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "现货",
-      "tax": "未知",
-      "region": "全国",
-      "grade": "5,300-5,330 元/吨度"
-    },
-    "updatedAt": "2026-12-04",
-    "unit": "元/吨度"
+    ]
   },
   {
-    "id": "fluorite-100ppi",
-    "historyStart": "2026-03-18",
     "label": "萤石 生意社基准价",
-    "varietyId": "fluorite",
+    "id": "fluorite-100ppi",
+    "unit": "元/吨",
     "sourceId": "100ppi",
+    "freq": "weekly",
+    "spec": {
+      "grade": "CaF₂ 97% 湿粉",
+      "delivery": "出厂",
+      "tax": "含税",
+      "region": "全国",
+      "currency": "CNY"
+    },
+    "varietyId": "fluorite",
+    "updatedAt": "2026-11-23",
+    "historyStart": "2026-03-18",
     "points": [
       [
         "2026-03-18",
@@ -55101,24 +55247,24 @@
         "2026-11-23",
         3650.0
       ]
-    ],
-    "freq": "weekly",
+    ]
+  },
+  {
+    "label": "磷矿石 生意社基准价",
+    "id": "phosphate-rock-100ppi",
+    "unit": "元/吨",
+    "sourceId": "100ppi",
+    "freq": "daily",
     "spec": {
-      "currency": "CNY",
+      "grade": "综合基准价（品位未细分）",
       "delivery": "出厂",
       "tax": "含税",
       "region": "全国",
-      "grade": "CaF₂ 97% 湿粉"
+      "currency": "CNY"
     },
-    "updatedAt": "2026-11-23",
-    "unit": "元/吨"
-  },
-  {
-    "id": "phosphate-rock-100ppi",
-    "historyStart": "2026-03-01",
-    "label": "磷矿石 生意社基准价",
     "varietyId": "phosphate-rock",
-    "sourceId": "100ppi",
+    "updatedAt": "2026-11-01",
+    "historyStart": "2026-03-01",
     "points": [
       [
         "2026-03-01",
@@ -55396,16 +55542,6 @@
         "2026-11-01",
         663.33
       ]
-    ],
-    "freq": "daily",
-    "spec": {
-      "currency": "CNY",
-      "delivery": "出厂",
-      "tax": "含税",
-      "region": "全国",
-      "grade": "综合基准价（品位未细分）"
-    },
-    "updatedAt": "2026-11-01",
-    "unit": "元/吨"
+    ]
   }
 ]
