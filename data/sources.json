@@ -1,65 +1,65 @@
 [
   {
     "type": "exchange",
-    "freq": "daily",
-    "id": "shfe",
     "name": "上海期货交易所",
-    "trust": "A",
+    "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。",
     "url": "https://www.shfe.com.cn/",
-    "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。"
+    "trust": "A",
+    "freq": "daily",
+    "id": "shfe"
   },
   {
     "type": "exchange",
-    "freq": "daily",
-    "id": "sge",
     "name": "上海黄金交易所",
-    "trust": "A",
+    "note": "交易所官方每日行情。",
     "url": "https://www.sge.com.cn/",
-    "note": "交易所官方每日行情。"
+    "trust": "A",
+    "freq": "daily",
+    "id": "sge"
   },
   {
     "type": "media",
-    "freq": "daily",
-    "id": "sina",
     "name": "新浪财经",
-    "trust": "B",
+    "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。",
     "url": "https://finance.sina.com.cn/futures/",
-    "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。"
+    "trust": "B",
+    "freq": "daily",
+    "id": "sina"
   },
   {
     "type": "media",
-    "freq": "daily",
-    "id": "cnmn",
     "name": "中国有色网",
-    "trust": "B",
+    "note": "上海金属现货报价（小金属），每日 10:00/11:30 更新，取区间中间值。",
     "url": "https://www.cnmn.com.cn/",
-    "note": "上海金属现货报价（小金属），每日 10:00/11:30 更新，取区间中间值。"
+    "trust": "B",
+    "freq": "daily",
+    "id": "cnmn"
   },
   {
     "type": "media",
-    "freq": "irregular",
-    "id": "kekuang",
     "name": "科矿网",
-    "trust": "B",
+    "note": "稀土与非金属矿报价，不定期更新（偏周更）。",
     "url": "http://www.kekuang.cn/",
-    "note": "稀土与非金属矿报价，不定期更新（偏周更）。"
+    "trust": "B",
+    "freq": "irregular",
+    "id": "kekuang"
   },
   {
     "type": "media",
-    "freq": "daily",
-    "id": "westmetall",
     "name": "Westmetall（LME 镜像）",
-    "trust": "B",
+    "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。",
     "url": "https://www.westmetall.com/en/markdaten.php",
-    "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。"
+    "trust": "B",
+    "freq": "daily",
+    "id": "westmetall"
   },
   {
     "type": "media",
-    "freq": "daily",
-    "id": "100ppi",
     "name": "生意社（100ppi）",
-    "trust": "B",
+    "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价，历史约半年。",
     "url": "https://www.100ppi.com/",
-    "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价，历史约半年。"
+    "trust": "B",
+    "freq": "daily",
+    "id": "100ppi"
   }
 ]
