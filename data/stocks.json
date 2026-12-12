@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:36:13",
+  "generatedAt": "2026-12-12T03:17:48",
   "source": "新浪财经实时行情（A股：hq.sinajs.cn；港股同源）",
   "companies": [
     {
@@ -878,10 +878,10 @@
       "name": "中国宏桥",
       "code": "hk01378",
       "market": "HK",
-      "price": 16.77,
+      "price": 16.81,
       "prevClose": 16.87,
-      "change": -0.1,
-      "changePct": -0.59,
+      "change": -0.06,
+      "changePct": -0.36,
       "currency": "HKD",
       "asOf": "2026-12-11",
       "varieties": [
@@ -894,10 +894,10 @@
       "name": "五矿资源",
       "code": "hk01208",
       "market": "HK",
-      "price": 5.95,
+      "price": 5.96,
       "prevClose": 6.08,
       "change": -0.12,
-      "changePct": -2.06,
+      "changePct": -1.98,
       "currency": "HKD",
       "asOf": "2026-12-11",
       "varieties": [
@@ -910,10 +910,10 @@
       "name": "紫金矿业H",
       "code": "hk02899",
       "market": "HK",
-      "price": 24.92,
+      "price": 24.9,
       "prevClose": 25.56,
-      "change": -0.64,
-      "changePct": -2.5,
+      "change": -0.66,
+      "changePct": -2.58,
       "currency": "HKD",
       "asOf": "2026-12-11",
       "varieties": [
@@ -926,10 +926,10 @@
       "name": "招金矿业",
       "code": "hk01818",
       "market": "HK",
-      "price": 16.08,
+      "price": 16.1,
       "prevClose": 16.36,
-      "change": -0.28,
-      "changePct": -1.71,
+      "change": -0.26,
+      "changePct": -1.59,
       "currency": "HKD",
       "asOf": "2026-12-11",
       "varieties": [

@@ -1,6 +1,6 @@
 [
   {
-    "ranAt": "2026-12-12T00:36:09+00:00",
+    "ranAt": "2026-12-12T03:17:45+00:00",
     "dataAsOf": "2026-12-11",
     "demoSeries": [],
     "realSeries": [
@@ -41,62 +41,63 @@
       "tungsten-conc-kekuang",
       "apt-kekuang",
       "moly-conc-kekuang",
+      "sulfur-kekuang",
       "fluorite-100ppi",
       "phosphate-rock-100ppi"
     ],
     "steps": [
       {
         "seriesId": "cu-shfe-cathode",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "al-shfe-a00",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "pb-shfe-1",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "zn-shfe-0",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "ni-shfe-1",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "sn-shfe-1",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "au-sge-9999",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "ag-sge-td",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       }
     ]
   },
   {
-    "series": 40,
-    "dataAsOf": "2026-12-11",
-    "at": "2026-12-12T00:38:42",
-    "varieties": 40,
     "missing": [
       {
-        "reason": "科矿网未找到 鳞片石墨",
-        "variety": "石墨"
+        "variety": "石墨",
+        "reason": "科矿网未找到 鳞片石墨"
       }
-    ]
+    ],
+    "at": "2026-12-12T03:20:19",
+    "series": 40,
+    "dataAsOf": "2026-12-11",
+    "varieties": 40
   }
 ]
