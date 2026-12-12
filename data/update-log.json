@@ -1,7 +1,7 @@
 [
   {
-    "ranAt": "2026-12-11T03:21:20+00:00",
-    "dataAsOf": "2026-12-10",
+    "ranAt": "2026-12-12T00:36:09+00:00",
+    "dataAsOf": "2026-12-11",
     "demoSeries": [],
     "realSeries": [
       "iron-ore-sina-main",
@@ -47,60 +47,56 @@
     "steps": [
       {
         "seriesId": "cu-shfe-cathode",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       },
       {
         "seriesId": "al-shfe-a00",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       },
       {
         "seriesId": "pb-shfe-1",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       },
       {
         "seriesId": "zn-shfe-0",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       },
       {
         "seriesId": "ni-shfe-1",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       },
       {
         "seriesId": "sn-shfe-1",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       },
       {
         "seriesId": "au-sge-9999",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       },
       {
         "seriesId": "ag-sge-td",
-        "added": 0,
-        "status": "noop"
+        "added": 1,
+        "status": "ok"
       }
     ]
   },
   {
-    "dataAsOf": "2026-12-10",
-    "varieties": 39,
+    "series": 40,
+    "dataAsOf": "2026-12-11",
+    "at": "2026-12-12T00:38:42",
+    "varieties": 40,
     "missing": [
       {
-        "variety": "石墨",
-        "reason": "科矿网未找到 鳞片石墨"
-      },
-      {
-        "variety": "硫磺",
-        "reason": "科矿网未找到 硫磺"
+        "reason": "科矿网未找到 鳞片石墨",
+        "variety": "石墨"
       }
-    ],
-    "series": 39,
-    "at": "2026-12-11T03:23:37"
+    ]
   }
 ]
