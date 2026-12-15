@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T03:48:21",
+  "generatedAt": "2026-12-15T07:38:14",
   "tradeDate": "2026-12-15",
   "count": 16,
   "note": "分时数据为新浪期货「主力合约连续」，与站内现货/交易所日线口径不同，仅用于日内走势参考。",
@@ -11,8 +11,8 @@
       "unit": "元/克",
       "date": "2026-12-15",
       "prevClose": 799.68,
-      "count": 468,
-      "kb": 23.9
+      "count": 559,
+      "kb": 28.5
     },
     "ag-sge-td": {
       "file": "ag-sge-td.json",
@@ -21,8 +21,8 @@
       "unit": "元/千克",
       "date": "2026-12-15",
       "prevClose": 10227.0,
-      "count": 468,
-      "kb": 24.2
+      "count": 559,
+      "kb": 28.9
     },
     "cu-shfe-cathode": {
       "file": "cu-shfe-cathode.json",
@@ -31,8 +31,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 91020.0,
-      "count": 376,
-      "kb": 19.6
+      "count": 467,
+      "kb": 24.4
     },
     "al-shfe-a00": {
       "file": "al-shfe-a00.json",
@@ -41,8 +41,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 18860.0,
-      "count": 378,
-      "kb": 19.7
+      "count": 469,
+      "kb": 24.5
     },
     "pb-shfe-1": {
       "file": "pb-shfe-1.json",
@@ -51,8 +51,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 15470.0,
-      "count": 372,
-      "kb": 19.4
+      "count": 463,
+      "kb": 24.1
     },
     "zn-shfe-0": {
       "file": "zn-shfe-0.json",
@@ -61,8 +61,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 23080.0,
-      "count": 377,
-      "kb": 19.7
+      "count": 468,
+      "kb": 24.4
     },
     "ni-shfe-1": {
       "file": "ni-shfe-1.json",
@@ -71,8 +71,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 115900.0,
-      "count": 375,
-      "kb": 20.0
+      "count": 466,
+      "kb": 24.8
     },
     "sn-shfe-1": {
       "file": "sn-shfe-1.json",
@@ -81,8 +81,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 313460.0,
-      "count": 378,
-      "kb": 20.1
+      "count": 469,
+      "kb": 24.9
     },
     "intl-copper-sina-main": {
       "file": "intl-copper-sina-main.json",
@@ -91,8 +91,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 81620.0,
-      "count": 354,
-      "kb": 18.5
+      "count": 443,
+      "kb": 23.1
     },
     "iron-ore-sina-main": {
       "file": "iron-ore-sina-main.json",
@@ -101,8 +101,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 619.0,
-      "count": 255,
-      "kb": 12.9
+      "count": 345,
+      "kb": 17.4
     },
     "lithium-carbonate-sina-main": {
       "file": "lithium-carbonate-sina-main.json",
@@ -111,8 +111,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 85060.0,
-      "count": 136,
-      "kb": 7.2
+      "count": 226,
+      "kb": 11.9
     },
     "industrial-silicon-sina-main": {
       "file": "industrial-silicon-sina-main.json",
@@ -121,8 +121,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 8220.0,
-      "count": 136,
-      "kb": 7.1
+      "count": 227,
+      "kb": 11.7
     },
     "polysilicon-sina-main": {
       "file": "polysilicon-sina-main.json",
@@ -131,8 +131,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 32330.0,
-      "count": 136,
-      "kb": 7.2
+      "count": 226,
+      "kb": 11.9
     },
     "alumina-sina-main": {
       "file": "alumina-sina-main.json",
@@ -141,8 +141,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 2628.0,
-      "count": 374,
-      "kb": 19.2
+      "count": 464,
+      "kb": 23.8
     },
     "ferrosilicon-sina-main": {
       "file": "ferrosilicon-sina-main.json",
@@ -151,8 +151,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 5700.0,
-      "count": 136,
-      "kb": 7.1
+      "count": 226,
+      "kb": 11.7
     },
     "mn-si-sina-main": {
       "file": "mn-si-sina-main.json",
@@ -161,8 +161,8 @@
       "unit": "元/吨",
       "date": "2026-12-15",
       "prevClose": 5784.0,
-      "count": 135,
-      "kb": 7.0
+      "count": 225,
+      "kb": 11.6
     }
   }
 }
