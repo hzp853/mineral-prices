@@ -1,6 +1,6 @@
 [
   {
-    "ranAt": "2026-12-16T18:04:06+00:00",
+    "ranAt": "2026-12-16T19:54:55+00:00",
     "dataAsOf": "2026-12-16",
     "demoSeries": [],
     "realSeries": [
@@ -47,48 +47,48 @@
     "steps": [
       {
         "seriesId": "cu-shfe-cathode",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "al-shfe-a00",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "pb-shfe-1",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "zn-shfe-0",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "ni-shfe-1",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "sn-shfe-1",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "au-sge-9999",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       },
       {
         "seriesId": "ag-sge-td",
-        "added": 1,
-        "status": "ok"
+        "added": 0,
+        "status": "noop"
       }
     ]
   },
   {
-    "dataAsOf": "2026-12-16",
+    "series": 39,
     "missing": [
       {
         "reason": "科矿网未找到 鳞片石墨",
@@ -100,7 +100,7 @@
       }
     ],
     "varieties": 39,
-    "at": "2026-12-16T18:06:52",
-    "series": 39
+    "at": "2026-12-16T19:56:57",
+    "dataAsOf": "2026-12-16"
   }
 ]
