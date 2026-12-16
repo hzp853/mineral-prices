@@ -1,392 +1,392 @@
 [
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "ferrosilicon-sina-main",
+    "category": "ferrous",
     "name": "硅铁",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "硅铁期货主力连续收盘价。",
-    "category": "ferrous",
+    "aliases": [],
     "id": "ferrosilicon",
-    "aliases": []
+    "description": "硅铁期货主力连续收盘价。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "iron-ore-sina-main",
+    "category": "ferrous",
     "name": "铁矿石",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "进口铁矿石主力合约折算价，元/吨。",
-    "category": "ferrous",
+    "aliases": [],
     "id": "iron-ore",
-    "aliases": []
+    "description": "进口铁矿石主力合约折算价，元/吨。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "mn-si-sina-main",
-    "name": "锰硅",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "锰硅合金期货主力连续收盘价。",
     "category": "ferrous",
+    "name": "锰硅",
+    "aliases": [],
     "id": "mn-si",
-    "aliases": []
+    "description": "锰硅合金期货主力连续收盘价。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "al-shfe-a00",
+    "category": "nonferrous",
     "name": "铝",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "上海期货交易所铝主力合约收盘价。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "al",
-    "aliases": []
+    "description": "上海期货交易所铝主力合约收盘价。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "alumina-sina-main",
+    "category": "nonferrous",
     "name": "氧化铝",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "氧化铝期货主力连续收盘价。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "alumina",
-    "aliases": []
+    "description": "氧化铝期货主力连续收盘价。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "antimony-cnmn",
+    "category": "nonferrous",
     "name": "锑",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），锑 0# 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "antimony",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），锑 0# 中间值。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "bismuth-cnmn",
+    "category": "nonferrous",
     "name": "铋",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），铋 99.99% 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "bismuth",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），铋 99.99% 中间值。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "cadmium-cnmn",
+    "category": "nonferrous",
     "name": "镉",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），镉 99.99% 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "cadmium",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），镉 99.99% 中间值。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "cobalt-cnmn",
+    "category": "nonferrous",
     "name": "钴",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），钴 99.8% 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "cobalt",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），钴 99.8% 中间值。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "cu-shfe-cathode",
+    "category": "nonferrous",
     "name": "铜",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "上海期货交易所阴极铜主力合约收盘价。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "cu",
-    "aliases": []
+    "description": "上海期货交易所阴极铜主力合约收盘价。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "electrolytic-mn-cnmn",
+    "category": "nonferrous",
     "name": "电解锰",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），电解锰 1# 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "electrolytic-mn",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），电解锰 1# 中间值。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/千克",
     "defaultSeriesId": "gallium-cnmn",
+    "category": "nonferrous",
     "name": "镓",
-    "hasFutures": false,
-    "unit": "元/千克",
-    "description": "上海金属现货报价（小金属），镓 99.99% 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "gallium",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），镓 99.99% 中间值。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/千克",
     "defaultSeriesId": "indium-cnmn",
+    "category": "nonferrous",
     "name": "铟",
-    "hasFutures": false,
-    "unit": "元/千克",
-    "description": "上海金属现货报价（小金属），铟 99.99% 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "indium",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），铟 99.99% 中间值。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "intl-copper-sina-main",
+    "category": "nonferrous",
     "name": "国际铜",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "国际铜期货主力连续收盘价（不含税）。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "intl-copper",
-    "aliases": []
+    "description": "国际铜期货主力连续收盘价（不含税）。"
   },
   {
+    "hasFutures": true,
+    "unit": "美元/吨",
     "defaultSeriesId": "lme-al-westmetall",
+    "category": "nonferrous",
     "name": "LME铝",
-    "hasFutures": true,
-    "unit": "美元/吨",
-    "description": "LME 铝现货结算价（美元/吨）。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "lme-al",
-    "aliases": []
+    "description": "LME 铝现货结算价（美元/吨）。"
   },
   {
+    "hasFutures": true,
+    "unit": "美元/吨",
     "defaultSeriesId": "lme-cu-westmetall",
+    "category": "nonferrous",
     "name": "LME铜",
-    "hasFutures": true,
-    "unit": "美元/吨",
-    "description": "LME 铜现货结算价（美元/吨）。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "lme-cu",
-    "aliases": []
+    "description": "LME 铜现货结算价（美元/吨）。"
   },
   {
+    "hasFutures": true,
+    "unit": "美元/吨",
     "defaultSeriesId": "lme-ni-westmetall",
+    "category": "nonferrous",
     "name": "LME镍",
-    "hasFutures": true,
-    "unit": "美元/吨",
-    "description": "LME 镍现货结算价（美元/吨）。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "lme-ni",
-    "aliases": []
+    "description": "LME 镍现货结算价（美元/吨）。"
   },
   {
+    "hasFutures": true,
+    "unit": "美元/吨",
     "defaultSeriesId": "lme-pb-westmetall",
+    "category": "nonferrous",
     "name": "LME铅",
-    "hasFutures": true,
-    "unit": "美元/吨",
-    "description": "LME 铅现货结算价（美元/吨）。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "lme-pb",
-    "aliases": []
+    "description": "LME 铅现货结算价（美元/吨）。"
   },
   {
+    "hasFutures": true,
+    "unit": "美元/吨",
     "defaultSeriesId": "lme-sn-westmetall",
+    "category": "nonferrous",
     "name": "LME锡",
-    "hasFutures": true,
-    "unit": "美元/吨",
-    "description": "LME 锡现货结算价（美元/吨）。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "lme-sn",
-    "aliases": []
+    "description": "LME 锡现货结算价（美元/吨）。"
   },
   {
-    "defaultSeriesId": "lme-zn-westmetall",
-    "name": "LME锌",
     "hasFutures": true,
     "unit": "美元/吨",
-    "description": "LME 锌现货结算价（美元/吨）。",
+    "defaultSeriesId": "lme-zn-westmetall",
     "category": "nonferrous",
+    "name": "LME锌",
+    "aliases": [],
     "id": "lme-zn",
-    "aliases": []
+    "description": "LME 锌现货结算价（美元/吨）。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "magnesium-cnmn",
+    "category": "nonferrous",
     "name": "镁",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），镁 1# 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "magnesium",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），镁 1# 中间值。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "ni-shfe-1",
+    "category": "nonferrous",
     "name": "镍",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "上海期货交易所镍主力合约收盘价。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "ni",
-    "aliases": []
+    "description": "上海期货交易所镍主力合约收盘价。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "pb-shfe-1",
+    "category": "nonferrous",
     "name": "铅",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "上海期货交易所铅主力合约收盘价。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "pb",
-    "aliases": []
+    "description": "上海期货交易所铅主力合约收盘价。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "silicon-metal-cnmn",
+    "category": "nonferrous",
     "name": "金属硅",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），金属硅 553# 中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "silicon-metal",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），金属硅 553# 中间值。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "sn-shfe-1",
+    "category": "nonferrous",
     "name": "锡",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "上海期货交易所锡主力合约收盘价。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "sn",
-    "aliases": []
+    "description": "上海期货交易所锡主力合约收盘价。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/千克",
     "defaultSeriesId": "tellurium-cnmn",
+    "category": "nonferrous",
     "name": "碲",
-    "hasFutures": false,
-    "unit": "元/千克",
-    "description": "上海金属现货报价（小金属），碲中间值。",
-    "category": "nonferrous",
+    "aliases": [],
     "id": "tellurium",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），碲中间值。"
   },
   {
-    "defaultSeriesId": "titanium-sponge-cnmn",
-    "name": "海绵钛",
     "hasFutures": false,
     "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），海绵钛中间值。",
+    "defaultSeriesId": "titanium-sponge-cnmn",
     "category": "nonferrous",
+    "name": "海绵钛",
+    "aliases": [],
     "id": "titanium-sponge",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），海绵钛中间值。"
   },
   {
-    "defaultSeriesId": "zn-shfe-0",
-    "name": "锌",
     "hasFutures": true,
     "unit": "元/吨",
-    "description": "上海期货交易所锌主力合约收盘价。",
+    "defaultSeriesId": "zn-shfe-0",
     "category": "nonferrous",
+    "name": "锌",
+    "aliases": [],
     "id": "zn",
-    "aliases": []
+    "description": "上海期货交易所锌主力合约收盘价。"
   },
   {
-    "defaultSeriesId": "ag-sge-td",
-    "name": "白银",
     "hasFutures": true,
     "unit": "元/千克",
-    "description": "上海黄金交易所 Ag(T+D) 收盘价。",
+    "defaultSeriesId": "ag-sge-td",
     "category": "precious",
+    "name": "白银",
+    "aliases": [],
     "id": "ag",
-    "aliases": []
+    "description": "上海黄金交易所 Ag(T+D) 收盘价。"
   },
   {
-    "defaultSeriesId": "au-sge-9999",
-    "name": "黄金",
     "hasFutures": true,
     "unit": "元/克",
-    "description": "上海黄金交易所 Au99.99 收盘价。",
+    "defaultSeriesId": "au-sge-9999",
     "category": "precious",
+    "name": "黄金",
+    "aliases": [],
     "id": "au",
-    "aliases": []
+    "description": "上海黄金交易所 Au99.99 收盘价。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "apt-kekuang",
+    "category": "rare",
     "name": "仲钨酸铵",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "仲钨酸铵 APT 报价。",
-    "category": "rare",
+    "aliases": [],
     "id": "apt",
-    "aliases": []
+    "description": "仲钨酸铵 APT 报价。"
   },
   {
+    "hasFutures": true,
+    "unit": "元/吨",
     "defaultSeriesId": "industrial-silicon-sina-main",
+    "category": "rare",
     "name": "工业硅",
-    "hasFutures": true,
-    "unit": "元/吨",
-    "description": "工业硅期货主力连续收盘价。",
-    "category": "rare",
+    "aliases": [],
     "id": "industrial-silicon",
-    "aliases": []
+    "description": "工业硅期货主力连续收盘价。"
   },
   {
-    "defaultSeriesId": "lithium-carbonate-sina-main",
-    "name": "碳酸锂",
     "hasFutures": true,
     "unit": "元/吨",
-    "description": "碳酸锂期货主力连续收盘价。",
+    "defaultSeriesId": "lithium-carbonate-sina-main",
     "category": "rare",
+    "name": "碳酸锂",
+    "aliases": [],
     "id": "lithium-carbonate",
-    "aliases": []
+    "description": "碳酸锂期货主力连续收盘价。"
   },
   {
-    "defaultSeriesId": "lithium-hydroxide-cnmn",
-    "name": "氢氧化锂",
     "hasFutures": false,
     "unit": "元/吨",
-    "description": "上海金属现货报价（小金属），电池级氢氧化锂中间值。",
+    "defaultSeriesId": "lithium-hydroxide-cnmn",
     "category": "rare",
+    "name": "氢氧化锂",
+    "aliases": [],
     "id": "lithium-hydroxide",
-    "aliases": []
+    "description": "上海金属现货报价（小金属），电池级氢氧化锂中间值。"
   },
   {
-    "defaultSeriesId": "moly-conc-kekuang",
-    "name": "钼精矿",
     "hasFutures": false,
     "unit": "元/吨度",
-    "description": "钼精矿报价，元/吨度。",
+    "defaultSeriesId": "moly-conc-kekuang",
     "category": "rare",
+    "name": "钼精矿",
+    "aliases": [],
     "id": "moly-conc",
-    "aliases": []
+    "description": "钼精矿报价，元/吨度。"
   },
   {
-    "defaultSeriesId": "polysilicon-sina-main",
-    "name": "多晶硅",
     "hasFutures": true,
     "unit": "元/吨",
-    "description": "多晶硅期货主力连续收盘价。",
+    "defaultSeriesId": "polysilicon-sina-main",
     "category": "rare",
+    "name": "多晶硅",
+    "aliases": [],
     "id": "polysilicon",
-    "aliases": []
+    "description": "多晶硅期货主力连续收盘价。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "tungsten-conc-kekuang",
-    "name": "钨精矿",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "黑钨精矿 65% 报价。",
     "category": "rare",
+    "name": "钨精矿",
+    "aliases": [],
     "id": "tungsten-conc",
-    "aliases": []
+    "description": "黑钨精矿 65% 报价。"
   },
   {
+    "hasFutures": false,
+    "unit": "元/吨",
     "defaultSeriesId": "fluorite-100ppi",
-    "name": "萤石",
-    "hasFutures": false,
-    "unit": "元/吨",
-    "description": "萤石 97% 湿粉，生意社基准价（全国主流，出厂参考）。生意社公开数据列表缺 2026 年 6–7 月，该段不补点、图上断开。",
     "category": "nonmetal",
+    "name": "萤石",
+    "aliases": [],
     "id": "fluorite",
-    "aliases": []
+    "description": "萤石 97% 湿粉，生意社基准价（全国主流，出厂参考）。生意社公开数据列表缺 2026 年 6–7 月，该段不补点、图上断开。"
   },
   {
-    "defaultSeriesId": "phosphate-rock-100ppi",
-    "name": "磷矿石",
     "hasFutures": false,
     "unit": "元/吨",
-    "description": "磷矿石，生意社基准价（全国主流，出厂参考），日频。",
+    "defaultSeriesId": "phosphate-rock-100ppi",
     "category": "nonmetal",
+    "name": "磷矿石",
+    "aliases": [],
     "id": "phosphate-rock",
-    "aliases": []
+    "description": "磷矿石，生意社基准价（全国主流，出厂参考），日频。"
   }
 ]
