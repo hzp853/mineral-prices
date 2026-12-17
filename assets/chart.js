@@ -1,6 +1,6 @@
 /* 手写 SVG 图表模块
- * 功能：折线（数据缺口处断线 + 虚线连接）、面积渐变、悬停十字光标、
- *       多序列对比、归一化（base=100）、迷你走势 spark。
+ * 功能：折线（数据缺口处断线 + 虚线连接）、面积渐变、均线（MA5/20/60）、
+ *       极值标注、悬停/触摸十字光标、多序列对比（基期100参考线）、PNG导出、迷你走势 spark。
  * 无外部依赖，经典 script 引入，挂在 window.MineChart。
  */
 (function (global) {
@@ -10,6 +10,7 @@
   var uid = 0;
   /* 多序列配色刻意避开红/绿：红绿在本站专用于涨跌语义 */
   var PALETTE = ['#2563EB', '#D97706', '#7C3AED', '#0891B2', '#DB2777', '#65A30D', '#475569', '#B45309'];
+  var MA_COLORS = ['#2563EB', '#D97706', '#7C3AED'];
   var DAY = 86400000;
 
   /* ------------------------------------------------------------- 基础工具 */
@@ -36,8 +37,6 @@
     if (m) t += parseInt(m[1], 10) * 3600000 + parseInt(m[2], 10) * 60000;
     return t;
   }
-
-  function isIntradayKey(s) { return /[ T]\d{1,2}:\d{2}/.test(String(s)); }
 
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -154,22 +153,43 @@
     return Math.abs(pts[lo].t - t) <= Math.abs(pts[hi].t - t) ? pts[lo] : pts[hi];
   }
 
+  /* 计算移动平均序列（仅在有效窗口内计算，保留原时间点索引映射） */
+  function computeMA(pts, period) {
+    var out = new Array(pts.length);
+    var sum = 0;
+    for (var i = 0; i < pts.length; i++) {
+      sum += pts[i].v;
+      if (i >= period) sum -= pts[i - period].v;
+      out[i] = i >= period - 1 ? sum / period : null;
+    }
+    return out;
+  }
+
   /* ------------------------------------------------------------------ 折线 */
 
   function LineChart(host, cfg) {
     this.host = host;
     this.cfg = Object.assign({ height: 300, freq: 'daily', area: true, normalize: false }, cfg || {});
     this.tipEl = null;
+    this.svgEl = null;
     var self = this;
     this._onResize = function () { self.draw(); };
+    this._onDocTouch = function (ev) {
+      if (!self.host || !self.tipEl || self.tipEl.style.display === 'none') return;
+      if (ev.target && self.host.contains(ev.target)) return;
+      if (self._hideTip) self._hideTip();
+    };
     window.addEventListener('resize', this._onResize);
+    document.addEventListener('touchstart', this._onDocTouch, { passive: true });
     this.draw();
   }
 
   LineChart.prototype.destroy = function () {
     window.removeEventListener('resize', this._onResize);
+    document.removeEventListener('touchstart', this._onDocTouch);
     if (this.tipEl && this.tipEl.parentNode) this.tipEl.parentNode.removeChild(this.tipEl);
     this.tipEl = null;
+    this.svgEl = null;
     if (this.host) this.host.innerHTML = '';
   };
 
@@ -184,12 +204,59 @@
     return this.tipEl;
   };
 
+  LineChart.prototype.exportPng = function (filename) {
+    var svg = this.svgEl;
+    if (!svg) return false;
+    var clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var w = parseFloat(clone.getAttribute('width')) || 820;
+    var h = parseFloat(clone.getAttribute('height')) || 320;
+    var bg = cssVar('--surface') || '#FFFFFF';
+    var fg = cssVar('--text') || '#0F172A';
+    var rect = el('rect', { x: 0, y: 0, width: w, height: h, fill: bg });
+    clone.insertBefore(rect, clone.firstChild);
+    clone.style.fontFamily = '"PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    clone.style.color = fg;
+
+    var xml = new XMLSerializer().serializeToString(clone);
+    var blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      var scale = 2;
+      var canvas = document.createElement('canvas');
+      canvas.width = w * scale;
+      canvas.height = h * scale;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(scale, scale);
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (pngBlob) {
+        if (!pngBlob) return;
+        var a = document.createElement('a');
+        var dlUrl = URL.createObjectURL(pngBlob);
+        a.href = dlUrl;
+        a.download = filename || 'chart.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(dlUrl); }, 3000);
+      }, 'image/png');
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); };
+    img.src = url;
+    return true;
+  };
+
   LineChart.prototype.draw = function () {
     var cfg = this.cfg;
     var host = this.host;
     if (!host) return;
 
     host.innerHTML = '';
+    this.svgEl = null;
 
     var raw = (cfg.series || []).filter(function (s) { return s && s.points && s.points.length; });
     if (!raw.length) {
@@ -200,7 +267,7 @@
     var W = Math.round(host.clientWidth || host.getBoundingClientRect().width || 820);
     if (!(W > 120)) W = 820;
     var H = cfg.height || 300;
-    var pad = { t: 16, r: 20, b: 30, l: W < 460 ? 50 : 64 };
+    var pad = { t: 20, r: 22, b: 30, l: W < 460 ? 50 : 64 };
     var plotW = Math.max(20, W - pad.l - pad.r);
     var plotH = Math.max(20, H - pad.t - pad.b);
 
@@ -208,7 +275,9 @@
       grid: cssVar('--border'),
       text: cssVar('--text-2'),
       text3: cssVar('--text-3'),
-      surface: cssVar('--surface')
+      surface: cssVar('--surface'),
+      up: cssVar('--up'),
+      down: cssVar('--down')
     };
 
     /* --- 序列标准化 --- */
@@ -229,13 +298,28 @@
         color: s.color || PALETTE[i % PALETTE.length],
         label: s.label || '',
         freq: s.freq || cfg.freq,
-        noGap: s.demo === false   // 交易所公开数据本身连续，不做缺口断线
+        noGap: s.noGap === true
       };
     }).filter(function (s) { return s.pts.length; });
 
     if (!series.length) {
       host.innerHTML = '<div class="empty" style="padding:60px 0">暂无有效数据</div>';
       return;
+    }
+
+    /* --- 均线计算（单序列非归一化模式） --- */
+    var maLines = [];
+    if (!norm && series.length === 1 && Array.isArray(cfg.ma) && cfg.ma.length) {
+      cfg.ma.forEach(function (period, idx) {
+        var n = parseInt(period, 10);
+        if (!isFinite(n) || n < 2 || n > series[0].pts.length) return;
+        maLines.push({
+          period: n,
+          label: 'MA' + n,
+          color: MA_COLORS[idx % MA_COLORS.length],
+          values: computeMA(series[0].pts, n)
+        });
+      });
     }
 
     /* --- 值域 --- */
@@ -248,11 +332,23 @@
         if (p.v > vMax) vMax = p.v;
       });
     });
+    if (norm) {
+      if (100 < vMin) vMin = 100;
+      if (100 > vMax) vMax = 100;
+    }
+    maLines.forEach(function (ml) {
+      ml.values.forEach(function (mv) {
+        if (mv != null) {
+          if (mv < vMin) vMin = mv;
+          if (mv > vMax) vMax = mv;
+        }
+      });
+    });
     if (tMax === tMin) tMax = tMin + DAY;
     var spanV = vMax - vMin;
     if (!(spanV > 0)) spanV = Math.abs(vMax) * 0.02 || 1;
-    var yLo = vMin - spanV * 0.10;
-    var yHi = vMax + spanV * 0.10;
+    var yLo = vMin - spanV * 0.12;
+    var yHi = vMax + spanV * 0.12;
 
     /* 先定 Y 轴刻度，再按刻度文字宽度反推左侧留白，避免与竖排单位挤在一起 */
     var yt0 = yTicks(yLo, yHi, 5);
@@ -264,8 +360,8 @@
       if (len > maxChars) maxChars = len;
     });
     var needL = Math.round(maxChars * 6.6) + (cfg.unit ? 30 : 18);
-    if (W < 460) needL = Math.min(needL, 52);
-    pad.l = Math.max(W < 460 ? 50 : 64, Math.min(needL, W < 460 ? 52 : 128));
+    if (W < 460) needL = Math.min(needL, 54);
+    pad.l = Math.max(W < 460 ? 50 : 64, Math.min(needL, W < 460 ? 54 : 128));
     plotW = Math.max(20, W - pad.l - pad.r);
 
     var x = function (t) { return pad.l + ((t - tMin) / (tMax - tMin)) * plotW; };
@@ -312,7 +408,6 @@
     var xMode = intraday ? 'hm' : (spanDays > 320 ? 'ym' : 'md');
 
     if (intraday) {
-      /* 日内：按真实数据点取刻度，标签用 HH:MM，避免出现「21:37」这类非整点 */
       var basePts = series[0].pts;
       var nmax = basePts.length - 1;
       for (var k = 0; k <= xCount; k++) {
@@ -331,7 +426,7 @@
         var tt = tMin + ((tMax - tMin) * i) / xCount;
         var xx = x(tt);
         var xt = el('text', {
-          x: xx, y: H - 10, 'text-anchor': 'middle',
+          x: xx, y: H - 10, 'text-anchor': i === 0 ? 'start' : (i === xCount ? 'end' : 'middle'),
           'font-size': 11, fill: colors.text3, 'font-family': 'inherit'
         });
         xt.textContent = fmtDate(tt, xMode);
@@ -339,7 +434,22 @@
       }
     }
 
-    /* --- 昨结参考线（日内图用） --- */
+    /* --- 归一化 100 参考线 --- */
+    if (norm && 100 >= yLo && 100 <= yHi) {
+      var ny = y(100);
+      svg.appendChild(el('line', {
+        x1: pad.l, x2: pad.l + plotW, y1: ny, y2: ny,
+        stroke: colors.text3, 'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: 0.85
+      }));
+      var nlbl = el('text', {
+        x: pad.l + 4, y: ny - 4, 'text-anchor': 'start',
+        'font-size': 10, fill: colors.text3, 'font-family': 'inherit'
+      });
+      nlbl.textContent = '基准 100';
+      svg.appendChild(nlbl);
+    }
+
+    /* --- 昨结/自定义参考线（日内图用） --- */
     if (cfg.refLine && isFinite(cfg.refLine.value) && cfg.refLine.value >= yLo && cfg.refLine.value <= yHi) {
       var ry = y(cfg.refLine.value);
       svg.appendChild(el('line', {
@@ -379,14 +489,13 @@
     var gapCount = 0;
 
     series.forEach(function (s, si) {
-      var intraday = /[ T]\d{1,2}:\d{2}/.test(String(s.pts[0].d || ''));
-      var th = s.noGap && !intraday ? Infinity : gapThreshold(s.freq);
+      var isIntra = /[ T]\d{1,2}:\d{2}/.test(String(s.pts[0].d || ''));
+      var th = s.noGap && !isIntra ? Infinity : gapThreshold(s.freq);
       var segs = [];
       var cur = [s.pts[0]];
       for (var k = 1; k < s.pts.length; k++) {
         var delta = (s.pts[k].t - s.pts[k - 1].t) / DAY;
-        if (intraday) {
-          /* 日内：超过 5 分钟即视为断点（隔夜/午休不画连续线） */
+        if (isIntra) {
           if (delta * 1440 > 5) { segs.push(cur); cur = []; }
         } else if (Math.round(delta) > th) {
           segs.push(cur); cur = [];
@@ -426,7 +535,6 @@
           fill: 'none', stroke: s.color, 'stroke-width': 1.4,
           'stroke-dasharray': '4 4', opacity: 0.55, 'stroke-linecap': 'round'
         }));
-        /* 缺口标记：两端小空心点 */
         [a, b].forEach(function (p) {
           svg.appendChild(el('circle', {
             cx: x(p.t).toFixed(2), cy: y(p.v).toFixed(2), r: 2.4,
@@ -450,6 +558,35 @@
         }));
       });
 
+      /* 均线叠加（遇缺口同样断开，不跨缺口连线） */
+      if (si === 0 && maLines.length) {
+        var pts0 = s.pts;
+        maLines.forEach(function (ml) {
+          var maSeg = [];
+          var drawMaSeg = function (arr) {
+            if (arr.length < 2) return;
+            var d = '';
+            for (var m = 0; m < arr.length; m++) {
+              d += (m ? 'L' : 'M') + x(arr[m].t).toFixed(2) + ',' + y(arr[m].v).toFixed(2);
+            }
+            svg.appendChild(el('path', {
+              d: d, fill: 'none', stroke: ml.color, 'stroke-width': 1.25,
+              opacity: 0.85, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+            }));
+          };
+          for (var k = 0; k < pts0.length; k++) {
+            var mv = ml.values[k];
+            if (k > 0 && !isIntra) {
+              var dl = (pts0[k].t - pts0[k - 1].t) / DAY;
+              if (Math.round(dl) > th) { drawMaSeg(maSeg); maSeg = []; }
+            }
+            if (mv == null) { drawMaSeg(maSeg); maSeg = []; continue; }
+            maSeg.push({ t: pts0[k].t, v: mv });
+          }
+          drawMaSeg(maSeg);
+        });
+      }
+
       /* 末点强调 */
       var last = s.pts[s.pts.length - 1];
       svg.appendChild(el('circle', {
@@ -462,9 +599,40 @@
       }));
     });
 
+    /* --- 区间最高 / 最低点标注（单序列且 >=5 点） --- */
+    if (cfg.markExtremes && series.length === 1 && series[0].pts.length >= 5) {
+      var ep = series[0].pts;
+      var hiP = ep[0], loP = ep[0];
+      for (var ei = 1; ei < ep.length; ei++) {
+        if (ep[ei].v > hiP.v) hiP = ep[ei];
+        if (ep[ei].v < loP.v) loP = ep[ei];
+      }
+      var exDec = cfg.minDecimals != null ? cfg.minDecimals : yDec;
+      var drawExtreme = function (pt, prefix, isHigh, clr) {
+        var px = x(pt.t), py = y(pt.v);
+        var ratio = (px - pad.l) / plotW;
+        var anchor = ratio < 0.18 ? 'start' : (ratio > 0.82 ? 'end' : 'middle');
+        var ty = isHigh ? Math.max(pad.t + 10, py - 8) : Math.min(pad.t + plotH - 6, py + 14);
+        svg.appendChild(el('circle', {
+          cx: px.toFixed(2), cy: py.toFixed(2), r: 3.2,
+          fill: colors.surface, stroke: clr, 'stroke-width': 1.6
+        }));
+        var lbl = el('text', {
+          x: px.toFixed(2), y: ty.toFixed(2), 'text-anchor': anchor,
+          'font-size': 10, 'font-weight': 600, fill: clr, 'font-family': 'inherit'
+        });
+        lbl.textContent = prefix + ' ' + group(pt.v, exDec);
+        svg.appendChild(lbl);
+      };
+      if (hiP.v > loP.v) {
+        drawExtreme(hiP, '高', true, colors.up);
+        drawExtreme(loP, '低', false, colors.down);
+      }
+    }
+
     this.gapCount = gapCount;
 
-    /* --- 悬停层 --- */
+    /* --- 悬停 / 触摸层 --- */
     var guide = el('line', {
       x1: 0, x2: 0, y1: pad.t, y2: pad.t + plotH,
       stroke: colors.text3, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0
@@ -479,11 +647,12 @@
 
     var overlay = el('rect', {
       x: pad.l, y: pad.t, width: plotW, height: plotH, fill: 'transparent',
-      style: 'cursor:crosshair'
+      style: 'cursor:crosshair;touch-action:pan-y'
     });
     svg.appendChild(overlay);
 
     host.appendChild(svg);
+    this.svgEl = svg;
 
     var hide = function () {
       guide.setAttribute('opacity', '0');
@@ -491,11 +660,17 @@
       var tip = self._tip();
       tip.style.display = 'none';
     };
+    this._hideTip = hide;
 
-    overlay.addEventListener('mousemove', function (ev) {
+    var idxOfPrimary = {};
+    if (maLines.length) {
+      series[0].pts.forEach(function (p, idx) { idxOfPrimary[p.t] = idx; });
+    }
+
+    var showAtClient = function (clientX, clientY) {
       var r = svg.getBoundingClientRect();
       if (!r.width) return;
-      var px = (ev.clientX - r.left) * (W / r.width);
+      var px = (clientX - r.left) * (W / r.width);
       if (px < pad.l - 8 || px > pad.l + plotW + 8) { hide(); return; }
       var t = tMin + ((px - pad.l) / plotW) * (tMax - tMin);
 
@@ -523,16 +698,31 @@
       if (typeof cfg.tipRender === 'function') {
         html = cfg.tipRender(t0, rows);
       } else {
-        var dec = yDec;
+        var dec = cfg.minDecimals != null ? Math.max(cfg.minDecimals, yDec) : yDec;
         html = '<div class="tt-date">' + fmtDate(t0, 'full') +
           (intraday ? ' ' + fmtDate(t0, 'hm') : '') + '</div>';
         rows.forEach(function (row) {
+          var diffDays = Math.round(Math.abs(row.point.t - t0) / DAY);
           html += '<div class="tt-row">' +
             '<span class="tt-dot" style="background:' + row.color + '"></span>' +
-            '<span class="tt-k">' + (row.label || '价格') + '</span>' +
+            '<span class="tt-k">' + (row.label || '价格') +
+            (diffDays > 1 ? ' <span style="opacity:.65">(' + fmtDate(row.point.t, 'md') + ')</span>' : '') + '</span>' +
             '<span class="tt-v">' + group(row.point.v, dec) +
             (cfg.unit ? ' ' + cfg.unit : '') + '</span></div>';
         });
+        if (maLines.length) {
+          var pIdx = idxOfPrimary[t0];
+          if (pIdx != null) {
+            maLines.forEach(function (ml) {
+              var mv = ml.values[pIdx];
+              if (mv == null) return;
+              html += '<div class="tt-row">' +
+                '<span class="tt-dot" style="background:' + ml.color + '"></span>' +
+                '<span class="tt-k">' + ml.label + '</span>' +
+                '<span class="tt-v">' + group(mv, dec) + '</span></div>';
+            });
+          }
+        }
       }
 
       var tip = self._tip();
@@ -540,16 +730,27 @@
       tip.style.display = 'block';
 
       var tw = tip.offsetWidth, th = tip.offsetHeight;
-      var left = ev.clientX + 14;
-      var top = ev.clientY - th - 12;
-      if (left + tw > window.innerWidth - 10) left = ev.clientX - tw - 14;
+      var left = clientX + 14;
+      var top = clientY - th - 12;
+      if (left + tw > window.innerWidth - 10) left = clientX - tw - 14;
       if (left < 8) left = 8;
-      if (top < 8) top = ev.clientY + 18;
+      if (top < 8) top = clientY + 18;
       tip.style.left = left + 'px';
       tip.style.top = top + 'px';
-    });
+    };
 
+    overlay.addEventListener('mousemove', function (ev) {
+      showAtClient(ev.clientX, ev.clientY);
+    });
     overlay.addEventListener('mouseleave', hide);
+    overlay.addEventListener('touchstart', function (ev) {
+      if (ev.touches && ev.touches[0]) showAtClient(ev.touches[0].clientX, ev.touches[0].clientY);
+    }, { passive: true });
+    overlay.addEventListener('touchmove', function (ev) {
+      if (ev.touches && ev.touches[0]) showAtClient(ev.touches[0].clientX, ev.touches[0].clientY);
+    }, { passive: true });
+    overlay.addEventListener('touchend', hide, { passive: true });
+    overlay.addEventListener('touchcancel', hide, { passive: true });
   };
 
   /* ---------------------------------------------------------------- 迷你图 */
@@ -589,6 +790,7 @@
     findGaps: findGaps,
     css: cssVar,
     palette: PALETTE,
+    maColors: MA_COLORS,
     toTime: toTime
   };
 }(window));

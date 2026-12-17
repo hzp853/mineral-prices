@@ -1,10 +1,10 @@
 {
-  "countSeries": 39,
-  "version": "2.0.0",
-  "disclaimer": "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。",
-  "siteName": "矿产品价格中枢",
-  "countVariety": 39,
-  "dataAsOf": "2026-12-16",
-  "generatedAt": "2026-12-16T19:56:57",
-  "demoData": false
+    "version":  "2.1.0",
+    "disclaimer":  "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。",
+    "countVariety":  39,
+    "dataAsOf":  "2026-12-16",
+    "countSeries":  39,
+    "demoData":  false,
+    "siteName":  "矿产品价格中枢",
+    "generatedAt":  "2026-12-17T10:56:57"
 }

@@ -5,16 +5,14 @@
 
 > 需求与规格见上一级目录的 `需求文档.md`（v1.2）。
 
-**当前数据状态**：`catalog.json` 共 23 条序列，其中 **8 条是交易所公开行情（真实）**——
-上期所沪铜/沪铝/沪铅/沪锌/沪镍/沪锡主力收盘价、上金所 Au99.99 与 Ag(T+D) 收盘价；
-**其余 15 条是程序生成的演示数据**，卡片上有橙色「示例」徽章。
+**当前数据状态**：`catalog.json` 共 **39** 条序列（全部为真实公开行情，示例数据已清零），覆盖 **39** 个品种、**7** 家数据来源，并内置 **59** 家上市矿业公司行情联动与 **16** 条期货主力连续分时线。
 
 ---
 
 ## 一、怎么打开
 
-1. 直接双击 `D:\AI工作区\10_矿产品价格网站\site\index.html`；
-2. 或用浏览器打开 `file:///D:/AI工作区/10_矿产品价格网站/site/index.html`；
+1. 直接双击 `F:\AI工作区\10_矿产品价格网站\site\index.html`；
+2. 或用浏览器打开 `file:///F:/AI工作区/10_矿产品价格网站/site/index.html`；
 3. 想分享深色版：在地址后面加 `?theme=dark`，例如 `index.html#/variety/cu?theme=dark`。
 
 页面用 hash 路由，所有链接形如 `index.html#/category/nonmetal`、`index.html#/variety/cu?series=cu-smm-gd`，
@@ -27,25 +25,30 @@ site/
 ├─ index.html              入口（只有骨架，内容由 JS 渲染）
 ├─ assets/
 │  ├─ styles.css           全站样式（浅色/深色、响应式、表格转卡片）
-│  ├─ chart.js             手写 SVG 图表：折线、断点虚线、面积渐变、悬停十字光标、迷你走势
-│  └─ app.js               数据加载、hash 路由、8 个页面、格式化、自选、CSV 导出
+│  ├─ chart.js             手写 SVG 图表：折线、断点虚线、均线 MA5/20/60、极值标注、触摸/悬停十字光标、导出 PNG、迷你走势
+│  └─ app.js               两阶段加载（首屏轻量 JSON 秒开 + 后台/按需加载历史 + bundle.js 离线回退）、hash 路由、8 个页面、格式化、自选、CSV 导出
 ├─ data/                   ← 唯一的数据源，改这里就改全站
-│  ├─ meta.json            站点信息、数据截止日、示例数据开关
+│  ├─ meta.json            站点信息、数据截止日、版本与免责声明
 │  ├─ categories.json      5 个分类
-│  ├─ varieties.json       20 个品种
-│  ├─ sources.json         8 个数据来源（含可信度 A/B/C/D）
-│  ├─ series.json          23 条报价序列（含历史点）
-│  ├─ catalog.json         23 条"最新一期"摘要（首页速览/榜单用）
-│  ├─ update-log.json      最近一次自动更新的记录（更新时间、真实/示例序列清单）
-│  └─ bundle.js            上面 6 个 JSON 的打包备份（file:// 打不开 JSON 时自动回退）
+│  ├─ varieties.json       39 个品种（含别名/化学符号字典）
+│  ├─ sources.json         7 个数据来源（含可信度 A/B/C/D）
+│  ├─ series.json          39 条报价序列（压缩 JSON，含全量历史点）
+│  ├─ catalog.json         39 条"最新一期 + 多周期涨跌 + 1年极值"摘要（首页/榜单秒开用）
+│  ├─ stocks.json          59 家相关上市矿业公司实时行情
+│  ├─ intraday/            16 条期货主力连续分钟线与 index.json
+│  ├─ update-log.json      自动更新历史记录（最多保留最近 30 条）
+│  └─ bundle.js            压缩打包备份（file:// 打不开 JSON 时自动回退，含 stocks 与 intradayIndex）
 ├─ tools/
-│  ├─ gen_data.ps1         示例数据生成器（改完口径/品种可重新生成）
-│  ├─ update_data.ps1      抓取交易所行情并更新 data/（日常用这个）
+│  ├─ gen_data.ps1         示例数据生成器（历史保留）
+│  ├─ update_data.ps1      抓取上期所/上金所官方行情并更新 data/
+│  ├─ fetch_stocks.ps1     抓取 59 家上市矿业公司最新股价
+│  ├─ fetch_intraday.ps1   抓取 16 条期货主力连续日内分时
+│  ├─ ingest.ps1           多源行情汇总（新浪/LME/有色网/科矿/生意社）+ 计算多周期指标 + 压缩打包
 │  ├─ install_schedule.ps1 注册/删除 Windows 计划任务（本机每天自动更新）
-│  ├─ manual_quotes.csv    手工补数（没有公开接口的品种）
-│  └─ .cache/              上期所每日文件的本地缓存（可删，会自动重建）
+│  ├─ manual_quotes.csv    手工补数（数据源滞后时补当日价）
+│  └─ .cache/              上期所/有色网/生意社的本地缓存（可删，会自动重建）
 └─ .github/workflows/
-   └─ update.yml           定时任务：每个工作日抓数 → 提交 → 发布到 GitHub Pages
+   └─ update.yml           定时任务：每个工作日抓数 → 汇总打包 → 提交 → 发布到 GitHub Pages
 ```
 
 ## 三、三条铁律（写在代码里，不要破坏）
@@ -78,7 +81,7 @@ site/
 ## 五、每天自动更新数据（update_data.ps1）
 
 ```powershell
-cd "D:\AI工作区\10_矿产品价格网站\site"
+cd "F:\AI工作区\10_矿产品价格网站\site"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\update_data.ps1
 ```
 
@@ -123,7 +126,7 @@ fluorite-kq81-97,2026-11-20,3510
 不想手动执行的话，注册一个 Windows 计划任务即可（不需要管理员权限）：
 
 ```powershell
-cd "D:\AI工作区\10_矿产品价格网站\site"
+cd "F:\AI工作区\10_矿产品价格网站\site"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install_schedule.ps1          # 每周一至周五 18:10
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install_schedule.ps1 -Time 17:30
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install_schedule.ps1 -Status
@@ -137,7 +140,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install_schedule.ps1
 1. 在 GitHub 新建一个仓库（如 `mineral-prices`），把 **`site/` 目录里的内容**推到仓库根目录：
 
    ```powershell
-   cd "D:\AI工作区\10_矿产品价格网站\site"
+   cd "F:\AI工作区\10_矿产品价格网站\site"
    git init
    git add .
    git commit -m "init: 矿产品价格中枢"
@@ -180,14 +183,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install_schedule.ps1
 
 | 路由 | 页面 | 说明 |
 |---|---|---|
-| `#/` | 首页 | 数据说明横幅、概览条、5 张分类卡、20 品种速览表、涨跌前 5 |
-| `#/ranking` | 涨跌榜 | 按最新一期涨跌幅排序，可按品种/口径/来源追溯，已剔除停报 |
-| `#/category/:id` | 分类页 | 该分类的品种卡片（含迷你走势）+ 全部报价序列表 |
-| `#/variety/:id` | 详情页 | 价格卡、口径切换、5 档区间（7/30/90/365/全部）、断点图、区间统计、历史表 + CSV 导出、口径说明、来源可信度、相关品种 |
-| `#/compare` | 多品种对比 | 最多 6 个品种，统一归一化到 100 比相对涨跌，可比不同单位的品种 |
-| `#/watchlist` | 我的自选 | 星标收藏，存在浏览器 localStorage，不上传 |
-| `#/specs` | 口径字典 | 23 条序列的口径全表，回答"这个价格到底是什么价" |
-| `#/about` | 关于 | 本站定位、数据说明、免责声明 |
+| `#/` | 首页 | 概览条、自选速览、5 张分类卡、39 品种速览表（分类筛选/表内搜索/表头排序/迷你图/星标）、涨跌前 5 与新鲜度巡检 |
+| `#/ranking` | 涨跌榜 | 支持最新一期/近 7 日/30 日/90 日/1 年/年初至今切换与分类筛选，已剔除停报 |
+| `#/category/:id` | 分类页 | 该分类的品种卡片（含迷你走势与 30 日涨跌）+ 全部报价序列表 |
+| `#/variety/:id` | 详情页 | 价格卡、近 1 年价格分位条、多周期涨跌、口径切换、均线 MA5/20/60、极值标注、断点图、导出 PNG/CSV、分页历史表、关联公司、日内实时分时 |
+| `#/compare` | 多品种对比 | 按分类选最多 6 个品种，支持共同起始日对齐、归一化到 100、URL 参数分享、区间表现表与导出 PNG |
+| `#/watchlist` | 我的自选 | 星标收藏，存在浏览器 localStorage，支持一键对比自选品种 |
+| `#/specs` | 口径字典 | 全站序列口径全表（支持分类/来源/关键词过滤），回答"这个价格到底是什么价" |
+| `#/about` | 关于 | 本站定位、数据来源一览、新鲜度规则、免责声明 |
 
 ## 十、日内分时（金银铜等 16 条）
 
@@ -206,7 +209,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install_schedule.ps1
 
 分时图不用等定时任务：打开卡片后，页面会用 <script> 方式直接向新浪期货取当前交易日的分钟线（JSONP，绕开跨域限制），取到后每 **60 秒**刷新一次，标签显示「实时 · HH:MM:SS 更新」。
 
-- 两个关键点：eferrerPolicy = 'no-referrer'（带 Referer 会被新浪挂起不返回）；新浪返回的是 ar <名字>=([...])，**赋值而非回调**，必须 onload 后再读变量。
+- 两个关键点：`referrerPolicy = 'no-referrer'`（带 Referer 会被新浪挂起不返回）；新浪返回的是 `var <名字>=([...])`，**赋值而非回调**，必须 `onload` 后再读变量。
 - 拿不到实时数据时自动回落到每日 15:20 生成的静态快照，标签会写明「实时接口不可用，显示每日快照（日期）」。
 - 标签页切到后台时暂停轮询，切回来再刷新。
 
@@ -218,7 +221,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install_schedule.ps1
 - 自动更新覆盖 37 条（交易所 8 + 新浪 8 + 中国有色网 12 + 科矿 3 + Westmetall 6）；萤石/磷矿石走生意社基准价；其余靠 `manual_quotes.csv` 手工补数。
 - 分时数据每天只留当日一份（约 500 个点），不做多日留存；要回看某天的日内走势需当天抓过。
 - 上金所返回的是**全量历史**（两千多个点），上期所只回溯到 `-Backfill` 指定的长度。
-- 图表是手写 SVG，交互限于悬停十字光标 + tooltip，不支持缩放拖拽。
+- 图表是手写 SVG，支持悬停与移动端触摸十字光标、MA5/20/60 均线开关、区间极值标注及 2× PNG 导出，暂不支持缩放拖拽。
 - 移动端已按 375px 验证（无横向滚动、宽表自动转卡片），图表在窄屏刻度精简到 3 个。
 - PowerShell 5.1 下写 JSON 有两个坑（已在脚本里规避）：`ConvertFrom-Json` 对数组要逐项展开；
   `ConvertTo-Json` 必须用 `-InputObject`，走管道会把数组包成 `{"value":[…]}`。

@@ -47,15 +47,6 @@ jobs:
             Write-Host "没有 fetch_stocks.ps1，跳过"
           }
 
-      - name: 抓取多源行情（新浪 8 + 中国有色网 12 + 科矿网 3 + LME 6）
-        shell: pwsh
-        run: |
-          if (Test-Path ./tools/ingest.ps1) {
-            ./tools/ingest.ps1
-          } else {
-            Write-Host "没有 ingest.ps1，跳过"
-          }
-
       - name: 抓取当日分时（金银铜铝等 16 条，供「日内」图）
         shell: pwsh
         run: |
@@ -63,6 +54,15 @@ jobs:
             ./tools/fetch_intraday.ps1 -Quiet
           } else {
             Write-Host "没有 fetch_intraday.ps1，跳过"
+          }
+
+      - name: 抓取多源行情（新浪 8 + 中国有色网 12 + 科矿网 3 + LME 6 + 生意社 2）并打包
+        shell: pwsh
+        run: |
+          if (Test-Path ./tools/ingest.ps1) {
+            ./tools/ingest.ps1
+          } else {
+            Write-Host "没有 ingest.ps1，跳过"
           }
 
       - name: 提交数据变更

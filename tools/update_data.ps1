@@ -69,8 +69,8 @@ function Write-TextNoBom($path, $text) {
 
 # PS 5.1 的 ConvertTo-Json 把中文转成 \uXXXX，这里还原；
 # 必须用 -InputObject，走管道会把数组包成 {"value":[...],"Count":n}
-function Write-Json($path, $obj, [int]$depth = 8) {
-  $json = ConvertTo-Json -InputObject $obj -Depth $depth
+function Write-Json($path, $obj, [int]$depth = 8, [switch]$Compress) {
+  $json = ConvertTo-Json -InputObject $obj -Depth $depth -Compress:$Compress
   $json = [regex]::Replace($json, '\\u([0-9a-fA-F]{4})', {
     param($m); [char][Convert]::ToInt32($m.Groups[1].Value, 16)
   })
@@ -183,23 +183,54 @@ function Get-Freshness($freq, $asOf) {
   if (-not [datetime]::TryParseExact([string]$asOf, 'yyyy-MM-dd', $null, [System.Globalization.DateTimeStyles]::None, [ref]$d)) {
     return 'unknown'
   }
-  $ref = (Get-Date).Date
-  if ($ref.DayOfWeek -eq 'Saturday') { $ref = $ref.AddDays(-1) }
-  if ($ref.DayOfWeek -eq 'Sunday') { $ref = $ref.AddDays(-2) }
-  $days = ($ref - $d).Days
-  if ($freq -eq 'weekly') {
-    if ($days -le 7) { return 'normal' }
-    if ($days -le 21) { return 'stale' }
-    return 'stopped'
+  $days = ((Get-Date).Date - $d.Date).Days
+  if ($days -lt 0) { $days = 0 }
+  $bizDays = 0
+  for ($i = 1; $i -le $days; $i++) {
+    $dd = $d.Date.AddDays($i).DayOfWeek
+    if ($dd -ne 'Saturday' -and $dd -ne 'Sunday') { $bizDays++ }
   }
-  if ($freq -eq 'monthly') {
-    if ($days -le 31) { return 'normal' }
-    if ($days -le 62) { return 'stale' }
-    return 'stopped'
+  switch ($freq) {
+    'daily'     { if ($bizDays -le 1) { return 'normal' } elseif ($bizDays -le 5) { return 'stale' } else { return 'stopped' } }
+    'weekly'    { if ($days -le 7) { return 'normal' } elseif ($days -le 21) { return 'stale' } else { return 'stopped' } }
+    'irregular' { if ($days -le 21) { return 'normal' } elseif ($days -le 45) { return 'stale' } else { return 'stopped' } }
+    'monthly'   { if ($days -le 31) { return 'normal' } elseif ($days -le 62) { return 'stale' } else { return 'stopped' } }
+    default     { return 'stale' }
   }
-  if ($days -le 2) { return 'normal' }
-  if ($days -le 5) { return 'stale' }
-  return 'stopped'
+}
+
+function Get-PeriodChange($pts, [datetime]$lastDt, [double]$latest, [int]$daysBack, [int]$minSpanDays) {
+  if ($pts.Count -lt 2) { return $null }
+  $firstDt = [datetime]::ParseExact([string]$pts[0][0], 'yyyy-MM-dd', $null)
+  if (($lastDt - $firstDt).Days -lt $minSpanDays) { return $null }
+  $target = $lastDt.AddDays(-$daysBack).ToString('yyyy-MM-dd')
+  $maxAllowed = $lastDt.AddDays(-$daysBack + 7).ToString('yyyy-MM-dd')
+  $base = $null
+  for ($i = $pts.Count - 2; $i -ge 0; $i--) {
+    if ([string]$pts[$i][0] -le $target) { $base = [double]$pts[$i][1]; break }
+  }
+  if ($null -eq $base -and [string]$pts[0][0] -le $maxAllowed) { $base = [double]$pts[0][1] }
+  if ($null -eq $base -or $base -eq 0) { return $null }
+  return [math]::Round((($latest - $base) / $base) * 100, 4)
+}
+
+function Get-YtdChange($pts, [datetime]$lastDt, [double]$latest) {
+  if ($pts.Count -lt 2) { return $null }
+  $yr = $lastDt.Year
+  $prevYearEnd = ($yr - 1).ToString() + '-12-31'
+  $janLimit = $yr.ToString() + '-01-31'
+  $base = $null
+  for ($i = $pts.Count - 2; $i -ge 0; $i--) {
+    if ([string]$pts[$i][0] -le $prevYearEnd) { $base = [double]$pts[$i][1]; break }
+  }
+  if ($null -eq $base) {
+    $firstStr = [string]$pts[0][0]
+    if ($firstStr -ge ($yr.ToString() + '-01-01') -and $firstStr -le $janLimit -and $firstStr -lt [string]$pts[$pts.Count - 1][0]) {
+      $base = [double]$pts[0][1]
+    }
+  }
+  if ($null -eq $base -or $base -eq 0) { return $null }
+  return [math]::Round((($latest - $base) / $base) * 100, 4)
 }
 
 # ================================================================ 序列映射
@@ -301,6 +332,8 @@ foreach ($m in $MAP) {
     $s.label = $m.label
     $s.unit = $m.unit
     $s.freq = 'daily'
+    if ($s.PSObject.Properties.Name -contains 'historyStart') { $s.historyStart = [string]$final[0][0] }
+    else { $s | Add-Member -NotePropertyName historyStart -NotePropertyValue ([string]$final[0][0]) -Force }
     $s.updatedAt = [string]$final[$final.Count - 1][0]
     if ($s.spec) { $s.spec.grade = $m.grade; $s.spec.tax = '含税'; $s.spec.region = '上海' }
   }
@@ -346,34 +379,74 @@ foreach ($s in $series) {
   $v = $varietyByI[$s.varietyId]
   $src = $srcByI[$s.sourceId]
   $latest = $null; $prev = $null; $change = $null; $pct = $null; $asOf = ''
+  $chg7d = $null; $chg30d = $null; $chg90d = $null; $chg365d = $null; $chgYtd = $null
+  $hi365 = $null; $lo365 = $null; $spanDays = $null; $histStart = ''
   $spark = @()
   if ($pts.Count -gt 0) {
     $asOf = [string]$pts[$pts.Count - 1][0]
+    $histStart = [string]$pts[0][0]
     $latest = [double]$pts[$pts.Count - 1][1]
     if ($pts.Count -gt 1) { $prev = [double]$pts[$pts.Count - 2][1] }
     if ($null -ne $prev -and $prev -ne 0) {
       $change = [math]::Round($latest - $prev, 4)
       $pct = [math]::Round((($latest - $prev) / $prev) * 100, 4)
     }
-    $from = [math]::Max(0, $pts.Count - 12)
-    for ($i = $from; $i -lt $pts.Count; $i++) { $spark += [double]$pts[$i][1] }
+    $sparkSrc = if ($pts.Count -gt 30) { @($pts[($pts.Count - 30)..($pts.Count - 1)]) } else { $pts }
+    if ($sparkSrc.Count -le 16) {
+      foreach ($sp in $sparkSrc) { $spark += [double]$sp[1] }
+    } else {
+      for ($k = 0; $k -lt 16; $k++) {
+        $idx = [int][math]::Round($k * ($sparkSrc.Count - 1) / 15.0)
+        $spark += [double]$sparkSrc[$idx][1]
+      }
+    }
+    $lastDt = [datetime]::ParseExact($asOf, 'yyyy-MM-dd', $null)
+    $firstDt = [datetime]::ParseExact($histStart, 'yyyy-MM-dd', $null)
+    $spanDays = ($lastDt - $firstDt).Days
+    $chg7d   = Get-PeriodChange $pts $lastDt $latest 7 5
+    $chg30d  = Get-PeriodChange $pts $lastDt $latest 30 20
+    $chg90d  = Get-PeriodChange $pts $lastDt $latest 90 60
+    $chg365d = Get-PeriodChange $pts $lastDt $latest 365 240
+    $chgYtd  = Get-YtdChange $pts $lastDt $latest
+    $cut365 = $lastDt.AddDays(-365).ToString('yyyy-MM-dd')
+    $pts365 = @($pts | Where-Object { [string]$_[0] -ge $cut365 })
+    if ($pts365.Count -ge 2) {
+      $hi365 = [double]$pts365[0][1]; $lo365 = [double]$pts365[0][1]
+      foreach ($p3 in $pts365) {
+        $pv = [double]$p3[1]
+        if ($pv -gt $hi365) { $hi365 = $pv }
+        if ($pv -lt $lo365) { $lo365 = $pv }
+      }
+      $hi365 = [math]::Round($hi365, 4)
+      $lo365 = [math]::Round($lo365, 4)
+    }
   }
   $newCatalog += [pscustomobject]@{
-    seriesId    = $s.id
-    varietyId   = $s.varietyId
-    varietyName = $(if ($v) { $v.name } else { $s.varietyId })
-    category    = $(if ($v) { $v.category } else { '' })
-    unit        = $s.unit
-    latest      = $latest
-    prev        = $prev
-    change      = $change
-    changePct   = $pct
-    asOf        = $asOf
-    sourceId    = $s.sourceId
-    trust       = $(if ($src) { $src.trust } else { 'D' })
-    freshness   = (Get-Freshness $s.freq $asOf)
-    demo        = [bool]$s.demo
-    spark       = $spark
+    seriesId     = $s.id
+    varietyId    = $s.varietyId
+    varietyName  = $(if ($v) { $v.name } else { $s.varietyId })
+    category     = $(if ($v) { $v.category } else { '' })
+    unit         = $s.unit
+    latest       = $latest
+    prev         = $prev
+    change       = $change
+    changePct    = $pct
+    chg7d        = $chg7d
+    chg30d       = $chg30d
+    chg90d       = $chg90d
+    chg365d      = $chg365d
+    chgYtd       = $chgYtd
+    hi365        = $hi365
+    lo365        = $lo365
+    spanDays     = $spanDays
+    asOf         = $asOf
+    sourceId     = $s.sourceId
+    trust        = $(if ($src) { $src.trust } else { 'D' })
+    freshness    = (Get-Freshness $s.freq $asOf)
+    demo         = [bool]$s.demo
+    historyStart = $histStart
+    points       = $pts.Count
+    spark        = $spark
   }
 }
 
@@ -387,30 +460,50 @@ if (-not $DryRun) {
   $meta.generatedAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
   $meta.demoData = $anyDemo
 
-  Write-Json $SeriesP @($series)
-  Write-Json $CatalogP @($newCatalog)
+  Write-Json $SeriesP @($series) -Compress
+  Write-Json $CatalogP @($newCatalog) -Compress
   Write-Json $MetaP $meta
 
   $cats = @(Read-JsonArray (Join-Path $DataDir 'categories.json'))
   $sources = @(Read-JsonArray $SourcesP)
-  $bundleObj = [pscustomobject]@{
+  $bundleMap = [ordered]@{
     meta = $meta; categories = $cats; varieties = $varieties
     sources = $sources; series = @($series); catalog = @($newCatalog)
   }
-  $bundleJson = ConvertTo-Json -InputObject $bundleObj -Depth 10 -Compress
+  $stocksPath = Join-Path $DataDir 'stocks.json'
+  if (Test-Path $stocksPath) {
+    try { $bundleMap['stocks'] = (Read-Json $stocksPath) } catch {}
+  }
+  $ivIdxPath = Join-Path $DataDir 'intraday\index.json'
+  if (Test-Path $ivIdxPath) {
+    try { $bundleMap['intradayIndex'] = (Read-Json $ivIdxPath) } catch {}
+  }
+  $bundleJson = ConvertTo-Json -InputObject $bundleMap -Depth 12 -Compress
   $bundleJson = [regex]::Replace($bundleJson, '\\u([0-9a-fA-F]{4})', {
     param($m); [char][Convert]::ToInt32($m.Groups[1].Value, 16)
   })
   Write-TextNoBom $BundleP ('/* 自动生成：6 个 JSON 的打包备份，供 file:// 直接打开时使用 */' + "`n" + 'window.__MINE_BUNDLE__ = ' + $bundleJson + ';' + "`n")
 
-  $log = [pscustomobject]@{
+  $logArr = @()
+  if (Test-Path $LogP) {
+    try {
+      $rawLog = [System.IO.File]::ReadAllText($LogP, [System.Text.Encoding]::UTF8)
+      if (-not [string]::IsNullOrWhiteSpace($rawLog)) {
+        $parsedLog = $rawLog | ConvertFrom-Json
+        if ($parsedLog -is [System.Array]) { foreach ($it in $parsedLog) { $logArr += $it } }
+        elseif ($null -ne $parsedLog) { $logArr += $parsedLog }
+      }
+    } catch { $logArr = @() }
+  }
+  $logArr += [pscustomobject]@{
     ranAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
     dataAsOf = $maxAsOf
     demoSeries = @($newCatalog | Where-Object { $_.demo -eq $true } | ForEach-Object { $_.seriesId })
     realSeries = @($newCatalog | Where-Object { $_.demo -ne $true } | ForEach-Object { $_.seriesId })
     steps = $report
   }
-  Write-Json $LogP $log
+  if ($logArr.Count -gt 30) { $logArr = @($logArr[($logArr.Count - 30)..($logArr.Count - 1)]) }
+  Write-Json $LogP @($logArr)
 } else {
   Say '（DryRun：未写入任何文件）'
 }

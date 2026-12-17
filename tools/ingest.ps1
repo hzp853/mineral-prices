@@ -37,8 +37,8 @@ function Read-JsonArray($path) {
   return $out
 }
 
-function Write-JsonFile($path, $obj) {
-  $json = ConvertTo-Json -InputObject $obj -Depth 12
+function Write-JsonFile($path, $obj, [switch]$Compress) {
+  $json = ConvertTo-Json -InputObject $obj -Depth 12 -Compress:$Compress
   $json = [regex]::Replace($json, '\\u([0-9a-fA-F]{4})', {
     param($m)
     return [string][char][Convert]::ToInt32($m.Groups[1].Value, 16)
@@ -86,52 +86,52 @@ function Get-DayList($anchor, $days) {
 # mode: official（沿用官方序列）/ sina（新浪期货日线）/ cnmn（有色网）/ kekuang（科矿）
 $Varieties = @(
   # 黑色金属
-  @{ id='iron-ore';       name='铁矿石';   cat='ferrous';   unit='元/吨';  mode='sina';    sym='I0';   grade='62% 干基'; region='日照港'; desc='进口铁矿石主力合约折算价，元/吨。' }
-  @{ id='ferrosilicon';   name='硅铁';     cat='ferrous';   unit='元/吨';  mode='sina';    sym='SF0';  grade='72# 合格块'; region='宁夏'; desc='硅铁期货主力连续收盘价。' }
-  @{ id='mn-si';          name='锰硅';     cat='ferrous';   unit='元/吨';  mode='sina';    sym='SM0';  grade='FeMn68Si18'; region='宁夏'; desc='锰硅合金期货主力连续收盘价。' }
+  @{ id='iron-ore';       name='铁矿石';   cat='ferrous';   unit='元/吨';  mode='sina';    sym='I0';   grade='62% 干基'; region='日照港'; aliases=@('Fe','铁矿','铁粉','铁精粉','iron','iron ore','I0'); desc='进口铁矿石主力合约折算价，元/吨。' }
+  @{ id='ferrosilicon';   name='硅铁';     cat='ferrous';   unit='元/吨';  mode='sina';    sym='SF0';  grade='72# 合格块'; region='宁夏'; aliases=@('FeSi','硅铁72','ferrosilicon','SF0'); desc='硅铁期货主力连续收盘价。' }
+  @{ id='mn-si';          name='锰硅';     cat='ferrous';   unit='元/吨';  mode='sina';    sym='SM0';  grade='FeMn68Si18'; region='宁夏'; aliases=@('MnSi','硅锰','锰硅合金','silicomanganese','SM0'); desc='锰硅合金期货主力连续收盘价。' }
   # 有色金属
-  @{ id='cu';             name='铜';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='cu-shfe-cathode'; desc='上海期货交易所阴极铜主力合约收盘价。' }
-  @{ id='al';             name='铝';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='al-shfe-a00';     desc='上海期货交易所铝主力合约收盘价。' }
-  @{ id='pb';             name='铅';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='pb-shfe-1';       desc='上海期货交易所铅主力合约收盘价。' }
-  @{ id='zn';             name='锌';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='zn-shfe-0';       desc='上海期货交易所锌主力合约收盘价。' }
-  @{ id='ni';             name='镍';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='ni-shfe-1';       desc='上海期货交易所镍主力合约收盘价。' }
-  @{ id='sn';             name='锡';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='sn-shfe-1';       desc='上海期货交易所锡主力合约收盘价。' }
-  @{ id='alumina';        name='氧化铝';   cat='nonferrous'; unit='元/吨'; mode='sina';    sym='AO0';  grade='AO-1'; region='全国'; desc='氧化铝期货主力连续收盘价。' }
-  @{ id='intl-copper';    name='国际铜';   cat='nonferrous'; unit='元/吨'; mode='sina';    sym='BC0';  grade='BC-1'; region='保税区'; desc='国际铜期货主力连续收盘价（不含税）。' }
-  @{ id='cobalt';         name='钴';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^钴\('; desc='上海金属现货报价（小金属），钴 99.8% 中间值。' }
-  @{ id='antimony';       name='锑';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^锑\(0#';    desc='上海金属现货报价（小金属），锑 0# 中间值。' }
-  @{ id='magnesium';      name='镁';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^镁\(';    desc='上海金属现货报价（小金属），镁 1# 中间值。' }
-  @{ id='bismuth';        name='铋';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^铋\('; desc='上海金属现货报价（小金属），铋 99.99% 中间值。' }
-  @{ id='indium';         name='铟';       cat='nonferrous'; unit='元/千克'; mode='cnmn';  match='^铟\('; desc='上海金属现货报价（小金属），铟 99.99% 中间值。' }
-  @{ id='gallium';        name='镓';       cat='nonferrous'; unit='元/千克'; mode='cnmn';  match='^镓\('; desc='上海金属现货报价（小金属），镓 99.99% 中间值。' }
-  @{ id='cadmium';        name='镉';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^镉\(1#'; desc='上海金属现货报价（小金属），镉 99.99% 中间值。' }
-  @{ id='tellurium';      name='碲';       cat='nonferrous'; unit='元/千克'; mode='cnmn';  match='^碲\(';        desc='上海金属现货报价（小金属），碲中间值。' }
-  @{ id='titanium-sponge';name='海绵钛';   cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^海绵钛';    desc='上海金属现货报价（小金属），海绵钛中间值。' }
-  @{ id='electrolytic-mn';name='电解锰';   cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^电解锰\(1#'; desc='上海金属现货报价（小金属），电解锰 1# 中间值。' }
-  @{ id='silicon-metal';  name='金属硅';   cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^金属硅\(553#'; desc='上海金属现货报价（小金属），金属硅 553# 中间值。' }
+  @{ id='cu';             name='铜';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='cu-shfe-cathode'; aliases=@('Cu','沪铜','阴极铜','电解铜','copper','CU0'); desc='上海期货交易所阴极铜主力合约收盘价。' }
+  @{ id='al';             name='铝';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='al-shfe-a00';     aliases=@('Al','沪铝','电解铝','A00铝','aluminum','aluminium','AL0'); desc='上海期货交易所铝主力合约收盘价。' }
+  @{ id='pb';             name='铅';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='pb-shfe-1';       aliases=@('Pb','沪铅','精铅','lead','PB0'); desc='上海期货交易所铅主力合约收盘价。' }
+  @{ id='zn';             name='锌';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='zn-shfe-0';       aliases=@('Zn','沪锌','精锌','zinc','ZN0'); desc='上海期货交易所锌主力合约收盘价。' }
+  @{ id='ni';             name='镍';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='ni-shfe-1';       aliases=@('Ni','沪镍','电解镍','nickel','NI0'); desc='上海期货交易所镍主力合约收盘价。' }
+  @{ id='sn';             name='锡';       cat='nonferrous'; unit='元/吨'; mode='official'; seriesId='sn-shfe-1';       aliases=@('Sn','沪锡','精锡','tin','SN0'); desc='上海期货交易所锡主力合约收盘价。' }
+  @{ id='alumina';        name='氧化铝';   cat='nonferrous'; unit='元/吨'; mode='sina';    sym='AO0';  grade='AO-1'; region='全国'; aliases=@('Al2O3','氧化铝','铝氧粉','alumina','AO0'); desc='氧化铝期货主力连续收盘价。' }
+  @{ id='intl-copper';    name='国际铜';   cat='nonferrous'; unit='元/吨'; mode='sina';    sym='BC0';  grade='BC-1'; region='保税区'; aliases=@('BC','Cu','保税铜','国际铜','BC0'); desc='国际铜期货主力连续收盘价（不含税）。' }
+  @{ id='cobalt';         name='钴';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^钴\('; aliases=@('Co','电解钴','金属钴','cobalt'); desc='上海金属现货报价（小金属），钴 99.8% 中间值。' }
+  @{ id='antimony';       name='锑';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^锑\(0#'; aliases=@('Sb','锑锭','0#锑','antimony'); desc='上海金属现货报价（小金属），锑 0# 中间值。' }
+  @{ id='magnesium';      name='镁';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^镁\('; aliases=@('Mg','镁锭','1#镁','magnesium'); desc='上海金属现货报价（小金属），镁 1# 中间值。' }
+  @{ id='bismuth';        name='铋';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^铋\('; aliases=@('Bi','精铋','金属铋','bismuth'); desc='上海金属现货报价（小金属），铋 99.99% 中间值。' }
+  @{ id='indium';         name='铟';       cat='nonferrous'; unit='元/千克'; mode='cnmn';  match='^铟\('; aliases=@('In','精铟','金属铟','indium'); desc='上海金属现货报价（小金属），铟 99.99% 中间值。' }
+  @{ id='gallium';        name='镓';       cat='nonferrous'; unit='元/千克'; mode='cnmn';  match='^镓\('; aliases=@('Ga','金属镓','高纯镓','gallium'); desc='上海金属现货报价（小金属），镓 99.99% 中间值。' }
+  @{ id='cadmium';        name='镉';       cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^镉\(1#'; aliases=@('Cd','精镉','1#镉','cadmium'); desc='上海金属现货报价（小金属），镉 99.99% 中间值。' }
+  @{ id='tellurium';      name='碲';       cat='nonferrous'; unit='元/千克'; mode='cnmn';  match='^碲\('; aliases=@('Te','金属碲','精碲','tellurium'); desc='上海金属现货报价（小金属），碲中间值。' }
+  @{ id='titanium-sponge';name='海绵钛';   cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^海绵钛'; aliases=@('Ti','钛','海绵钛','titanium'); desc='上海金属现货报价（小金属），海绵钛中间值。' }
+  @{ id='electrolytic-mn';name='电解锰';   cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^电解锰\(1#'; aliases=@('Mn','EMM','电解金属锰','manganese'); desc='上海金属现货报价（小金属），电解锰 1# 中间值。' }
+  @{ id='silicon-metal';  name='金属硅';   cat='nonferrous'; unit='元/吨'; mode='cnmn';    match='^金属硅\(553#'; aliases=@('Si','工业硅553','硅553','silicon metal'); desc='上海金属现货报价（小金属），金属硅 553# 中间值。' }
   # LME 官方现货结算价（Westmetall 免费镜像）
-  @{ id='lme-cu'; name='LME铜'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Cu_cash'; desc='LME 铜现货结算价（美元/吨）。' }
-  @{ id='lme-al'; name='LME铝'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Al_cash'; desc='LME 铝现货结算价（美元/吨）。' }
-  @{ id='lme-zn'; name='LME锌'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Zn_cash'; desc='LME 锌现货结算价（美元/吨）。' }
-  @{ id='lme-pb'; name='LME铅'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Pb_cash'; desc='LME 铅现货结算价（美元/吨）。' }
-  @{ id='lme-ni'; name='LME镍'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Ni_cash'; desc='LME 镍现货结算价（美元/吨）。' }
-  @{ id='lme-sn'; name='LME锡'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Sn_cash'; desc='LME 锡现货结算价（美元/吨）。' }
+  @{ id='lme-cu'; name='LME铜'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Cu_cash'; aliases=@('Cu','伦铜','LME Cu','LME铜','copper'); desc='LME 铜现货结算价（美元/吨）。' }
+  @{ id='lme-al'; name='LME铝'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Al_cash'; aliases=@('Al','伦铝','LME Al','LME铝','aluminum','aluminium'); desc='LME 铝现货结算价（美元/吨）。' }
+  @{ id='lme-zn'; name='LME锌'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Zn_cash'; aliases=@('Zn','伦锌','LME Zn','LME锌','zinc'); desc='LME 锌现货结算价（美元/吨）。' }
+  @{ id='lme-pb'; name='LME铅'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Pb_cash'; aliases=@('Pb','伦铅','LME Pb','LME铅','lead'); desc='LME 铅现货结算价（美元/吨）。' }
+  @{ id='lme-ni'; name='LME镍'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Ni_cash'; aliases=@('Ni','伦镍','LME Ni','LME镍','nickel'); desc='LME 镍现货结算价（美元/吨）。' }
+  @{ id='lme-sn'; name='LME锡'; cat='nonferrous'; unit='美元/吨'; mode='westmetall'; sym='LME_Sn_cash'; aliases=@('Sn','伦锡','LME Sn','LME锡','tin'); desc='LME 锡现货结算价（美元/吨）。' }
   # 贵金属
-  @{ id='au';             name='黄金';     cat='precious';  unit='元/克'; mode='official'; seriesId='au-sge-9999'; desc='上海黄金交易所 Au99.99 收盘价。' }
-  @{ id='ag';             name='白银';     cat='precious';  unit='元/千克'; mode='official'; seriesId='ag-sge-td'; desc='上海黄金交易所 Ag(T+D) 收盘价。' }
+  @{ id='au';             name='黄金';     cat='precious';  unit='元/克'; mode='official'; seriesId='au-sge-9999'; aliases=@('Au','金','沪金','Au99.99','gold','AU0'); desc='上海黄金交易所 Au99.99 收盘价。' }
+  @{ id='ag';             name='白银';     cat='precious';  unit='元/千克'; mode='official'; seriesId='ag-sge-td'; aliases=@('Ag','银','沪银','Ag(T+D)','silver','AG0'); desc='上海黄金交易所 Ag(T+D) 收盘价。' }
   # 稀有/新能源
-  @{ id='lithium-carbonate'; name='碳酸锂'; cat='rare';     unit='元/吨'; mode='sina';    sym='LC0';  grade='电池级'; region='全国'; desc='碳酸锂期货主力连续收盘价。' }
-  @{ id='lithium-hydroxide'; name='氢氧化锂'; cat='rare';   unit='元/吨'; mode='cnmn';    match='^电池级氢氧化锂'; desc='上海金属现货报价（小金属），电池级氢氧化锂中间值。' }
-  @{ id='industrial-silicon'; name='工业硅'; cat='rare';    unit='元/吨'; mode='sina';    sym='SI0';  grade='553# 通氧'; region='新疆'; desc='工业硅期货主力连续收盘价。' }
-  @{ id='polysilicon';    name='多晶硅';   cat='rare';      unit='元/吨'; mode='sina';    sym='PS0';  grade='N型复投料'; region='全国'; desc='多晶硅期货主力连续收盘价。' }
-  @{ id='tungsten-conc';  name='钨精矿';   cat='rare';      unit='元/吨'; mode='kekuang'; match='黑钨精矿'; desc='黑钨精矿 65% 报价。' }
-  @{ id='apt';            name='仲钨酸铵'; cat='rare';      unit='元/吨'; mode='kekuang'; match='仲钨酸铵'; desc='仲钨酸铵 APT 报价。' }
-  @{ id='moly-conc';      name='钼精矿';   cat='rare';      unit='元/吨度'; mode='kekuang'; match='钼精矿'; desc='钼精矿报价，元/吨度。' }
+  @{ id='lithium-carbonate'; name='碳酸锂'; cat='rare';     unit='元/吨'; mode='sina';    sym='LC0';  grade='电池级'; region='全国'; aliases=@('Li2CO3','锂','电碳','电池级碳酸锂','lithium carbonate','LC0'); desc='碳酸锂期货主力连续收盘价。' }
+  @{ id='lithium-hydroxide'; name='氢氧化锂'; cat='rare';   unit='元/吨'; mode='cnmn';    match='^电池级氢氧化锂'; aliases=@('LiOH','锂','单水氢氧化锂','lithium hydroxide'); desc='上海金属现货报价（小金属），电池级氢氧化锂中间值。' }
+  @{ id='industrial-silicon'; name='工业硅'; cat='rare';    unit='元/吨'; mode='sina';    sym='SI0';  grade='553# 通氧'; region='新疆'; aliases=@('Si','硅','通氧553','industrial silicon','SI0'); desc='工业硅期货主力连续收盘价。' }
+  @{ id='polysilicon';    name='多晶硅';   cat='rare';      unit='元/吨'; mode='sina';    sym='PS0';  grade='N型复投料'; region='全国'; aliases=@('Si','N型硅料','复投料','polysilicon','PS0'); desc='多晶硅期货主力连续收盘价。' }
+  @{ id='tungsten-conc';  name='钨精矿';   cat='rare';      unit='元/吨'; mode='kekuang'; match='黑钨精矿'; aliases=@('W','WO3','黑钨','黑钨精矿','钨矿','tungsten'); desc='黑钨精矿 65% 报价。' }
+  @{ id='apt';            name='仲钨酸铵'; cat='rare';      unit='元/吨'; mode='kekuang'; match='仲钨酸铵'; aliases=@('APT','W','钨酸铵','ammonium paratungstate'); desc='仲钨酸铵 APT 报价。' }
+  @{ id='moly-conc';      name='钼精矿';   cat='rare';      unit='元/吨度'; mode='kekuang'; match='钼精矿'; aliases=@('Mo','MoS2','钼','钼矿','molybdenum'); desc='钼精矿报价，元/吨度。' }
   # 非金属矿
-  @{ id='fluorite';       name='萤石';     cat='nonmetal'; unit='元/吨'; mode='ppi'; ppiId=318; match='萤石'; freq='weekly'; grade='CaF₂ 97% 湿粉'; region='全国'; desc='萤石 97% 湿粉，生意社基准价（全国主流，出厂参考）。生意社公开数据列表缺 2026 年 6–7 月，该段不补点、图上断开。' }
-  @{ id='phosphate-rock'; name='磷矿石';   cat='nonmetal'; unit='元/吨'; mode='ppi'; ppiId=925; match='磷矿石'; freq='daily'; grade='综合基准价（品位未细分）'; region='全国'; desc='磷矿石，生意社基准价（全国主流，出厂参考），日频。' }
-  @{ id='graphite';       name='石墨';     cat='nonmetal'; unit='元/吨'; mode='kekuang'; match='鳞片石墨'; grade='鳞片石墨 -194 目（山东）'; region='全国'; desc='鳞片石墨 -194 目报价（科矿网每期报价，2026-10 后已停更，仅历史快照）。' }
-  @{ id='sulfur';         name='硫磺';     cat='nonmetal'; unit='元/吨'; mode='kekuang'; match='硫磺'; grade='进口颗粒'; region='全国'; desc='硫磺进口颗粒成交价。' }
+  @{ id='fluorite';       name='萤石';     cat='nonmetal'; unit='元/吨'; mode='ppi'; ppiId=318; match='萤石'; freq='weekly'; grade='CaF₂ 97% 湿粉'; region='全国'; aliases=@('CaF2','氟石','萤石粉','氢氟酸原料','fluorite'); desc='萤石 97% 湿粉，生意社基准价（全国主流，出厂参考）。生意社公开数据列表缺 2026 年 6–7 月，该段不补点、图上断开。' }
+  @{ id='phosphate-rock'; name='磷矿石';   cat='nonmetal'; unit='元/吨'; mode='ppi'; ppiId=925; match='磷矿石'; freq='daily'; grade='综合基准价（品位未细分）'; region='全国'; aliases=@('P','P2O5','磷矿','磷灰石','phosphate'); desc='磷矿石，生意社基准价（全国主流，出厂参考），日频。' }
+  @{ id='graphite';       name='石墨';     cat='nonmetal'; unit='元/吨'; mode='kekuang'; match='鳞片石墨'; grade='鳞片石墨 -194 目（山东）'; region='全国'; aliases=@('C','鳞片石墨','天然石墨','graphite'); desc='鳞片石墨 -194 目报价（科矿网每期报价，2026-10 后已停更，仅历史快照）。' }
+  @{ id='sulfur';         name='硫磺';     cat='nonmetal'; unit='元/吨'; mode='kekuang'; match='硫磺'; grade='进口颗粒'; region='全国'; aliases=@('S','硫','硫磺颗粒','sulfur'); desc='硫磺进口颗粒成交价。' }
 )
 
 $Categories = @(
@@ -139,7 +139,7 @@ $Categories = @(
   @{ id='nonferrous'; name='有色金属'; order=2; icon='■'; desc='铜、铝、铅、锌、镍、锡、氧化铝、钴、锑、镁、铋、铟、镓、镉、碲、海绵钛、电解锰、金属硅、LME 六种基本金属' }
   @{ id='precious';   name='贵金属';   order=3; icon='◆'; desc='黄金、白银' }
   @{ id='rare';       name='稀有与新能源'; order=4; icon='●'; desc='碳酸锂、氢氧化锂、工业硅、多晶硅、钨精矿、仲钨酸铵、钼精矿' }
-  @{ id='nonmetal';   name='非金属矿'; order=5; icon='○'; desc='萤石（磷矿石、石墨数据源待接入）' }
+  @{ id='nonmetal';   name='非金属矿'; order=5; icon='○'; desc='萤石、磷矿石（石墨等数据源待接入）' }
 )
 
 $Sources = @(
@@ -450,10 +450,10 @@ foreach ($v in $Varieties) {
       $seriesNew += @{
         id = $sid; varietyId = $v.id; sourceId = 'sina'; label = $label
         spec = @{ grade = $v.grade; tax = '含税'; region = $v.region; delivery = '交易所交割'; currency = 'CNY' }
-        unit = $v.unit; freq = 'daily'; updatedAt = $pts[$pts.Count - 1][0]
+        unit = $v.unit; freq = 'daily'; demo = $false; updatedAt = $pts[$pts.Count - 1][0]
         historyStart = $pts[0][0]; points = $pts
       }
-      $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $true; defaultSeriesId = $sid; description = $v.desc; aliases = @() }
+      $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $true; defaultSeriesId = $sid; description = $v.desc; aliases = @($v.aliases) }
       Log ("  [sina] " + $v.name + " " + $pts.Count + " 点 " + $pts[0][0] + " ~ " + $pts[$pts.Count - 1][0])
     } catch {
       $missing += @{ variety = $v.name; reason = "新浪: " + $_.Exception.Message }
@@ -475,10 +475,10 @@ foreach ($v in $Varieties) {
     $seriesNew += @{
       id = $sid; varietyId = $v.id; sourceId = 'westmetall'; label = ($v.name + ' 现货结算')
       spec = @{ grade = 'LME 标准'; tax = '不含税'; region = '伦敦'; delivery = '现货结算'; currency = 'USD' }
-      unit = $v.unit; freq = 'daily'; updatedAt = $pts[$pts.Count - 1][0]
+      unit = $v.unit; freq = 'daily'; demo = $false; updatedAt = $pts[$pts.Count - 1][0]
       historyStart = $pts[0][0]; points = $pts
     }
-    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $true; defaultSeriesId = $sid; description = $v.desc; aliases = @() }
+    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $true; defaultSeriesId = $sid; description = $v.desc; aliases = @($v.aliases) }
     Log ("  [westmetall] " + $v.name + " " + $pts.Count + " 点 " + $pts[0][0] + " ~ " + $pts[$pts.Count - 1][0])
   } catch {
     $missing += @{ variety = $v.name; reason = "westmetall: " + $_.Exception.Message }
@@ -492,7 +492,7 @@ foreach ($v in $Varieties) {
   $s = $officialSeries[$v.seriesId]
   if ($null -eq $s) { $missing += @{ variety = $v.name; reason = '官方序列缺失' }; continue }
   $seriesNew += $s
-  $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $true; defaultSeriesId = $s.id; description = $v.desc; aliases = @() }
+  $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $true; defaultSeriesId = $s.id; description = $v.desc; aliases = @($v.aliases) }
   Log ("  [官方] " + $v.name + " " + $s.points.Count + " 点")
 }
 
@@ -543,10 +543,10 @@ if ($cnmn) {
     $seriesNew += @{
       id = $sid; varietyId = $v.id; sourceId = 'cnmn'; label = ($v.name + ' ' + $hit)
       spec = @{ grade = $hit; tax = '含税'; region = '上海'; delivery = '现货'; currency = 'CNY'; quote = $row.quote }
-      unit = $v.unit; freq = 'daily'; updatedAt = $pts[$pts.Count - 1][0]
+      unit = $v.unit; freq = 'daily'; demo = $false; updatedAt = $pts[$pts.Count - 1][0]
       historyStart = $pts[0][0]; points = $pts
     }
-    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $false; defaultSeriesId = $sid; description = $v.desc; aliases = @() }
+    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $false; defaultSeriesId = $sid; description = $v.desc; aliases = @($v.aliases) }
     Log ("  [cnmn] " + $v.name + " " + $row.quote + " -> " + $row.value + " (" + $cnmn.date + ")")
   }
 }
@@ -631,10 +631,10 @@ if ($kk) {
     $seriesNew += @{
       id = $sid; varietyId = $v.id; sourceId = 'kekuang'; label = ($v.name + ' ' + $lastRow.name)
       spec = @{ grade = $lastRow.name; tax = '未知'; region = '全国'; delivery = '现货'; currency = 'CNY' }
-      unit = $v.unit; freq = 'irregular'; updatedAt = $pl[$pl.Count - 1][0]
+      unit = $v.unit; freq = 'irregular'; demo = $false; updatedAt = $pl[$pl.Count - 1][0]
       historyStart = $pl[0][0]; points = $pl
     }
-    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $false; defaultSeriesId = $sid; description = $v.desc; aliases = @() }
+    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $false; defaultSeriesId = $sid; description = $v.desc; aliases = @($v.aliases) }
     Log ("  [kekuang] " + $v.name + " " + $pl.Count + " 点 " + $pl[0][0] + " ~ " + $pl[$pl.Count - 1][0])
   }
 }
@@ -649,10 +649,10 @@ foreach ($v in $Varieties) {
     $seriesNew += @{
       id = $sid; varietyId = $v.id; sourceId = '100ppi'; label = ($v.name + ' 生意社基准价')
       spec = @{ grade = $v.grade; tax = '含税'; region = $v.region; delivery = '出厂'; currency = 'CNY' }
-      unit = $v.unit; freq = $v.freq; updatedAt = $pl[$pl.Count - 1][0]
+      unit = $v.unit; freq = $v.freq; demo = $false; updatedAt = $pl[$pl.Count - 1][0]
       historyStart = $pl[0][0]; points = $pl
     }
-    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $false; defaultSeriesId = $sid; description = $v.desc; aliases = @() }
+    $varietyOut += @{ id = $v.id; name = $v.name; category = $v.cat; unit = $v.unit; hasFutures = $false; defaultSeriesId = $sid; description = $v.desc; aliases = @($v.aliases) }
     Log ("  [100ppi] " + $v.name + " " + $pl.Count + " 点 " + $pl[0][0] + " ~ " + $pl[$pl.Count - 1][0])
   } catch { Log ("  [100ppi] " + $v.name + " 失败 :: " + $_.Exception.Message); $missing += @{ variety = $v.name; reason = '生意社抓取失败：' + $_.Exception.Message } }
 }
@@ -701,6 +701,8 @@ if ($seriesOld -and @($seriesOld).Count -gt 0) {
       if ($pl.Count -gt @($s.points).Count) { $merged++ }
       $s.points = $pl
       if ($s -is [System.Collections.IDictionary]) { $s.historyStart = $pl[0][0] }
+      elseif ($s.PSObject.Properties.Name -contains 'historyStart') { $s.historyStart = $pl[0][0] }
+      else { $s | Add-Member -NotePropertyName historyStart -NotePropertyValue $pl[0][0] -Force }
       $s.updatedAt = $pl[$pl.Count - 1][0]
     }
   }
@@ -728,6 +730,40 @@ function Get-Freshness($freq, $asOf) {
   }
 }
 
+function Get-PeriodChange($pts, [datetime]$lastDt, [double]$latest, [int]$daysBack, [int]$minSpanDays) {
+  if ($pts.Count -lt 2) { return $null }
+  $firstDt = [datetime]::ParseExact([string]$pts[0][0], 'yyyy-MM-dd', $null)
+  if (($lastDt - $firstDt).Days -lt $minSpanDays) { return $null }
+  $target = $lastDt.AddDays(-$daysBack).ToString('yyyy-MM-dd')
+  $maxAllowed = $lastDt.AddDays(-$daysBack + 7).ToString('yyyy-MM-dd')
+  $base = $null
+  for ($i = $pts.Count - 2; $i -ge 0; $i--) {
+    if ([string]$pts[$i][0] -le $target) { $base = [double]$pts[$i][1]; break }
+  }
+  if ($null -eq $base -and [string]$pts[0][0] -le $maxAllowed) { $base = [double]$pts[0][1] }
+  if ($null -eq $base -or $base -eq 0) { return $null }
+  return [math]::Round((($latest - $base) / $base) * 100, 4)
+}
+
+function Get-YtdChange($pts, [datetime]$lastDt, [double]$latest) {
+  if ($pts.Count -lt 2) { return $null }
+  $yr = $lastDt.Year
+  $prevYearEnd = ($yr - 1).ToString() + '-12-31'
+  $janLimit = $yr.ToString() + '-01-31'
+  $base = $null
+  for ($i = $pts.Count - 2; $i -ge 0; $i--) {
+    if ([string]$pts[$i][0] -le $prevYearEnd) { $base = [double]$pts[$i][1]; break }
+  }
+  if ($null -eq $base) {
+    $firstStr = [string]$pts[0][0]
+    if ($firstStr -ge ($yr.ToString() + '-01-01') -and $firstStr -le $janLimit -and $firstStr -lt [string]$pts[$pts.Count - 1][0]) {
+      $base = [double]$pts[0][1]
+    }
+  }
+  if ($null -eq $base -or $base -eq 0) { return $null }
+  return [math]::Round((($latest - $base) / $base) * 100, 4)
+}
+
 $catalog = @()
 foreach ($s in $seriesNew) {
   $pts = @($s.points)
@@ -739,10 +775,37 @@ foreach ($s in $seriesNew) {
   # 只有一个点时无法算涨跌：留空（前端显示"—"），不要写 0.00% 假装持平
   $chg = if ($null -ne $prevV) { $latest - $prevV } else { $null }
   $pct = if ($null -ne $prevV -and $prevV -ne 0) { $chg / $prevV * 100 } else { $null }
+  # spark：近 30 个点均匀采最多 16 个点
+  $sparkSrc = if ($pts.Count -gt 30) { @($pts[($pts.Count - 30)..($pts.Count - 1)]) } else { $pts }
   $spark = @()
-  $step = [Math]::Max(1, [Math]::Floor($pts.Count / 12))
-  for ($i = $pts.Count - 1; $i -ge 0 -and $spark.Count -lt 12; $i -= $step) { $spark += [double]$pts[$i][1] }
-  [array]::Reverse($spark)
+  if ($sparkSrc.Count -le 16) {
+    foreach ($sp in $sparkSrc) { $spark += [double]$sp[1] }
+  } else {
+    for ($k = 0; $k -lt 16; $k++) {
+      $idx = [int][math]::Round($k * ($sparkSrc.Count - 1) / 15.0)
+      $spark += [double]$sparkSrc[$idx][1]
+    }
+  }
+  $lastDt = [datetime]::ParseExact([string]$last[0], 'yyyy-MM-dd', $null)
+  $firstDt = [datetime]::ParseExact([string]$pts[0][0], 'yyyy-MM-dd', $null)
+  $chg7d   = Get-PeriodChange $pts $lastDt $latest 7 5
+  $chg30d  = Get-PeriodChange $pts $lastDt $latest 30 20
+  $chg90d  = Get-PeriodChange $pts $lastDt $latest 90 60
+  $chg365d = Get-PeriodChange $pts $lastDt $latest 365 240
+  $chgYtd  = Get-YtdChange $pts $lastDt $latest
+  $cut365 = $lastDt.AddDays(-365).ToString('yyyy-MM-dd')
+  $pts365 = @($pts | Where-Object { [string]$_[0] -ge $cut365 })
+  $hi365 = $null; $lo365 = $null; $spanDays = ($lastDt - $firstDt).Days
+  if ($pts365.Count -ge 2) {
+    $hi365 = [double]$pts365[0][1]; $lo365 = [double]$pts365[0][1]
+    foreach ($p3 in $pts365) {
+      $pv = [double]$p3[1]
+      if ($pv -gt $hi365) { $hi365 = $pv }
+      if ($pv -lt $lo365) { $lo365 = $pv }
+    }
+    $hi365 = [math]::Round($hi365, 4)
+    $lo365 = [math]::Round($lo365, 4)
+  }
   $v = $Varieties | Where-Object { $_.id -eq $s.varietyId } | Select-Object -First 1
   $catalog += @{
     seriesId = $s.id; varietyId = $s.varietyId
@@ -752,10 +815,13 @@ foreach ($s in $seriesNew) {
     prev = if ($null -ne $prevV) { [math]::Round($prevV, 4) } else { $null }
     change = if ($null -ne $chg) { [math]::Round($chg, 4) } else { $null }
     changePct = if ($null -ne $pct) { [math]::Round($pct, 4) } else { $null }
+    chg7d = $chg7d; chg30d = $chg30d; chg90d = $chg90d; chg365d = $chg365d; chgYtd = $chgYtd
+    hi365 = $hi365; lo365 = $lo365; spanDays = $spanDays
     asOf = [string]$last[0]; sourceId = $s.sourceId
     trust = (($Sources | Where-Object { $_.id -eq $s.sourceId } | Select-Object -First 1).trust)
     freshness = Get-Freshness $s.freq ([string]$last[0])
-    historyStart = $s.historyStart
+    demo = $false
+    historyStart = [string]$pts[0][0]
     points = $pts.Count
     spark = $spark
   }
@@ -768,7 +834,7 @@ $sortedVarieties = $varietyOut | Sort-Object -Property @{ Expression = { $catOrd
 
 $meta = @{
   siteName = '矿产品价格中枢'
-  version = '2.0.0'
+  version = '2.1.0'
   generatedAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss')
   dataAsOf = (($catalog | Sort-Object -Property asOf | Select-Object -Last 1).asOf)
   demoData = $false
@@ -802,31 +868,42 @@ foreach ($s in $seriesNew) {
   $s.points = $clean
   if ($clean.Count -gt 0) {
     if ($s -is [System.Collections.IDictionary]) { $s.historyStart = $clean[0][0] }
+    elseif ($s.PSObject.Properties.Name -contains 'historyStart') { $s.historyStart = $clean[0][0] }
+    else { $s | Add-Member -NotePropertyName historyStart -NotePropertyValue $clean[0][0] -Force }
     $s.updatedAt = $clean[$clean.Count - 1][0]
+  }
+  if ($s -is [System.Collections.IDictionary]) {
+    $s.demo = $false
+  } elseif (-not ($s.PSObject.Properties.Name -contains 'demo')) {
+    $s | Add-Member -NotePropertyName demo -NotePropertyValue $false -Force
   }
 }
 
-Write-JsonFile (Join-Path $DataDir 'series.json') $seriesNew
-  Write-JsonFile (Join-Path $DataDir 'catalog.json') $catalog
+Write-JsonFile (Join-Path $DataDir 'series.json') $seriesNew -Compress
+  Write-JsonFile (Join-Path $DataDir 'catalog.json') $catalog -Compress
   Write-JsonFile (Join-Path $DataDir 'meta.json') $meta
 
-  # bundle.js 兜底
-  $jsonOpts = @{ Depth = 12 }
+  # bundle.js 兜底（全量压缩，并打包 stocks 与 intradayIndex 供 file:// 离线直开）
   $parts = @{
-    meta = (ConvertTo-Json -InputObject $meta -Depth 12)
-    categories = (ConvertTo-Json -InputObject $Categories -Depth 12)
-    varieties = (ConvertTo-Json -InputObject $sortedVarieties -Depth 12)
-    sources = (ConvertTo-Json -InputObject $Sources -Depth 12)
-    series = (ConvertTo-Json -InputObject $seriesNew -Depth 12)
-    catalog = (ConvertTo-Json -InputObject $catalog -Depth 12)
+    meta = (ConvertTo-Json -InputObject $meta -Depth 12 -Compress)
+    categories = (ConvertTo-Json -InputObject $Categories -Depth 12 -Compress)
+    varieties = (ConvertTo-Json -InputObject $sortedVarieties -Depth 12 -Compress)
+    sources = (ConvertTo-Json -InputObject $Sources -Depth 12 -Compress)
+    series = (ConvertTo-Json -InputObject $seriesNew -Depth 12 -Compress)
+    catalog = (ConvertTo-Json -InputObject $catalog -Depth 12 -Compress)
   }
   $keys = @('meta', 'categories', 'varieties', 'sources', 'series', 'catalog')
-  # 上市公司行情（可选；fetch_stocks.ps1 生成，file:// 下也一并打包）
   $stocksPath = Join-Path $DataDir 'stocks.json'
   if (Test-Path $stocksPath) {
     $stocksObj = [System.IO.File]::ReadAllText($stocksPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
-    $parts['stocks'] = (ConvertTo-Json -InputObject $stocksObj -Depth 12)
+    $parts['stocks'] = (ConvertTo-Json -InputObject $stocksObj -Depth 12 -Compress)
     $keys += 'stocks'
+  }
+  $ivIdxPath = Join-Path $DataDir 'intraday\index.json'
+  if (Test-Path $ivIdxPath) {
+    $ivObj = [System.IO.File]::ReadAllText($ivIdxPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $parts['intradayIndex'] = (ConvertTo-Json -InputObject $ivObj -Depth 12 -Compress)
+    $keys += 'intradayIndex'
   }
   $sb = New-Object System.Text.StringBuilder
   [void]$sb.AppendLine('/* 自动生成：file:// 打开时的后备数据源。请勿手工编辑。 */')
@@ -844,10 +921,21 @@ Write-JsonFile (Join-Path $DataDir 'series.json') $seriesNew
   Write-TextFile (Join-Path $DataDir 'bundle.js') $bundle
 
   $logPath = Join-Path $DataDir 'update-log.json'
-  $logArr = @(Read-JsonArray $logPath)
+  $logArr = @()
+  if (Test-Path $logPath) {
+    try {
+      $rawLog = [System.IO.File]::ReadAllText($logPath, [System.Text.Encoding]::UTF8)
+      if (-not [string]::IsNullOrWhiteSpace($rawLog)) {
+        $parsedLog = $rawLog | ConvertFrom-Json
+        if ($parsedLog -is [System.Array]) { foreach ($it in $parsedLog) { $logArr += $it } }
+        elseif ($null -ne $parsedLog) { $logArr += $parsedLog }
+      }
+    } catch { $logArr = @() }
+  }
   $logArr += @{ at = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss'); varieties = $sortedVarieties.Count; series = $catalog.Count; dataAsOf = $meta.dataAsOf; missing = $missing }
+  if ($logArr.Count -gt 30) { $logArr = @($logArr[($logArr.Count - 30)..($logArr.Count - 1)]) }
   Write-JsonFile $logPath $logArr
-  Log '已写入 6 个数据文件 + bundle.js'
+  Log '已写入 6 个数据文件 + 压缩 bundle.js'
 } else {
   Log '（DryRun：未写盘）'
 }
