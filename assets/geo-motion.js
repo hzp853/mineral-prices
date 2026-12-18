@@ -35,7 +35,7 @@
 
     document.addEventListener('mousemove', function (ev) {
       var target = ev.target && ev.target.closest
-        ? ev.target.closest('.var-card,.heat-tile,.watch-mini,.strata-layer')
+        ? ev.target.closest('.var-card,.heat-tile,.watch-mini,.strata-layer,.tray-cell')
         : null;
 
       if (lastTiltEl && lastTiltEl !== target) {
@@ -54,7 +54,7 @@
       target.style.setProperty('--my', ry.toFixed(1) + 'px');
 
       /* 标本卡 / 热力卡轻度 3D 晶面微倾（±2.2deg，克制不眩晕） */
-      if (target.classList.contains('var-card') || target.classList.contains('heat-tile')) {
+      if (target.classList.contains('var-card') || target.classList.contains('heat-tile') || target.classList.contains('tray-cell')) {
         var nx = (rx / r.width) - 0.5;
         var ny = (ry / r.height) - 0.5;
         var rotY = (nx * 4.4).toFixed(2);

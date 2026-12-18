@@ -114,9 +114,9 @@
     this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.1;
 
     var dark = isDark();
-    var lineBase = dark ? '151,168,157' : '74,90,80';
-    var stratumRgb = dark ? '201,167,98' : '138,106,52';
-    var lidarRgb = dark ? '76,195,217' : '27,122,140';
+    var lineBase = dark ? '156,153,145' : '90,87,80';
+    var stratumRgb = dark ? '196,163,102' : '158,125,65';
+    var lidarRgb = dark ? '196,163,102' : '63,98,120';
 
     /* LiDAR 周期扫描波位置（每 6.8 秒横扫一次矿区视口） */
     var cycle = (sec % 6.8) / 6.8;

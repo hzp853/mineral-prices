@@ -870,9 +870,11 @@
       h += '<div class="notice"><strong>演示数据提示：</strong>当前包含 ' + demoCount + ' 条演示序列（行内已标「示例」）。</div>';
     }
 
-    /* --- 1. 沉浸式地形 LiDAR 主视口 --- */
+    /* --- 1. 自然地貌 × 工程几何主视口 --- */
     h += '<section class="terrain-hero" aria-label="矿脉行情与地质剖面总览">';
+    h += '<div class="hero-photo" aria-hidden="true"></div>';
     h += '<canvas class="terrain-canvas" data-terrain="hero" aria-hidden="true"></canvas>';
+    h += '<div class="terrain-hero-body">';
 
     /* 左侧：标题 + 交互式五层地层柱状剖面 */
     h += '<div class="th-left">';
@@ -931,7 +933,7 @@
     /* 右侧：今日矿情遥测舱 */
     var leadUp = top[0], leadDn = bot[0];
     h += '<div class="th-right">';
-    h += '<div class="telemetry-head"><span>今日矿情遥测</span><span class="telemetry-live"><i></i>LIDAR SCAN</span></div>';
+    h += '<div class="telemetry-head"><span>今日矿情遥测</span><span class="telemetry-live"><i></i>SURVEY DESK</span></div>';
     h += '<div class="mover-pair">';
     if (leadUp) {
       h += '<a class="mover-box up-box" href="#/variety/' + esc(leadUp.varietyId) + '">' +
@@ -956,7 +958,7 @@
       '<button type="button" class="hk-btn" data-act="home-cat" data-v="stopped"><span>已停报</span><b style="color:var(--stale)">' + stopped + '</b></button>' +
       '</div></div>';
 
-    h += '</div></section>';
+    h += '</div></div><div class="caliper-rule" aria-hidden="true"></div></section>';
 
     /* --- 2. 我的自选速览 --- */
     if (watchIds.length) {
@@ -1001,7 +1003,7 @@
       '<span class="hint">当前匹配 ' + rows.length + ' / ' + D.varieties.length + ' 个矿种</span>' +
       '<div class="seg" style="margin-left:auto" role="tablist" aria-label="行情展示视图">' +
       '<button data-act="home-view" data-v="table"' + (state.homeView === 'table' ? ' class="active"' : '') + '>编录总表</button>' +
-      '<button data-act="home-view" data-v="cards"' + (state.homeView === 'cards' ? ' class="active"' : '') + '>矿石标本卡</button>' +
+      '<button data-act="home-view" data-v="cards"' + (state.homeView === 'cards' ? ' class="active"' : '') + '>标本阵列</button>' +
       '<button data-act="home-view" data-v="heat"' + (state.homeView === 'heat' ? ' class="active"' : '') + '>板块热力</button>' +
       '</div></div>';
 
@@ -1036,7 +1038,7 @@
     }
 
     if (state.homeView === 'cards') {
-      /* 矿石标本卡视图 */
+      /* 图 5 风格：CNC 哑光阳极氧化铝多矿种标本矩阵 */
       h += '<div class="toolbar">' + chips + '<span class="spacer"></span>' +
         '<input class="filter-input" id="homeFilter" type="search" value="' + esc(state.homeQuery) + '" placeholder="筛选矿种或化学符号">' +
         '<select class="sortsel" data-act="home-sort" aria-label="排序方式">' + sortOptions(state.homeSort) + '</select></div>';
@@ -1044,7 +1046,23 @@
         h += '<div class="card"><div class="empty"><div class="empty-title">没有匹配的矿产品</div>' +
           '<div class="empty-actions"><button class="btn btn-sm" data-act="home-reset">清除筛选</button></div></div></div>';
       } else {
-        h += '<div class="var-grid">' + rows.map(function (r) { return varCard(r.v); }).join('') + '</div>';
+        h += '<div class="specimen-tray">' +
+          '<div class="tray-meta"><span><strong>SPECIMEN TRAY · CNC-AL</strong> 哑光阳极氧化铝多矿种标本阵列</span>' +
+          '<span>收纳 ' + rows.length + ' 格 · 点击任意矿样进入岩芯化验页</span></div>' +
+          '<div class="tray-grid">' + rows.map(function (r) {
+            var v = r.v, e = r.e;
+            var sp = window.MineGeo ? MineGeo.specimenOf(v) : { sym: v.name.slice(0, 2) };
+            var cls = trendCls(e.changePct);
+            return '<a class="tray-cell" href="#/variety/' + esc(v.id) + '">' +
+              '<div class="tc-bar geo-cat-' + esc(v.category) + '"></div>' +
+              '<div class="tc-top"><span class="tc-sym">' + esc(sp.sym) + '</span>' +
+              '<span class="tc-name">' + esc(v.name) + '</span>' + starBtn(v.id, isWatched(v.id)) + '</div>' +
+              '<div class="tc-price"><b>' + fmtNum(e.latest, e.unit) + '</b><span>' + esc(e.unit) + '</span></div>' +
+              '<div class="tc-chg ' + cls + '">' + arrow(e.changePct) + ' ' + fmtSigned(e.change, e.unit) + '（' + fmtPct(e.changePct) + '）</div>' +
+              '<div class="tc-spark" data-spark="' + esc(e.seriesId) + '"></div>' +
+              '<div class="tc-foot"><span>' + esc(srcShort(e.sourceId)) + ' · ' + esc(e.asOf.slice(5)) + '</span>' +
+              freshBadge(e.freshness) + '</div></a>';
+          }).join('') + '</div></div>';
       }
       return h;
     }
@@ -1256,7 +1274,7 @@
       '<span class="gap-note">' + (isWatched(v.id) ? '已加入自选' : '加入自选') + '</span>' +
       starBtn(v.id, isWatched(v.id)) +
       '</div></div></div>' +
-      posBarHtml(e) + '</div>';
+      posBarHtml(e) + '<div class="caliper-rule" aria-hidden="true"></div></div>';
 
     h += perfStripHtml(e);
 
@@ -1721,11 +1739,11 @@
 
   function pageAbout() {
     var cats = D.categories.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    var h = '<div class="page-title"><h1>地质图例与数据说明</h1><span class="tag">界面 v3.0 · 数据 v' + esc((D.meta && D.meta.version) || '2.1.0') + '</span></div>';
+    var h = '<div class="page-title"><h1>地质图例与数据说明</h1><span class="tag">界面 v3.5 · 数据 v' + esc((D.meta && D.meta.version) || '2.1.0') + '</span></div>';
     h += '<div class="page-sub">五大矿种岩性图例、公开来源可信度分级、断层缺口规则与新鲜度判定标尺。</div>';
 
-    /* 五大矿种可视化图例卡 */
-    h += '<div class="card side-card" style="margin-bottom:16px"><h3>五大矿种岩性图例（参考 GB/T 958 地质图表达）</h3><div class="legend-grid">';
+    /* 五大矿种可视化图例卡 + 设计材质与图谱溯源展板 */
+    h += '<div class="card side-card" style="margin-bottom:16px"><h3>五大矿种岩性图例与天然矿物色谱</h3><div class="legend-grid">';
     cats.forEach(function (c) {
       var cm = window.MineGeo ? MineGeo.catMeta(c.id) : { code: '', lithName: '', deposit: '' };
       h += '<a class="legend-card" href="#/category/' + esc(c.id) + '">' +
@@ -1734,7 +1752,13 @@
         '<span class="gap-note">' + esc(cm.lithName) + '</span>' +
         '<span class="gap-note">' + esc(cm.deposit) + '</span></div></a>';
     });
-    h += '</div></div>';
+    h += '</div>' +
+      '<div class="ref-gallery">' +
+      '<figure class="ref-figure"><img src="assets/img/material-moodboard.jpg" alt="地质、自然与工程三合一材质情绪板" loading="lazy">' +
+      '<figcaption><b>材质基调 · 地质 × 自然 × 工程</b> — 洞石石灰岩、深板岩、拉丝铝、做旧铜与等高线棉纸构成全站表面与发丝线秩序。</figcaption></figure>' +
+      '<figure class="ref-figure"><img src="assets/img/cartography-plate.jpg" alt="地质图谱与天然矿物七色谱" loading="lazy">' +
+      '<figcaption><b>色谱与图例 · 矿石切片与手绘剖面</b> — 五大矿种与涨跌语义均取自天然铁红陶土、生赭黄、氧化铜绿、板岩钴蓝与黄铜色系。</figcaption></figure>' +
+      '</div></div>';
 
     h += '<div class="detail-top"><div class="detail-col">';
     h += '<div class="card side-card"><h3>核心数据铁律</h3>' +
@@ -2248,7 +2272,7 @@
     var flag = document.getElementById('demoFlag');
     if (flag) flag.hidden = !(D.meta && D.meta.demoData);
     var ver = document.getElementById('ver');
-    if (ver) ver.textContent = '3.0.0';
+    if (ver) ver.textContent = '3.5.0';
   }
 
   function init() {

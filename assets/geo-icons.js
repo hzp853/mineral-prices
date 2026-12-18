@@ -48,11 +48,11 @@
   };
 
   var CAT_META = {
-    ferrous:    { code: 'Fe-Mn',  lithName: '条带铁建造层理', deposit: '沉积变质与铁合金', colorVar: '--geo-ferrous' },
-    nonferrous: { code: 'Cu-Al',  lithName: '斑岩硫化物晶格', deposit: '热液脉状与有色冶炼', colorVar: '--geo-nonferrous' },
-    precious:   { code: 'Au-Ag',  lithName: '含金石英脉网纹', deposit: '造山带石英脉贵金属', colorVar: '--geo-precious' },
-    rare:       { code: 'Li-W-Si',lithName: '伟晶岩晶簇放射', deposit: '花岗伟晶岩与新能源', colorVar: '--geo-rare' },
-    nonmetal:   { code: 'CaF₂-P', lithName: '碳酸盐解理砌块', deposit: '非金属热液与海相沉积', colorVar: '--geo-nonmetal' }
+    ferrous:    { code: 'Fe-Mn',  lithName: '条带铁建造 · 赤铁玄武', deposit: '沉积变质铁矿与铁合金', mat: 'metallic', colorVar: '--geo-ferrous' },
+    nonferrous: { code: 'Cu-Al',  lithName: '自然红铜 · 斑岩硫化物', deposit: '热液脉状与有色金属', mat: 'copper', colorVar: '--geo-nonferrous' },
+    precious:   { code: 'Au-Ag',  lithName: '含金石英脉 · 黄铜光泽', deposit: '造山带石英脉贵金属', mat: 'gilded', colorVar: '--geo-precious' },
+    rare:       { code: 'Li-W-Si',lithName: '伟晶岩晶簇 · 氧化铜绿', deposit: '半透明晶体与新能源矿产', mat: 'crystal', colorVar: '--geo-rare' },
+    nonmetal:   { code: 'CaF₂-P', lithName: '洞石石灰岩 · 萤石解理', deposit: '非金属热液与海相沉积', mat: 'travertine', colorVar: '--geo-nonmetal' }
   };
 
   /* 5 大矿种地质晶体 SVG 图例 */
