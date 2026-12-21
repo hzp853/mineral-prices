@@ -225,7 +225,7 @@
     clone.appendChild(leftTxt);
 
     var rightTxt = el('text', { x: w - 16, y: h0 + 25, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 600, fill: fg, 'font-family': 'inherit' });
-    rightTxt.textContent = '矿产品价格中枢';
+    rightTxt.textContent = '矿产地质行情台';
     clone.appendChild(rightTxt);
 
     clone.style.fontFamily = '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
@@ -437,11 +437,19 @@
 
     /* --- X 轴 --- */
     var spanDays = (tMax - tMin) / DAY;
-    var intraday = spanDays < 2;
+    var singlePoint = series.length === 1 && series[0].pts.length === 1;
+    var intraday = cfg.freq === 'intraday' || (!singlePoint && spanDays < 2);
     var xCount = intraday ? (W < 460 ? 3 : 6) : (W < 460 ? 3 : (spanDays > 120 ? 6 : 4));
     var xMode = intraday ? 'hm' : (spanDays > 320 ? 'ym' : 'md');
 
-    if (intraday) {
+    if (singlePoint) {
+      var sp0 = series[0].pts[0];
+      var sx0 = x(sp0.t);
+      svg.appendChild(el('line', { x1: sx0, x2: sx0, y1: pad.t + plotH, y2: pad.t + plotH + 4, stroke: colors.axis, 'stroke-width': 1, 'shape-rendering': 'crispEdges' }));
+      var sxt = el('text', { x: sx0, y: H - 9, 'text-anchor': 'start', 'font-size': 11, fill: colors.text3, 'font-family': 'inherit' });
+      sxt.textContent = String(sp0.d || fmtDate(sp0.t, 'md'));
+      svg.appendChild(sxt);
+    } else if (intraday) {
       var basePts = series[0].pts;
       var nmax = basePts.length - 1;
       for (var k = 0; k <= xCount; k++) {

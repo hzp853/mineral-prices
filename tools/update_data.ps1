@@ -246,7 +246,7 @@ $MAP = @(
 )
 
 # ================================================================ 主流程
-Say '=== 矿产品价格中枢 · 数据更新 ==='
+Say '=== 矿产地质行情台 · 数据更新 ==='
 
 if (-not (Test-Path $SeriesP)) { throw "找不到 $SeriesP" }
 $series    = @(Read-JsonArray $SeriesP)

@@ -254,8 +254,8 @@
     scope.querySelectorAll('canvas[data-terrain]').forEach(function (cv) {
       var mode = cv.getAttribute('data-terrain') || 'hero';
       var inst = new TerrainField(cv, {
-        density: mode === 'detail' ? 0.75 : 1,
-        showReticle: mode === 'hero'
+        density: mode === 'detail' ? 0.75 : (mode === 'geo-header' ? 0.68 : 1),
+        showReticle: mode === 'hero' || mode === 'geo-header'
       });
       activeInstances.push(inst);
     });

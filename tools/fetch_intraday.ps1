@@ -50,7 +50,11 @@ $MAP = @(
   @{ id = 'polysilicon-sina-main';        sym = 'PS0'; name = '多晶硅主力连续'; unit = '元/吨' },
   @{ id = 'alumina-sina-main';            sym = 'AO0'; name = '氧化铝主力连续'; unit = '元/吨' },
   @{ id = 'ferrosilicon-sina-main';       sym = 'SF0'; name = '硅铁主力连续'; unit = '元/吨' },
-  @{ id = 'mn-si-sina-main';              sym = 'SM0'; name = '锰硅主力连续'; unit = '元/吨' }
+  @{ id = 'mn-si-sina-main';              sym = 'SM0'; name = '锰硅主力连续'; unit = '元/吨' },
+  @{ id = 'pt-sina-main';                 sym = 'PT0'; name = '广期铂主力连续'; unit = '元/克' },
+  @{ id = 'pd-sina-main';                 sym = 'PD0'; name = '广期钯主力连续'; unit = '元/克' },
+  @{ id = 'coking-coal-sina-main';        sym = 'JM0'; name = '焦煤主力连续'; unit = '元/吨' },
+  @{ id = 'soda-ash-sina-main';           sym = 'SA0'; name = '纯碱主力连续'; unit = '元/吨' }
 )
 
 function Get-WebText($url) {

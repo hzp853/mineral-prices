@@ -254,7 +254,7 @@ foreach ($def in $SeriesDefs) {
 }
 
 $Meta = [ordered]@{
-    siteName    = '矿产品价格中枢'
+    siteName    = '矿产地质行情台'
     version     = '1.2.0'
     generatedAt = '2026-11-20T08:00:00+08:00'
     dataAsOf    = $DataAsOf.ToString('yyyy-MM-dd')

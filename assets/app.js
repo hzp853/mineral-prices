@@ -1,4 +1,4 @@
-/* 矿产品价格中枢 · 应用核心 v3.0
+/* 矿产地质行情台 · 应用核心 v3.6
  * 自然地质图志 × 现代矿山调度台 × 物探遥测终端
  * 特性：遥测跑马灯、全局 Ctrl+K 指令检索舱、Canvas 地形 LiDAR 挂载、
  *       交互式五层地层柱、三视图行情总账、矿石标本主价台、双向条形涨跌榜、
@@ -8,6 +8,7 @@
   'use strict';
 
   var DAY = 86400000;
+  var SITE_NAME = '矿产地质行情台';
   var FAST_FILES = ['meta', 'categories', 'varieties', 'sources', 'catalog'];
   var ALL_FILES = ['meta', 'categories', 'varieties', 'sources', 'series', 'catalog'];
   var LS_WATCH = 'mine.watchlist.v1';
@@ -15,7 +16,7 @@
   var LS_TICKER_HIDE = 'mine.ticker.hidden';
   var PAGE_SIZE = 30;
 
-  var TRADING_CAL_SOURCES = { shfe: true, sge: true, sina: true, westmetall: true };
+  var TRADING_CAL_SOURCES = { shfe: true, sge: true, czce: true, sina: true, 'sina-global': true, westmetall: true };
 
   var PAIR_MAP = {
     cu: 'lme-cu', 'lme-cu': 'cu',
@@ -23,14 +24,17 @@
     pb: 'lme-pb', 'lme-pb': 'pb',
     zn: 'lme-zn', 'lme-zn': 'zn',
     ni: 'lme-ni', 'lme-ni': 'ni',
-    sn: 'lme-sn', 'lme-sn': 'sn'
+    sn: 'lme-sn', 'lme-sn': 'sn',
+    au: 'comex-au', 'comex-au': 'au',
+    ag: 'comex-ag', 'comex-ag': 'ag'
   };
 
   var CMP_PRESETS = [
     { label: '基本金属', ids: ['cu', 'al', 'zn', 'ni'] },
     { label: '新能源锂硅链', ids: ['lithium-carbonate', 'industrial-silicon', 'polysilicon'] },
-    { label: '黑色炉料', ids: ['iron-ore', 'ferrosilicon', 'mn-si'] },
-    { label: '贵金属金银', ids: ['au', 'ag'] },
+    { label: '黑色炉料', ids: ['iron-ore', 'ferrosilicon', 'mn-si', 'coking-coal'] },
+    { label: '贵金属与铂族', ids: ['au', 'ag', 'pt', 'pd'] },
+    { label: '稀土与钨钼', ids: ['pr-nd-oxide', 'dy-oxide', 'tungsten-conc', 'moly-conc'] },
     { label: '沪伦铜铝', ids: ['cu', 'lme-cu', 'al', 'lme-al'] }
   ];
 
@@ -62,7 +66,13 @@
     histAll: false,
     histFilter: '',
     intraday: null,
-    intradayError: null
+    intradayError: null,
+    geoCat: 'all',
+    geoScope: 'all',
+    geoGenesis: 'all',
+    geoQuery: '',
+    geoView: 'cards',
+    geoGridIdx: {}
   };
 
   var chartObj = null;
@@ -147,8 +157,8 @@
   }
 
   var SRC_SHORT = {
-    shfe: '上期所', dce: '大商所', gfex: '广期所', sge: '上金所',
-    sina: '新浪期货', cnmn: '有色网', kekuang: '科矿网',
+    shfe: '上期所', dce: '大商所', czce: '郑商所', gfex: '广期所', sge: '上金所',
+    sina: '新浪期货', 'sina-global': '新浪外盘', cnmn: '有色网', ccmn: '长江现货', kekuang: '科矿网',
     westmetall: 'LME·WM', '100ppi': '生意社',
     smm: 'SMM', baiinfo: '百川盈孚', kq81: '矿权资源网', manual: '内部录入'
   };
@@ -525,6 +535,7 @@
     if (ivChart) { ivChart.destroy(); ivChart = null; }
     if (intradayTimer) { clearInterval(intradayTimer); intradayTimer = null; }
     if (window.MineTerrain) MineTerrain.destroyAll();
+    if (window.MineMotion && MineMotion.destroyScrollSpy) MineMotion.destroyScrollSpy();
     pendingChart = null;
     if (loc.name !== 'variety') {
       state.intraday = null;
@@ -553,7 +564,8 @@
     document.title = pageTitle(loc);
 
     var view = document.getElementById('view');
-    if (needsSeries(loc.name) && !Array.isArray(D.series)) {
+    var skipSeriesForGeo = loc.name === 'variety' && loc.query && loc.query.tab === 'geo';
+    if (needsSeries(loc.name) && !skipSeriesForGeo && !Array.isArray(D.series)) {
       view.innerHTML = '<div class="card"><div class="empty" style="padding:56px 20px">' +
         '<div class="empty-title">正在读取历史价格序列</div>' +
         '<div class="empty-desc">首次打开详情、对比或口径页时载入完整历史数据。</div></div></div>';
@@ -575,6 +587,7 @@
       case 'category': html = pageCategory(loc.arg); break;
       case 'variety': html = pageVariety(loc.arg, loc.query); break;
       case 'compare': html = pageCompare(); break;
+      case 'geology': html = loc.arg ? pageGeologyDetail(loc.arg) : pageGeology(); break;
       case 'watchlist': html = pageWatchlist(); break;
       case 'ranking': html = pageRanking(); break;
       case 'specs': html = pageSpecs(); break;
@@ -604,15 +617,21 @@
   function routeKeep() { route({ keepScroll: true }); }
 
   function pageTitle(loc) {
-    var base = (D.meta && D.meta.siteName) || '矿产品价格中枢';
-    if (loc.name === 'variety' && MAP.variety[loc.arg]) return MAP.variety[loc.arg].name + ' · ' + base;
+    var base = SITE_NAME;
+    if (loc.name === 'variety' && MAP.variety[loc.arg]) {
+      var suffix = (loc.query && loc.query.tab === 'geo') ? ' 地质档案' : '';
+      return MAP.variety[loc.arg].name + suffix + ' · ' + base;
+    }
     if (loc.name === 'category' && MAP.category[loc.arg]) return MAP.category[loc.arg].name + ' · ' + base;
-    var n = { home: '矿脉行情总览', compare: '多品种对比', watchlist: '我的自选', ranking: '涨跌榜', specs: '口径字典', about: '地质图例与说明' }[loc.name];
+    if (loc.name === 'geology' && loc.arg && window.MineGeoAtlas && MineGeoAtlas.getProfile(loc.arg)) {
+      return MineGeoAtlas.getProfile(loc.arg).name + ' 地质档案 · ' + base;
+    }
+    var n = { home: '矿脉行情总览', compare: '多品种对比', geology: '矿产地质手册', watchlist: '我的自选', ranking: '涨跌榜', specs: '口径字典', about: '图例与说明' }[loc.name];
     return n ? n + ' · ' + base : base;
   }
 
   function setActiveNav(loc) {
-    var map = { home: 'home', category: 'home', variety: 'home', compare: 'compare', watchlist: 'watchlist', ranking: 'ranking', specs: 'specs', about: 'about' };
+    var map = { home: 'home', category: 'home', variety: 'home', compare: 'compare', geology: 'geology', watchlist: 'watchlist', ranking: 'ranking', specs: 'specs', about: 'about' };
     var key = map[loc.name] || '';
     document.querySelectorAll('#nav a').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-route') === key);
@@ -878,9 +897,10 @@
 
     /* 左侧：标题 + 交互式五层地层柱状剖面 */
     h += '<div class="th-left">';
-    h += '<div><div class="th-head"><h1 class="th-title">矿产品现货与期货参考价</h1>' +
+    h += '<div><div class="th-head"><h1 class="th-title">矿产行情与地质勘查总览</h1>' +
       '<span class="th-stamp">AS OF ' + (D.meta ? esc(D.meta.dataAsOf) : '—') + '</span></div>' +
-      '<p class="th-fact">收录 ' + D.varieties.length + ' 个矿种、' + D.sources.length +
+      '<p class="th-fact">收录 ' + D.varieties.length + ' 个行情品种、' +
+      (window.MineGeoAtlas ? MineGeoAtlas.allProfiles().length : 25) + ' 份规范地质档案与 ' + D.sources.length +
       ' 家公开来源；各口径独立成线，缺失日按断层断开不插值，停报序列不参与涨跌统计。</p></div>';
 
     h += '<div class="strata-stage">';
@@ -1218,25 +1238,14 @@
   function pageVariety(id, query) {
     var v = MAP.variety[id];
     if (!v) return pageNotFound('品种不存在');
-    var list = D.series.filter(function (s) { return s.varietyId === id; });
-    if (!list.length) return pageNotFound('该品种暂无报价序列');
-
-    var sid = v.defaultSeriesId;
-    if (query && query.series && MAP.series[query.series] && MAP.series[query.series].varietyId === id) sid = query.series;
-    var s = MAP.series[sid], e = MAP.cat[sid];
-    if (!s || !e) return pageNotFound('序列数据缺失');
-
+    var geoInfo = window.MineGeoAtlas ? MineGeoAtlas.forVariety(v.id) : null;
+    var isGeoTab = !!(query && query.tab === 'geo' && geoInfo && geoInfo.profile);
     var cat = MAP.category[v.category];
     var sp = window.MineGeo ? MineGeo.specimenOf(v) : { sym: v.name.slice(0, 2), sub: v.name, tag: '' };
-    var pts = filterRange(s.points, state.range);
-    var st = computeStats(pts, s.freq);
-    var gaps = MineChart.findGaps(pts, s.freq);
-    var cls = trendCls(e.changePct);
-    var tradingCal = isTradingCalendar(s.sourceId);
     var pairId = PAIR_MAP[v.id], pairV = pairId && MAP.variety[pairId];
     var inCmp = state.cmpIds.indexOf(v.id) >= 0;
 
-    var h = crumb([['总览', '#/'], [cat ? cat.name : '分类', '#/category/' + v.category], [v.name, null]]);
+    var h = crumb([['总览', '#/'], [cat ? cat.name : '分类', '#/category/' + v.category], [v.name, isGeoTab ? '#/variety/' + v.id : null]].concat(isGeoTab ? [['矿床地质档案', null]] : []));
 
     h += '<div class="page-title"><h1>' + esc(v.name) + '</h1>';
     if (cat) h += '<a class="tag" href="#/category/' + esc(cat.id) + '">' + esc(cat.name) + '</a>';
@@ -1250,6 +1259,39 @@
     }
     h += '<button class="btn btn-sm' + (inCmp ? ' btn-primary' : '') + '" data-act="add-cmp" data-id="' + esc(v.id) + '">' +
       (inCmp ? '查看对比' : '加入对比') + '</button></div>';
+
+    var e0 = MAP.cat[v.defaultSeriesId];
+    var priceHref = '#/variety/' + esc(v.id) + (query && query.series ? '?series=' + encodeURIComponent(query.series) : '');
+    var geoHref = '#/variety/' + esc(v.id) + '?tab=geo';
+    var primaryStd = (geoInfo && geoInfo.profile && geoInfo.profile.standards && geoInfo.profile.standards[0]) ? geoInfo.profile.standards[0].code : '';
+
+    if (geoInfo && geoInfo.profile) {
+      h += '<div class="detail-mode-bar" data-vernier role="tablist" aria-label="品种视图切换">' +
+        '<a class="mode-tab' + (!isGeoTab ? ' active' : '') + '" href="' + priceHref + '" role="tab" aria-selected="' + (!isGeoTab) + '">行情走势与历史</a>' +
+        '<a class="mode-tab' + (isGeoTab ? ' active' : '') + '" href="' + geoHref + '" role="tab" aria-selected="' + isGeoTab + '">矿床地质档案' +
+        (primaryStd ? ' <span class="mode-std">' + esc(primaryStd) + '</span>' : '') + '</a>' +
+        '<span class="mode-meta">' + esc(isGeoTab ? '成因 · 工业指标 · 勘查网度 · 分布' : geoInfo.profile.quickDigest.mainType) + '</span>' +
+        '</div>';
+    }
+
+    if (isGeoTab) {
+      return h + renderVarietyGeology(v, e0, geoInfo);
+    }
+
+    var list = (D.series || []).filter(function (s) { return s.varietyId === id; });
+    if (!list.length) return pageNotFound('该品种暂无报价序列');
+
+    var sid = v.defaultSeriesId;
+    if (query && query.series && MAP.series[query.series] && MAP.series[query.series].varietyId === id) sid = query.series;
+    var s = MAP.series[sid], e = MAP.cat[sid];
+    if (!s || !e) return pageNotFound('序列数据缺失');
+
+    var pts = filterRange(s.points, state.range);
+    var st = computeStats(pts, s.freq);
+    var gaps = MineChart.findGaps(pts, s.freq);
+    var cls = trendCls(e.changePct);
+    var tradingCal = isTradingCalendar(s.sourceId);
+
     h += '<div class="page-sub">' + esc(v.description || s.label || '') + '</div>';
 
     h += '<div class="detail-top"><div class="detail-col">';
@@ -1396,6 +1438,7 @@
     h += '</div><div class="detail-col">';
     h += '<div class="card side-card"><h3>口径说明</h3>' + specTable(s) + '</div>';
     h += '<div class="card side-card"><h3>数据来源</h3>' + sourceCard(s, e) + '</div>';
+    if (geoInfo && geoInfo.profile) h += geoSideDigestCard(v, geoInfo);
     h += '<div class="card side-card"><h3>同类矿种</h3>' + relatedHtml(v) + '</div>';
     h += '</div></div>';
 
@@ -1447,6 +1490,423 @@
         '<span class="nm">' + esc(x.name) + '</span>' +
         (e ? '<span class="num ' + trendCls(e.changePct) + '">' + fmtPct(e.changePct) + '</span>' : '') + '</a>';
     }).join('');
+  }
+
+  /* ------------------------------------------------------------ 矿床地质档案与手册 */
+
+  function geoSideDigestCard(v, geoInfo) {
+    var p = geoInfo.profile;
+    var primaryStd = (p.standards && p.standards[0]) ? p.standards[0].code : '';
+    return '<div class="card side-card geo-side-digest">' +
+      '<h3>矿床地质速览' + (primaryStd ? '<span class="geo-std-mini">' + esc(primaryStd) + '</span>' : '') + '</h3>' +
+      '<div class="spec-list">' +
+      '<div class="spec-item"><span class="k">主要类型</span><span class="v">' + esc(p.quickDigest.mainType) + '</span></div>' +
+      '<div class="spec-item"><span class="k">工业指标</span><span class="v">' + esc(p.quickDigest.gradeBrief) + '</span></div>' +
+      '<div class="spec-item"><span class="k">勘查网度</span><span class="v">' + esc(p.quickDigest.gridBrief) + '</span></div>' +
+      '<div class="spec-item"><span class="k">大型规模</span><span class="v">' + esc(p.quickDigest.scaleBrief) + '</span></div>' +
+      '</div>' +
+      '<div style="margin-top:11px;display:flex;gap:8px;align-items:center">' +
+      '<a class="btn btn-sm btn-primary" style="flex:1" href="#/variety/' + esc(v.id) + '?tab=geo">查阅完整地质档案</a>' +
+      '<a class="btn btn-sm" href="#/geology">地质手册</a>' +
+      '</div></div>';
+  }
+
+  function renderGeoGridBody(p, idx) {
+    var ex = p.exploration;
+    if (!ex || ex.mode !== 'independent' || !ex.types || !ex.types.length) return '';
+    var safeIdx = (idx >= 0 && idx < ex.types.length) ? idx : 0;
+    var t = ex.types[safeIdx];
+    return MineGeoAtlas.gridSvg(t, p.category) +
+      '<div class="geo-grid-caption">' +
+      '<div><strong>' + esc(MineGeoAtlas.gridMetaText(t)) + '</strong>' +
+      '<span class="gap-note" style="display:block;margin-top:2px">' + esc(t.features) + '</span></div>' +
+      '<span class="tag">' + esc(t.examples) + '</span></div>';
+  }
+
+  function renderVarietyGeology(v, e, geoInfo) {
+    var p = geoInfo.profile;
+    var ex = p.exploration || {};
+    var hasGrid = ex.mode === 'independent' && ex.types && ex.types.length > 0;
+    var defaultIdx = hasGrid ? (ex.types.length > 1 ? 1 : 0) : 0;
+    var curGridIdx = state.geoGridIdx[p.id];
+    if (curGridIdx == null || !hasGrid || curGridIdx >= ex.types.length) curGridIdx = defaultIdx;
+
+    var primaryStd = (p.standards && p.standards[0]) ? p.standards[0].code : '';
+    var h = '';
+
+    /* 1. LiDAR 扫测地质档案抬头卡 */
+    h += '<section class="card geo-dossier-head lith-' + esc(p.category) + ' geo-cat-' + esc(p.category) + '">' +
+      '<canvas class="terrain-canvas" data-terrain="geo-header" aria-hidden="true"></canvas>' +
+      '<div class="gdh-inner">' +
+      '<div class="specimen-emblem lith-' + esc(p.category) + '" aria-hidden="true">' +
+      '<span class="se-sym">' + esc(p.symbol) + '</span>' +
+      '<span class="se-tag">' + esc(p.name.replace(/（.*）/, '')) + '</span></div>' +
+      '<div class="gdh-main">' +
+      '<div class="gdh-title-row"><h2>' + esc(p.name) + ' · 矿床地质档案</h2>' +
+      (primaryStd ? '<span class="geo-std-chip">' + esc(primaryStd) + '</span>' : '') + '</div>' +
+      '<p class="gdh-summary">' + esc(p.summary) + '</p>' +
+      '<div class="gdh-tags">' + p.genesisTags.map(function (tg) {
+        return '<span class="geo-genesis-tag">' + esc(tg) + '</span>';
+      }).join('') + '</div></div></div>' +
+      '<div class="caliper-rule" aria-hidden="true"></div></section>';
+
+    /* 2. 衍生品 / 冶炼中间品 / LME 上游衔接说明条 */
+    if (geoInfo.linkNote) {
+      h += '<div class="geo-link-banner">' +
+        '<div><strong>矿源与商品衔接：</strong>' + esc(geoInfo.linkNote) +
+        (geoInfo.relatedVarietyId && MAP.variety[geoInfo.relatedVarietyId]
+          ? ' <a class="geo-inline-link" href="#/variety/' + esc(geoInfo.relatedVarietyId) + '?tab=geo">' + esc(geoInfo.relatedLabel || '查看关联矿种') + '</a>'
+          : '') +
+        '</div></div>';
+    }
+
+    /* 3. 粘性页内锚点速跳条（带滚动联动黄铜游标） */
+    h += '<div class="geo-anchor-bar" data-vernier role="navigation" aria-label="地质档案章节导航">' +
+      '<button type="button" class="geo-anchor-btn active" data-act="geo-jump" data-v="types">矿床类型</button>' +
+      '<button type="button" class="geo-anchor-btn" data-act="geo-jump" data-v="genesis">成因与找矿</button>' +
+      '<button type="button" class="geo-anchor-btn" data-act="geo-jump" data-v="indicators">一般工业指标</button>' +
+      '<button type="button" class="geo-anchor-btn" data-act="geo-jump" data-v="grid">勘查工程间距</button>' +
+      '<button type="button" class="geo-anchor-btn" data-act="geo-jump" data-v="distribution">矿床分布</button>' +
+      '</div>';
+
+    h += '<div class="detail-top"><div class="detail-col">';
+
+    /* 章节 1：主要矿床类型 */
+    h += '<section class="card geo-section-card" data-geo-sec="types" data-reveal>' +
+      '<div class="geo-sec-head"><h3>主要矿床类型</h3><span class="gap-note">共收录 ' + p.depositTypes.length + ' 类核心工业/成因类型</span></div>' +
+      '<div class="geo-type-grid">' + p.depositTypes.map(function (d) {
+        return '<article class="geo-type-card geo-cat-' + esc(p.category) + '">' +
+          '<div class="gtc-top"><strong>' + esc(d.name) + '</strong>' +
+          '<span class="gtc-imp">' + esc(d.importance) + '</span></div>' +
+          '<div class="gtc-row"><span class="gtc-k">赋矿围岩</span><span class="gtc-v">' + esc(d.hostRock) + '</span></div>' +
+          '<p class="gtc-desc">' + esc(d.features) + '</p>' +
+          '<div class="gtc-ex"><span class="gtc-k">典型矿床</span><span>' + esc(d.examples) + '</span></div>' +
+          '</article>';
+      }).join('') + '</div></section>';
+
+    /* 章节 2：矿床成因与控矿地质条件 */
+    h += '<section class="card geo-section-card" data-geo-sec="genesis" data-reveal>' +
+      '<div class="geo-sec-head"><h3>矿床成因与控矿地质条件</h3><span class="gap-note">成矿作用 · 控矿要素 · 找矿标志</span></div>' +
+      '<div class="geo-genesis-grid">' +
+      '<div class="geo-genesis-cell"><div class="ggc-label">成矿作用机理</div><p>' + esc(p.genesis.mechanism) + '</p></div>' +
+      '<div class="geo-genesis-cell"><div class="ggc-label">控矿地质条件</div><p>' + esc(p.genesis.controls) + '</p></div>' +
+      '<div class="geo-genesis-cell"><div class="ggc-label">主要成矿时代</div><p>' + esc(p.genesis.epoch) + '</p></div>' +
+      '<div class="geo-genesis-cell"><div class="ggc-label">找矿与识别标志</div><p>' + esc(p.genesis.indicators) + '</p></div>' +
+      '</div></section>';
+
+    /* 章节 3：一般工业指标 */
+    var ind = p.indicators;
+    h += '<section class="card geo-section-card" data-geo-sec="indicators" data-reveal>' +
+      '<div class="geo-sec-head"><h3>一般工业指标与共伴生评价</h3><span class="gap-note">' + esc(primaryStd || '行业参考标准') + '</span></div>' +
+      '<div class="table-wrap"><table class="data stack geo-ind-table"><thead><tr>' +
+      ind.columns.map(function (col) { return '<th style="text-align:left">' + esc(col) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' +
+      ind.rows.map(function (row) {
+        return '<tr>' + row.map(function (cell, ci) {
+          return '<td data-label="' + esc(ind.columns[ci]) + '" style="text-align:left;white-space:normal">' +
+            (ci === 0 ? '<b>' + esc(cell) + '</b>' : esc(cell)) + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>' +
+      (ind.associatedNote ? '<div class="geo-assoc-note"><strong>共伴生与工艺说明：</strong>' + esc(ind.associatedNote) + '</div>' : '') +
+      '<div class="geo-caveat">' + esc(ind.caveat) + '</div></section>';
+
+    /* 章节 4：勘查类型与基本勘查工程间距 */
+    h += '<section class="card geo-section-card" data-geo-sec="grid" data-reveal>' +
+      '<div class="geo-sec-head"><h3>勘查类型与基本勘查工程间距</h3><span class="gap-note">' + esc(ex.basis || '') + '</span></div>';
+
+    if (hasGrid) {
+      h += '<div class="table-wrap" style="margin-bottom:14px"><table class="data stack geo-ind-table"><thead><tr>' +
+        '<th style="text-align:left">勘查类型</th><th style="text-align:left">复杂程度</th><th style="text-align:left">沿走向间距</th><th style="text-align:left">沿倾向间距</th><th style="text-align:left">典型矿床实例</th>' +
+        '</tr></thead><tbody>' +
+        ex.types.map(function (t) {
+          return '<tr>' +
+            '<td data-label="勘查类型" style="text-align:left"><b>' + esc(t.type) + '</b></td>' +
+            '<td data-label="复杂程度" style="text-align:left"><span class="tag">' + esc(t.level) + '</span></td>' +
+            '<td data-label="沿走向" style="text-align:left" class="mono">' + esc(t.strike) + '</td>' +
+            '<td data-label="沿倾向" style="text-align:left" class="mono">' + esc(t.dip) + '</td>' +
+            '<td data-label="典型实例" style="text-align:left;white-space:normal">' + esc(t.examples) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+
+      /* 交互式工程网度展板（原地局部更新 + 绘图仪划线 + 钻孔落点 + 激光扫测） */
+      h += '<div class="geo-grid-stage">' +
+        '<div class="geo-grid-head">' +
+        '<span style="font-size:12.5px;font-weight:700">勘查工程网度平面示意（控制资源量）</span>' +
+        '<div class="geo-grid-tabs" data-vernier data-pid="' + esc(p.id) + '" role="tablist" aria-label="切换勘查类型网度">' +
+        ex.types.map(function (t, idx) {
+          return '<button type="button" class="geo-grid-tab' + (idx === curGridIdx ? ' active' : '') + '" ' +
+            'data-act="geo-grid-tab" data-pid="' + esc(p.id) + '" data-idx="' + idx + '">' + esc(t.type) + '</button>';
+        }).join('') + '</div></div>' +
+        '<div class="geo-grid-body" id="geoGridBody">' + renderGeoGridBody(p, curGridIdx) + '</div>' +
+        '</div>';
+    } else {
+      h += '<div class="geo-assoc-panel">' +
+        '<div class="gap-note" style="color:var(--text);font-size:13px;line-height:1.75">' +
+        '<strong>伴生控制原则：</strong>该元素通常不形成独立规模化工业矿床，<strong>不设独立勘查工程间距表</strong>，在地质勘查中随主矿产工程网度同步控制。</div>' +
+        ((ex.carrierLinks && ex.carrierLinks.length)
+          ? '<div class="geo-carrier-links">' + ex.carrierLinks.map(function (cl) {
+              return '<a class="geo-carrier-chip" href="#/variety/' + esc(cl.varietyId) + '?tab=geo">' +
+                '<strong>' + esc(cl.label) + '</strong><span>' + esc(cl.reason) + '</span></a>';
+            }).join('') + '</div>'
+          : '') +
+        '</div>';
+    }
+
+    if (ex.methods) h += '<p class="geo-methods-note"><strong>常用勘查手段：</strong>' + esc(ex.methods) + '</p>';
+    if (ex.note) h += '<div class="gap-note" style="margin-top:6px">' + esc(ex.note) + '</div>';
+    h += '</section>';
+
+    /* 章节 5：国内外矿床分布 */
+    h += '<section class="card geo-section-card" data-geo-sec="distribution" data-reveal>' +
+      '<div class="geo-sec-head"><h3>国内外矿床分布与典型矿床</h3><span class="gap-note">中国成矿带 · 全球主力产区</span></div>' +
+      '<div class="geo-dist-sub">中国主要成矿带与代表矿床</div>' +
+      '<div class="geo-belt-list">' + p.distribution.china.map(function (b) {
+        return '<div class="geo-belt-item">' +
+          '<div class="gbi-head"><strong>' + esc(b.belt) + '</strong><span class="tag">' + esc(b.provinces) + '</span></div>' +
+          '<div class="gbi-meta"><span class="muted">矿床类型：</span>' + esc(b.types) + '</div>' +
+          '<div class="gbi-meta"><span class="muted">代表矿床：</span>' + esc(b.examples) + '</div>' +
+          '</div>';
+      }).join('') + '</div>' +
+      '<div class="geo-dist-sub" style="margin-top:16px">世界主要分布区</div>' +
+      '<div class="table-wrap"><table class="data stack geo-ind-table"><thead><tr>' +
+      '<th style="text-align:left">成矿区 / 地区</th><th style="text-align:left">主要国家</th><th style="text-align:left">资源特点</th>' +
+      '</tr></thead><tbody>' +
+      p.distribution.global.map(function (g) {
+        return '<tr><td data-label="地区" style="text-align:left"><b>' + esc(g.region) + '</b></td>' +
+          '<td data-label="国家" style="text-align:left;white-space:normal">' + esc(g.countries) + '</td>' +
+          '<td data-label="特点" style="text-align:left;white-space:normal">' + esc(g.notes) + '</td></tr>';
+      }).join('') + '</tbody></table></div></section>';
+
+    /* 左侧结尾 */
+    h += '</div><div class="detail-col">';
+
+    /* 右侧栏 1：行情锚点卡（纯规范档案则显示标准收录说明） */
+    if (e && v) {
+      var cls = trendCls(e.changePct);
+      h += '<div class="card side-card geo-price-anchor">' +
+        '<h3>关联实时行情</h3>' +
+        '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">' +
+        '<span class="gpa-val ' + cls + '">' + fmtNum(e.latest, e.unit) + '</span>' +
+        '<span class="price-unit">' + esc(e.unit) + '</span>' +
+        '<span class="' + pillCls(e.changePct) + '">' + (arrow(e.changePct) ? arrow(e.changePct) + ' ' : '') + fmtPct(e.changePct) + '</span></div>' +
+        '<div class="gap-note" style="margin-top:6px">数据截至 ' + esc(e.asOf) + ' · ' + trustBadge(e) + '</div>' +
+        '<div style="margin-top:11px;display:flex;gap:8px">' +
+        '<a class="btn btn-sm btn-primary" style="flex:1" href="#/variety/' + esc(v.id) + '">查看行情走势</a>' +
+        '<a class="btn btn-sm" href="#/geology">地质手册</a>' +
+        '</div></div>';
+    } else {
+      h += '<div class="card side-card geo-price-anchor">' +
+        '<h3>地质标准档案</h3>' +
+        '<div class="gap-note" style="font-size:12.5px;line-height:1.7">该矿种为国家/行业地质勘查规范全覆盖收录，暂未接入公开日频连续价格序列。</div>' +
+        '<div style="margin-top:11px;display:flex;gap:8px">' +
+        '<a class="btn btn-sm btn-primary" style="width:100%" href="#/geology">返回矿产地质手册</a>' +
+        '</div></div>';
+    }
+
+    /* 右侧栏 2：主要矿石矿物与共伴生组分 */
+    h += '<div class="card side-card"><h3>主要矿石矿物与共伴生组分</h3>' +
+      '<div class="geo-mineral-group"><div class="gmg-label">主要工业 / 载体矿物</div>' +
+      '<div class="geo-mineral-tags">' + p.oreMinerals.primary.map(function (m) {
+        return '<span class="geo-mineral-chip primary">' + esc(m) + '</span>';
+      }).join('') + '</div></div>' +
+      '<div class="geo-mineral-group" style="margin-top:10px"><div class="gmg-label">常见共伴生组分</div>' +
+      '<div class="geo-mineral-tags">' + p.oreMinerals.associated.map(function (m) {
+        return '<span class="geo-mineral-chip">' + esc(m) + '</span>';
+      }).join('') + '</div></div></div>';
+
+    /* 右侧栏 3：矿床规模划分三阶标尺（DZ/T 0400-2022） */
+    var sc = p.scale;
+    h += '<div class="card side-card"><h3>矿床规模划分标准<span class="geo-std-mini">' + esc(sc.source) + '</span></h3>' +
+      '<div class="gap-note" style="margin-bottom:8px">计量单位：' + esc(sc.unit) + '</div>' +
+      '<div class="geo-scale-tiers">' +
+      '<div class="geo-scale-row"><div class="gsr-top"><span>大型</span><b class="mono">' + esc(sc.large) + '</b></div>' +
+      '<div class="geo-scale-bar"><span class="geo-scale-fill tier-l geo-cat-' + esc(p.category) + '" data-w="100"></span></div></div>' +
+      '<div class="geo-scale-row"><div class="gsr-top"><span>中型</span><b class="mono">' + esc(sc.medium) + '</b></div>' +
+      '<div class="geo-scale-bar"><span class="geo-scale-fill tier-m geo-cat-' + esc(p.category) + '" data-w="60"></span></div></div>' +
+      '<div class="geo-scale-row"><div class="gsr-top"><span>小型</span><b class="mono">' + esc(sc.small) + '</b></div>' +
+      '<div class="geo-scale-bar"><span class="geo-scale-fill tier-s geo-cat-' + esc(p.category) + '" data-w="28"></span></div></div>' +
+      '</div>' +
+      (sc.extra ? '<div class="gap-note" style="margin-top:9px">' + esc(sc.extra) + '</div>' : '') +
+      '</div>';
+
+    /* 右侧栏 4：执行规范与参考依据 */
+    h += '<div class="card side-card"><h3>执行规范与参考依据</h3>' +
+      '<div class="spec-list">' + p.standards.map(function (st) {
+        return '<div class="spec-item" style="flex-direction:column;gap:2px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+          '<span class="mono" style="font-weight:700;font-size:12px">' + esc(st.code) + '</span>' +
+          '<span class="tag">' + esc(st.role) + '</span></div>' +
+          '<span class="gap-note">' + esc(st.title) + '</span></div>';
+      }).join('') + '</div></div>';
+
+    /* 右侧栏 5：同矿源关联行情品种 */
+    var linkedVs = (p.varietyIds || []).filter(function (vid) { return !!MAP.variety[vid]; });
+    if (linkedVs.length > 1) {
+      h += '<div class="card side-card"><h3>同矿源关联行情品种</h3>' +
+        linkedVs.map(function (vid) {
+          var xv = MAP.variety[vid], xe = MAP.cat[xv.defaultSeriesId];
+          return '<a class="aside-row" href="#/variety/' + esc(xv.id) + '?tab=geo" style="padding-left:0;padding-right:0">' +
+            (window.MineGeo ? MineGeo.chemBadgeHtml(xv) : '') +
+            '<span class="nm">' + esc(xv.name) + (v && xv.id === v.id ? ' <span class="tag">当前</span>' : '') + '</span>' +
+            (xe ? '<span class="num ' + trendCls(xe.changePct) + '">' + fmtNum(xe.latest, xe.unit) + '</span>' : '') + '</a>';
+        }).join('') + '</div>';
+    }
+
+    h += '</div></div>';
+    return h;
+  }
+
+  function hasLivePrice(p) {
+    return !!(p && p.primaryVarietyId && MAP.variety[p.primaryVarietyId] && MAP.cat[MAP.variety[p.primaryVarietyId].defaultSeriesId]);
+  }
+
+  function geoHrefOf(p) {
+    if (p && p.primaryVarietyId && MAP.variety[p.primaryVarietyId]) return '#/variety/' + esc(p.primaryVarietyId) + '?tab=geo';
+    return '#/geology/' + esc(p ? p.id : '');
+  }
+
+  function pageGeologyDetail(pid) {
+    if (!window.MineGeoAtlas) return pageNotFound('地质知识库未加载');
+    var p = MineGeoAtlas.getProfile(pid);
+    if (!p) return pageNotFound('找不到该矿种地质档案');
+    var v = (p.primaryVarietyId && MAP.variety[p.primaryVarietyId]) || null;
+    var e = v ? MAP.cat[v.defaultSeriesId] : null;
+    var geoInfo = v ? MineGeoAtlas.forVariety(v.id) : { profile: p, linkNote: '' };
+    var catName = (MAP.category[p.category] && MAP.category[p.category].name) || '矿产';
+    var h = '<div class="crumb"><a href="#/">首页</a> / <a href="#/geology">矿产地质手册</a> / <span>' + esc(p.name) + '</span></div>' +
+      '<div class="page-title"><h1>' + esc(p.name) + '</h1>' +
+      '<span class="tag">' + esc(catName) + '</span>' +
+      (!e ? '<span class="tag">地质标准全覆盖收录</span>' : '') +
+      '<span style="flex:1"></span>' +
+      '<a class="btn btn-sm" href="#/geology">返回地质手册</a>' +
+      (v ? '<a class="btn btn-sm btn-primary" href="#/variety/' + esc(v.id) + '">看实时行情</a>' : '') +
+      '</div>';
+    return h + renderVarietyGeology(v, e, geoInfo);
+  }
+
+  function filteredGeoProfiles() {
+    if (!window.MineGeoAtlas) return [];
+    return MineGeoAtlas.allProfiles().filter(function (p) {
+      if (state.geoCat !== 'all' && p.category !== state.geoCat) return false;
+      if (state.geoScope === 'priced' && !hasLivePrice(p)) return false;
+      if (state.geoScope === 'atlas' && hasLivePrice(p)) return false;
+      if (state.geoGenesis !== 'all' && p.genesisTags.indexOf(state.geoGenesis) < 0) return false;
+      return MineGeoAtlas.matchQuery(p, state.geoQuery);
+    });
+  }
+
+  function renderGeologyResults() {
+    var all = MineGeoAtlas.allProfiles();
+    var list = filteredGeoProfiles();
+    if (!list.length) {
+      return '<div class="card"><div class="empty"><div class="empty-title">没有匹配的矿种地质档案</div>' +
+        '<div class="empty-desc">可尝试切换范围、成因类型、大类或清空搜索词（支持搜“斑岩”“高岭土”“0326”“石墨”“重晶石”等）。</div>' +
+        '<div class="empty-actions"><button type="button" class="btn btn-sm btn-primary" data-act="geo-reset">清除筛选条件</button></div></div></div>';
+    }
+
+    if (state.geoView === 'table') {
+      return '<div class="card table-wrap"><table class="data stack geo-ind-table"><thead><tr>' +
+        '<th style="text-align:left">矿种</th><th style="text-align:left">主规范</th><th style="text-align:left">主要矿床类型</th>' +
+        '<th style="text-align:left">一般工业指标摘要</th><th style="text-align:left">基本勘查工程间距（控制）</th>' +
+        '<th style="text-align:left">大型规模下限</th><th>参考价 / 收录</th>' +
+        '</tr></thead><tbody>' +
+        list.map(function (p) {
+          var pv = p.primaryVarietyId ? MAP.variety[p.primaryVarietyId] : null;
+          var pe = pv && MAP.cat[pv.defaultSeriesId];
+          var std = (p.standards && p.standards[0]) ? p.standards[0].code : '—';
+          return '<tr>' +
+            '<td data-label="矿种" style="text-align:left"><a class="name-cell" href="' + geoHrefOf(p) + '">' +
+            '<span class="chem-badge geo-b-' + esc(p.category) + '">' + esc(p.symbol) + '</span>' +
+            '<span class="name">' + esc(p.name) + '</span></a></td>' +
+            '<td data-label="主规范" style="text-align:left" class="mono">' + esc(std) + '</td>' +
+            '<td data-label="矿床类型" style="text-align:left;white-space:normal">' + esc(p.quickDigest.mainType) + '</td>' +
+            '<td data-label="工业指标" style="text-align:left;white-space:normal">' + esc(p.quickDigest.gradeBrief) + '</td>' +
+            '<td data-label="勘查网度" style="text-align:left;white-space:normal">' + esc(p.quickDigest.gridBrief) + '</td>' +
+            '<td data-label="大型规模" style="text-align:left;white-space:normal">' + esc(p.quickDigest.scaleBrief) + '</td>' +
+            '<td data-label="参考价">' + (pe ? '<span class="' + trendCls(pe.changePct) + '" style="font-weight:600">' + fmtNum(pe.latest, pe.unit) + '</span><span class="unit">' + esc(pe.unit) + '</span>' : '<span class="tag">标准收录</span>') + '</td>' +
+            '</tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="geo-caveat" style="margin-top:12px">' + esc(MineGeoAtlas.STANDARD_CAVEAT) + '</div>';
+    }
+
+    return '<div class="atlas-grid">' + list.map(function (p, idx) {
+      var pv = p.primaryVarietyId ? MAP.variety[p.primaryVarietyId] : null;
+      var pe = pv && MAP.cat[pv.defaultSeriesId];
+      var std = (p.standards && p.standards[0]) ? p.standards[0].code : '';
+      var delay = Math.min(idx * 18, 300);
+      return '<article class="card atlas-card atlas-stagger geo-cat-' + esc(p.category) + '" style="--i-delay:' + delay + 'ms">' +
+        '<div class="ac-top">' +
+        '<span class="chem-badge geo-b-' + esc(p.category) + '">' + esc(p.symbol) + '</span>' +
+        '<div class="ac-title"><strong>' + esc(p.name) + '</strong>' +
+        (std ? '<span class="mono ac-std">' + esc(std) + '</span>' : '') + '</div>' +
+        (pe ? '<div class="ac-price"><b class="' + trendCls(pe.changePct) + '">' + fmtNum(pe.latest, pe.unit) + '</b>' +
+          '<span class="' + trendCls(pe.changePct) + '">' + fmtPct(pe.changePct) + '</span></div>'
+          : '<span class="tag">标准收录</span>') +
+        '</div>' +
+        '<div class="ac-tags">' + p.genesisTags.slice(0, 3).map(function (tg) {
+          return '<span class="geo-genesis-tag">' + esc(tg) + '</span>';
+        }).join('') + '</div>' +
+        '<div class="ac-specs">' +
+        '<div><span class="ac-k">矿床类型</span><span>' + esc(p.quickDigest.mainType) + '</span></div>' +
+        '<div><span class="ac-k">工业指标</span><span>' + esc(p.quickDigest.gradeBrief) + '</span></div>' +
+        '<div><span class="ac-k">勘查网度</span><span>' + esc(p.quickDigest.gridBrief) + '</span></div>' +
+        '<div><span class="ac-k">大型规模</span><span>' + esc(p.quickDigest.scaleBrief) + '</span></div>' +
+        '</div>' +
+        '<div class="ac-foot">' +
+        '<a class="btn btn-sm btn-primary" style="flex:1" href="' + geoHrefOf(p) + '">查阅地质档案</a>' +
+        (pe && pv ? '<a class="btn btn-sm" href="#/variety/' + esc(pv.id) + '">看行情</a>' : '') +
+        '</div></article>';
+    }).join('') + '</div>' +
+      '<div class="geo-caveat" style="margin-top:14px">' + esc(MineGeoAtlas.STANDARD_CAVEAT) + '</div>';
+  }
+
+  function pageGeology() {
+    if (!window.MineGeoAtlas) return pageNotFound('地质知识库未加载');
+    var all = MineGeoAtlas.allProfiles();
+    var pricedCnt = all.filter(hasLivePrice).length;
+    var atlasCnt = all.length - pricedCnt;
+    var list = filteredGeoProfiles();
+    var cats = D.categories.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    var genesisList = MineGeoAtlas.allGenesisTags();
+
+    var h = '<section class="geo-atlas-hero">' +
+      '<canvas class="terrain-canvas" data-terrain="geo-header" aria-hidden="true"></canvas>' +
+      '<div class="gah-body">' +
+      '<div><div class="page-title" style="margin:0"><h1>矿产地质手册</h1>' +
+      '<span class="tag">' + all.length + ' 份全覆盖档案 · ' + pricedCnt + ' 行情联动 + ' + atlasCnt + ' 规范补全</span></div>' +
+      '<p class="gah-sub">全覆盖全部 ' + D.varieties.length + ' 个行情矿种及现行国家/行业固体矿产勘查规范（DZ/T 0200~0462、GB/T 25283、DZ/T 0400-2022），一站速查主要矿床类型、成因、一般工业指标、勘查网度与规模划分。</p></div>' +
+      '<div class="gah-actions">' +
+      '<div class="seg" role="tablist" aria-label="地质手册视图">' +
+      '<button type="button" data-act="geo-view" data-v="cards"' + (state.geoView === 'cards' ? ' class="active"' : '') + '>矿种档案卡</button>' +
+      '<button type="button" data-act="geo-view" data-v="table"' + (state.geoView === 'table' ? ' class="active"' : '') + '>指标与网度总表</button></div>' +
+      '<button type="button" class="btn btn-sm" data-act="geo-csv">导出速查 CSV</button>' +
+      '</div></div><div class="caliper-rule" aria-hidden="true"></div></section>';
+
+    /* 三维筛选栏：范围 + 矿类 + 成因 */
+    h += '<div class="card geo-filter-card">' +
+      '<div class="toolbar" style="margin-bottom:8px"><div class="chip-bar">' +
+      '<button type="button" class="chip' + (state.geoScope === 'all' ? ' active' : '') + '" data-act="geo-scope" data-v="all">全部档案 (' + all.length + ')</button>' +
+      '<button type="button" class="chip' + (state.geoScope === 'priced' ? ' active' : '') + '" data-act="geo-scope" data-v="priced">含实时行情 (' + pricedCnt + ')</button>' +
+      '<button type="button" class="chip' + (state.geoScope === 'atlas' ? ' active' : '') + '" data-act="geo-scope" data-v="atlas">纯地质规范 (' + atlasCnt + ')</button>' +
+      '<span style="width:1px;height:16px;background:var(--border-strong);margin:0 4px"></span>' +
+      '<button type="button" class="chip' + (state.geoCat === 'all' ? ' active' : '') + '" data-act="geo-cat" data-v="all">全部矿类</button>' +
+      cats.map(function (c) {
+        var cnt = all.filter(function (p) { return p.category === c.id; }).length;
+        return '<button type="button" class="chip' + (state.geoCat === c.id ? ' active' : '') + '" data-act="geo-cat" data-v="' + esc(c.id) + '">' + esc(c.name) + ' (' + cnt + ')</button>';
+      }).join('') +
+      '</div><span class="spacer"></span>' +
+      '<input class="filter-input" id="geoFilter" type="search" value="' + esc(state.geoQuery) + '" placeholder="搜矿种 / 矿床 / 典型矿床 / 规范号" style="min-width:230px"></div>' +
+      '<div class="chip-bar">' +
+      genesisList.map(function (g) {
+        return '<button type="button" class="chip geo-gchip' + (state.geoGenesis === g.id ? ' active' : '') + '" data-act="geo-genesis" data-v="' + esc(g.id) + '">' + esc(g.label) + '</button>';
+      }).join('') +
+      '<span class="gap-note" id="geoMatchCount" style="margin-left:auto">匹配 ' + list.length + ' / ' + all.length + ' 个矿种档案</span>' +
+      ((state.geoCat !== 'all' || state.geoScope !== 'all' || state.geoGenesis !== 'all' || state.geoQuery)
+        ? '<button type="button" class="btn btn-sm" data-act="geo-reset">重置筛选</button>'
+        : '') +
+      '</div></div>';
+
+    h += '<div id="geoResults">' + renderGeologyResults() + '</div>';
+    return h;
   }
 
   /* ------------------------------------------------------------ 多品种对比页 */
@@ -1739,7 +2199,7 @@
 
   function pageAbout() {
     var cats = D.categories.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    var h = '<div class="page-title"><h1>地质图例与数据说明</h1><span class="tag">界面 v3.5 · 数据 v' + esc((D.meta && D.meta.version) || '2.1.0') + '</span></div>';
+    var h = '<div class="page-title"><h1>地质图例与数据说明</h1><span class="tag">界面 v3.8 · 数据 v' + esc((D.meta && D.meta.version) || '3.7.0') + '</span></div>';
     h += '<div class="page-sub">五大矿种岩性图例、公开来源可信度分级、断层缺口规则与新鲜度判定标尺。</div>';
 
     /* 五大矿种可视化图例卡 + 设计材质与图谱溯源展板 */
@@ -1884,6 +2344,27 @@
     if (loc.name === 'home') bindInput('homeFilter', function (v) { state.homeQuery = v; });
     else if (loc.name === 'variety') bindInput('histFilter', function (v) { state.histFilter = v; state.histPage = 1; });
     else if (loc.name === 'specs') bindInput('specsFilter', function (v) { state.specsQuery = v; });
+    else if (loc.name === 'geology') {
+      var geoEl = document.getElementById('geoFilter');
+      if (geoEl) {
+        var composing = false;
+        var refreshGeo = function () {
+          state.geoQuery = geoEl.value;
+          var resEl = document.getElementById('geoResults');
+          if (resEl) {
+            resEl.innerHTML = renderGeologyResults();
+            if (window.MineMotion) MineMotion.afterRender(resEl, fmtNum, true);
+          }
+          var cntEl = document.getElementById('geoMatchCount');
+          if (cntEl && window.MineGeoAtlas) {
+            cntEl.textContent = '匹配 ' + filteredGeoProfiles().length + ' / ' + MineGeoAtlas.allProfiles().length + ' 个矿种档案';
+          }
+        };
+        geoEl.addEventListener('compositionstart', function () { composing = true; });
+        geoEl.addEventListener('compositionend', function () { composing = false; refreshGeo(); });
+        geoEl.addEventListener('input', function () { if (!composing) refreshGeo(); });
+      }
+    }
   }
 
   function pad2n(n) { return n < 10 ? '0' + n : String(n); }
@@ -1975,6 +2456,40 @@
       routeKeep(); return;
     }
     if (act === 'specs-csv') { exportSpecsCSV(); return; }
+    if (act === 'geo-cat') { state.geoCat = btn.getAttribute('data-v'); routeKeep(); return; }
+    if (act === 'geo-scope') { state.geoScope = btn.getAttribute('data-v'); routeKeep(); return; }
+    if (act === 'geo-genesis') { state.geoGenesis = btn.getAttribute('data-v'); routeKeep(); return; }
+    if (act === 'geo-view') { state.geoView = btn.getAttribute('data-v'); routeKeep(); return; }
+    if (act === 'geo-reset') { state.geoCat = 'all'; state.geoScope = 'all'; state.geoGenesis = 'all'; state.geoQuery = ''; routeKeep(); return; }
+    if (act === 'geo-csv') { exportGeologyCSV(); return; }
+    if (act === 'geo-grid-tab') {
+      var gPid = btn.getAttribute('data-pid');
+      var gIdx = parseInt(btn.getAttribute('data-idx'), 10);
+      var gProf = window.MineGeoAtlas ? MineGeoAtlas.getProfile(gPid) : null;
+      if (!gProf || !isFinite(gIdx)) return;
+      state.geoGridIdx[gPid] = gIdx;
+      var gBar = btn.closest('.geo-grid-tabs');
+      if (gBar) {
+        gBar.querySelectorAll('.geo-grid-tab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        if (window.MineMotion && MineMotion.syncVernier) MineMotion.syncVernier(gBar);
+      }
+      var gBody = document.getElementById('geoGridBody');
+      if (gBody) {
+        gBody.innerHTML = renderGeoGridBody(gProf, gIdx);
+      }
+      return;
+    }
+    if (act === 'geo-jump') {
+      var secKey = btn.getAttribute('data-v');
+      var secEl = document.querySelector('[data-geo-sec="' + secKey + '"]');
+      if (secEl) {
+        var headerH = 122;
+        var targetTop = Math.max(0, secEl.getBoundingClientRect().top + window.scrollY - headerH);
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        if (window.MineMotion && MineMotion.pulseTarget) MineMotion.pulseTarget(secEl, secKey);
+      }
+      return;
+    }
     if (act === 'hist-reset') { state.histFilter = ''; state.histPage = 1; routeKeep(); return; }
     if (act === 'reload-page') { location.reload(); return; }
 
@@ -2119,6 +2634,23 @@
     downloadCsv('矿产品口径字典_' + (D.meta ? D.meta.dataAsOf : 'export') + '.csv', lines);
   }
 
+  function exportGeologyCSV() {
+    var list = filteredGeoProfiles();
+    var lines = ['矿种,化学式,大类,主规范,主要矿床类型,一般工业指标摘要,基本勘查工程间距(控制),大型规模下限(DZ/T 0400-2022),代表中国矿床'];
+    list.forEach(function (p) {
+      var catName = (MAP.category[p.category] && MAP.category[p.category].name) || p.category;
+      var std = (p.standards && p.standards[0]) ? p.standards[0].code : '';
+      var exStr = (p.distribution.china || []).map(function (b) { return b.examples; }).join('；').replace(/,/g, '、');
+      var clean = function (s) { return String(s || '').replace(/,/g, '，').replace(/\r?\n/g, ' '); };
+      lines.push([
+        clean(p.name), clean(p.symbol), clean(catName), clean(std),
+        clean(p.quickDigest.mainType), clean(p.quickDigest.gradeBrief),
+        clean(p.quickDigest.gridBrief), clean(p.quickDigest.scaleBrief), clean(exStr)
+      ].join(','));
+    });
+    downloadCsv('矿产地质与勘查指标速查_' + (D.meta ? D.meta.dataAsOf : 'export') + '.csv', lines);
+  }
+
   /* ------------------------------------------------------------ 主题 & 全局指令舱 */
 
   function applyTheme(t) {
@@ -2140,18 +2672,35 @@
     var k = kw.toLowerCase();
     var out = [], seen = {};
     D.varieties.forEach(function (x) {
-      if (matchVarietyQuery(x, k)) { seen[x.id] = true; out.push({ v: x, via: null }); }
+      if (matchVarietyQuery(x, k)) { seen[x.id] = true; out.push({ v: x, via: null, toGeo: false }); }
     });
     if (D.stocks && D.stocks.companies) {
       D.stocks.companies.forEach(function (c) {
         if (String(c.name).toLowerCase().indexOf(k) < 0 && String(c.code).toLowerCase().indexOf(k) < 0) return;
         (c.varieties || []).forEach(function (vid) {
           var v = MAP.variety[vid];
-          if (v && !seen[v.id]) { seen[v.id] = true; out.push({ v: v, via: c.name + ' ' + c.code.replace(/^(sh|sz|hk)/, '') }); }
+          if (v && !seen[v.id]) { seen[v.id] = true; out.push({ v: v, via: c.name + ' ' + c.code.replace(/^(sh|sz|hk)/, ''), toGeo: false }); }
         });
       });
     }
-    return out.slice(0, 12);
+    if (window.MineGeoAtlas && k.length >= 2) {
+      MineGeoAtlas.allProfiles().forEach(function (p) {
+        if (!MineGeoAtlas.matchQuery(p, k)) return;
+        var vid = p.primaryVarietyId;
+        var v = vid ? MAP.variety[vid] : null;
+        if (v) {
+          if (!seen[v.id]) {
+            seen[v.id] = true;
+            out.push({ v: v, via: '地质档案 · ' + p.name, toGeo: true });
+          }
+        } else if (!seen['geo:' + p.id]) {
+          seen['geo:' + p.id] = true;
+          var std = (p.standards && p.standards[0]) ? p.standards[0].code : '地质规范';
+          out.push({ profile: p, via: '地质手册 · ' + std });
+        }
+      });
+    }
+    return out.slice(0, 14);
   }
 
   function bindCommandPalette() {
@@ -2180,19 +2729,21 @@
           h += cmdVarietyItem(v, e, null);
         });
         h += '<div class="cmd-sec-label">功能页面</div>' +
+          '<button class="cmd-item" data-cmd-href="#/geology"><div class="cmd-item-main"><span class="cmd-item-name">矿产地质手册</span><span class="cmd-item-sub">' + (window.MineGeoAtlas ? MineGeoAtlas.allProfiles().length : 66) + ' 矿种全覆盖床型、成因、工业指标、工程间距与分布</span></div></button>' +
           '<button class="cmd-item" data-cmd-href="#/ranking"><div class="cmd-item-main"><span class="cmd-item-name">矿产品涨跌榜</span><span class="cmd-item-sub">多周期双向强度排名</span></div></button>' +
           '<button class="cmd-item" data-cmd-href="#/compare"><div class="cmd-item-main"><span class="cmd-item-name">多品种归一化对比</span><span class="cmd-item-sub">最多 6 品种归 100 对比与产业链预设</span></div></button>' +
           '<button class="cmd-item" data-cmd-href="#/specs"><div class="cmd-item-main"><span class="cmd-item-name">口径字典</span><span class="cmd-item-sub">按来源、可信度、新鲜度检索全部序列</span></div></button>' +
-          '<button class="cmd-item" data-cmd-href="#/about"><div class="cmd-item-main"><span class="cmd-item-name">地质图例与说明</span><span class="cmd-item-sub">五大岩性图例与断层缺口规范</span></div></button>';
+          '<button class="cmd-item" data-cmd-href="#/about"><div class="cmd-item-main"><span class="cmd-item-name">图例与说明</span><span class="cmd-item-sub">五大岩性图例与断层缺口规范</span></div></button>';
       } else {
         var hits = searchHits(q);
         if (!hits.length) {
           h = '<div class="empty" style="padding:26px 16px"><div class="empty-title">未找到“' + esc(q) + '”</div>' +
-            '<div class="empty-desc">可尝试中文名、化学符号（如 Cu、CaF2、Li2CO3）或上市矿企名称/股票代码。</div></div>';
+            '<div class="empty-desc">可尝试中文名、化学符号（Cu、CaF2、Li2CO3）、矿床类型（斑岩/卡林/BIF）、规范号（0214）或上市矿企代码。</div></div>';
         } else {
           h += '<div class="cmd-sec-label">匹配结果（' + hits.length + '）</div>';
           hits.forEach(function (it) {
-            h += cmdVarietyItem(it.v, MAP.cat[it.v.defaultSeriesId], it.via);
+            if (it.profile) h += cmdGeoItem(it.profile, it.via);
+            else h += cmdVarietyItem(it.v, MAP.cat[it.v.defaultSeriesId], it.via, it.toGeo);
           });
         }
       }
@@ -2200,13 +2751,23 @@
       highlight();
     }
 
-    function cmdVarietyItem(v, e, via) {
+    function cmdGeoItem(p, via) {
+      var cat = MAP.category[p.category] || {};
+      return '<button class="cmd-item" data-cmd-href="#/geology/' + esc(p.id) + '">' +
+        '<span class="chem-badge geo-b-' + esc(p.category || 'nonmetal') + '">' + esc(p.symbol) + '</span>' +
+        '<div class="cmd-item-main"><span class="cmd-item-name">' + esc(p.name) +
+        (via ? ' <span class="tag">' + esc(via) + '</span>' : '') + '</span>' +
+        '<span class="cmd-item-sub">' + esc(cat.name || '') + ' · ' + esc(p.quickDigest.mainType) + '</span></div>' +
+        '<div class="cmd-item-right"><span class="tag">标准收录</span></div></button>';
+    }
+
+    function cmdVarietyItem(v, e, via, toGeo) {
       var cat = MAP.category[v.category] || {};
-      var cls = e ? trendCls(e.changePct) : 'flat';
-      return '<button class="cmd-item" data-cmd-href="#/variety/' + esc(v.id) + '">' +
+      var targetHref = '#/variety/' + esc(v.id) + (toGeo ? '?tab=geo' : '');
+      return '<button class="cmd-item" data-cmd-href="' + targetHref + '">' +
         (window.MineGeo ? MineGeo.chemBadgeHtml(v) : '') +
         '<div class="cmd-item-main"><span class="cmd-item-name">' + esc(v.name) +
-        (via ? ' <span class="tag">关联 ' + esc(via) + '</span>' : '') + '</span>' +
+        (via ? ' <span class="tag">' + esc(via) + '</span>' : '') + '</span>' +
         '<span class="cmd-item-sub">' + esc(cat.name || '') + (e ? ' · ' + esc(srcShort(e.sourceId)) + ' · ' + esc(e.asOf) : '') + '</span></div>' +
         (e ? '<div class="cmd-item-right"><span style="font-weight:700">' + fmtNum(e.latest, e.unit) + '</span>' +
           '<span class="' + pillCls(e.changePct) + '">' + fmtPct(e.changePct) + '</span></div>' : '') +
@@ -2272,7 +2833,7 @@
     var flag = document.getElementById('demoFlag');
     if (flag) flag.hidden = !(D.meta && D.meta.demoData);
     var ver = document.getElementById('ver');
-    if (ver) ver.textContent = '3.5.0';
+    if (ver) ver.textContent = '3.6.0';
   }
 
   function init() {

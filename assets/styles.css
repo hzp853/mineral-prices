@@ -1180,6 +1180,404 @@ html[data-theme="dark"] .pick.on { background: var(--stratum); border-color: var
 .footer-links { display: flex; gap: 14px; align-items: center; }
 .footer-links a:hover { color: var(--accent); text-decoration: underline; }
 
+/* ------------------------------------------------------------------ 矿床地质档案与地质手册 v3.6 */
+
+/* 滑动游标卡尺（GPU translate3d + width 丝滑滑行） */
+[data-vernier] { position: relative; }
+.vernier-slider {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  pointer-events: none; z-index: 0;
+  border-radius: var(--radius-ctl);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-bottom: 2px solid var(--stratum);
+  box-shadow: 0 2px 8px rgba(31, 33, 34, .06);
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1), width .32s cubic-bezier(.22, 1, .36, 1), opacity .2s ease;
+  will-change: transform, width;
+}
+html[data-theme="dark"] .vernier-slider {
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--stratum) 55%, var(--border));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .32);
+}
+
+/* 详情页双模式工作台切换条 */
+.detail-mode-bar {
+  display: flex; align-items: center; gap: 4px; flex-wrap: nowrap;
+  padding: 4px; margin: 10px 0 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-panel); overflow-x: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.detail-mode-bar::-webkit-scrollbar,
+.geo-anchor-bar::-webkit-scrollbar { display: none; }
+.detail-mode-bar .vernier-slider { top: 4px; bottom: 4px; }
+.mode-tab {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: var(--radius-ctl);
+  font-size: 13px; font-weight: 500; color: var(--text-2);
+  white-space: nowrap; transition: color .2s ease;
+}
+.mode-tab:hover { color: var(--text); }
+.mode-tab.active { color: var(--text); font-weight: 700; }
+.mode-std {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+  color: var(--stratum); padding: 1px 5px; border-radius: 2px;
+  background: color-mix(in srgb, var(--stratum) 14%, transparent);
+}
+.mode-meta {
+  position: relative; z-index: 1;
+  margin-left: auto; padding-right: 10px;
+  font-size: 12px; color: var(--text-2); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 行情页侧栏地质速览卡 */
+.geo-side-digest { border-top: 2px solid var(--stratum); }
+.geo-side-digest h3 { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.geo-std-mini {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  color: var(--stratum); background: var(--stratum-soft);
+  padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+}
+
+/* 地质档案 LiDAR 抬头卡与手册横幅 */
+.geo-dossier-head, .geo-atlas-hero {
+  position: relative; overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--stratum);
+  border-radius: var(--radius-panel);
+  margin-bottom: 14px;
+}
+.geo-dossier-head.geo-cat-ferrous { border-top-color: var(--geo-ferrous); }
+.geo-dossier-head.geo-cat-nonferrous { border-top-color: var(--geo-nonferrous); }
+.geo-dossier-head.geo-cat-precious { border-top-color: var(--geo-precious); }
+.geo-dossier-head.geo-cat-rare { border-top-color: var(--geo-rare); }
+.geo-dossier-head.geo-cat-nonmetal { border-top-color: var(--geo-nonmetal); }
+.geo-dossier-head > :not(.terrain-canvas), .geo-atlas-hero > :not(.terrain-canvas) { position: relative; z-index: 2; }
+.gdh-inner {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 20px 22px 16px;
+}
+.gdh-main { flex: 1; min-width: 240px; }
+.gdh-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gdh-title-row h2 { margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 700; letter-spacing: .3px; }
+.geo-std-chip {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  color: var(--stratum); background: var(--stratum-soft);
+  border: 1px solid color-mix(in srgb, var(--stratum) 38%, transparent);
+  padding: 2px 8px; border-radius: 2px;
+}
+.gdh-summary { margin: 6px 0 10px; font-size: 13.5px; color: var(--text-2); max-width: 68ch; line-height: 1.65; }
+.gdh-tags, .ac-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.geo-genesis-tag {
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  padding: 1px 7px; border-radius: 2px; white-space: nowrap;
+}
+
+.gah-body {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  padding: 22px 24px 18px;
+}
+.gah-sub { margin: 6px 0 0; font-size: 13px; color: var(--text-2); max-width: 68ch; line-height: 1.65; }
+.gah-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* 衍生品 / 冶炼中间品上游衔接条 */
+.geo-link-banner {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px; margin-bottom: 12px;
+  background: var(--stratum-soft);
+  border: 1px solid color-mix(in srgb, var(--stratum) 35%, var(--border));
+  border-left: 3px solid var(--stratum);
+  border-radius: var(--radius-ctl);
+  font-size: 12.5px; line-height: 1.65; color: var(--text);
+}
+.geo-inline-link { color: var(--accent); font-weight: 700; text-decoration: underline; margin-left: 4px; }
+
+/* 粘性章节导航（滚动联动黄铜游标） */
+.geo-anchor-bar {
+  position: sticky; top: calc(var(--header-h) + 4px); z-index: 32;
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px; margin-bottom: 14px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  overflow-x: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+  box-shadow: 0 6px 18px rgba(31, 33, 34, .06);
+}
+.geo-anchor-bar .vernier-slider { top: 4px; bottom: 4px; }
+.geo-anchor-btn {
+  position: relative; z-index: 1;
+  border: 0; background: transparent; cursor: pointer;
+  padding: 6px 13px; border-radius: var(--radius-ctl);
+  font-size: 12.5px; font-weight: 500; color: var(--text-2);
+  white-space: nowrap; transition: color .18s ease;
+}
+.geo-anchor-btn:hover { color: var(--text); }
+.geo-anchor-btn.active { color: var(--text); font-weight: 700; }
+
+/* 地质编录分节卡片与锚点定位脉冲 */
+.geo-section-card { padding: 16px 18px; scroll-margin-top: 126px; }
+.geo-sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border-strong);
+}
+.geo-sec-head h3 { margin: 0; font-family: var(--font-serif); font-size: 15.5px; font-weight: 700; letter-spacing: .3px; }
+.geo-target-pulse { animation: geoTargetPulse .88s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* 主要矿床类型卡片 */
+.geo-type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.geo-type-card {
+  position: relative; overflow: hidden;
+  padding: 12px 14px; border-radius: var(--radius-ctl);
+  background: var(--bg); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  display: flex; flex-direction: column; gap: 6px;
+  transition: border-color .2s ease, box-shadow .24s ease;
+}
+.geo-type-card.geo-cat-ferrous { border-left-color: var(--geo-ferrous); }
+.geo-type-card.geo-cat-nonferrous { border-left-color: var(--geo-nonferrous); }
+.geo-type-card.geo-cat-precious { border-left-color: var(--geo-precious); }
+.geo-type-card.geo-cat-rare { border-left-color: var(--geo-rare); }
+.geo-type-card.geo-cat-nonmetal { border-left-color: var(--geo-nonmetal); }
+.geo-type-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--stratum) 14%, transparent) 0%, transparent 72%);
+  transition: opacity .24s ease;
+}
+.geo-type-card > * { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .geo-type-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-hover); }
+  .geo-type-card:hover::before { opacity: 1; }
+}
+.gtc-top { display: flex; flex-direction: column; gap: 2px; }
+.gtc-top strong { font-family: var(--font-serif); font-size: 14px; }
+.gtc-imp { font-size: 11.5px; color: var(--stratum); font-weight: 600; }
+.gtc-row, .gtc-ex { font-size: 12px; line-height: 1.55; }
+.gtc-k { color: var(--text-2); font-weight: 600; margin-right: 6px; }
+.gtc-desc { margin: 0; font-size: 12.5px; color: var(--text); line-height: 1.68; }
+.gtc-ex { padding-top: 6px; border-top: 1px dashed var(--border); color: var(--text-2); margin-top: auto; }
+
+/* 矿床成因四要素 */
+.geo-genesis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.geo-genesis-cell {
+  padding: 12px 14px; border-radius: var(--radius-ctl);
+  background: var(--bg); border: 1px solid var(--border);
+}
+.ggc-label { font-size: 12px; font-weight: 700; color: var(--stratum); margin-bottom: 5px; }
+.geo-genesis-cell p { margin: 0; font-size: 12.8px; line-height: 1.72; color: var(--text); max-width: 66ch; }
+
+/* 工业指标说明与规范警示条 */
+.geo-ind-table td { line-height: 1.55; vertical-align: top; }
+.geo-assoc-note {
+  margin-top: 10px; padding: 9px 12px; border-radius: var(--radius-ctl);
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  font-size: 12.5px; line-height: 1.65; color: var(--text);
+}
+.geo-caveat {
+  margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-ctl);
+  background: var(--warn-bg); border: 1px solid var(--warn-border);
+  font-size: 12px; line-height: 1.6; color: var(--warn);
+}
+.geo-methods-note { margin: 12px 0 0; font-size: 12.8px; line-height: 1.68; color: var(--text); max-width: 72ch; }
+
+/* 交互式 SVG 勘查工程网度展板 */
+.geo-grid-stage {
+  border: 1px solid var(--border-strong); border-radius: var(--radius-ctl);
+  background: var(--surface-2); overflow: hidden;
+}
+.geo-grid-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 9px 12px; border-bottom: 1px solid var(--border);
+}
+.geo-grid-tabs {
+  display: inline-flex; padding: 2px; gap: 2px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-ctl);
+}
+.geo-grid-tabs .vernier-slider { top: 2px; bottom: 2px; }
+.geo-grid-tab {
+  position: relative; z-index: 1;
+  border: 0; background: transparent; cursor: pointer;
+  padding: 4px 10px; font-size: 12px; font-weight: 500;
+  color: var(--text-2); white-space: nowrap; transition: color .18s ease;
+}
+.geo-grid-tab:hover { color: var(--text); }
+.geo-grid-tab.active { color: var(--text); font-weight: 700; }
+.geo-grid-body { padding: 12px 14px; background: var(--surface); }
+.geo-grid-svg { display: block; width: 100%; height: auto; max-height: 292px; }
+.geo-grid-caption {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
+  font-size: 12.5px; line-height: 1.55;
+}
+
+/* SVG 绘图仪划线 + 钻孔落点 + 声波环 + 激光扫测关键帧 */
+.geo-grid-line {
+  opacity: 0;
+  animation: geoLineIn .42s cubic-bezier(.22, 1, .36, 1) var(--d, 0ms) forwards;
+}
+.geo-bh-node {
+  transform-origin: 0 0;
+  opacity: 0;
+  animation: geoBorePop .36s cubic-bezier(.22, 1.4, .36, 1) var(--d, 120ms) forwards;
+}
+.geo-bh-ping {
+  transform-origin: 0 0;
+  opacity: 0;
+  animation: geoBorePing .78s cubic-bezier(.22, 1, .36, 1) var(--d, 200ms) forwards;
+}
+.geo-inf-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: geoInfPop .32s cubic-bezier(.22, 1.45, .36, 1) var(--d, 340ms) forwards;
+}
+.geo-dim-fade {
+  opacity: 0;
+  animation: geoDimFade .42s ease var(--d, 240ms) forwards;
+}
+.geo-grid-sweep {
+  opacity: 0;
+  animation: geoGridSweep 1.05s cubic-bezier(.22, 1, .36, 1) 80ms forwards;
+}
+
+/* 稀散伴生载体矿床面板 */
+.geo-assoc-panel {
+  padding: 12px 14px; border-radius: var(--radius-ctl);
+  background: var(--bg); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+}
+.geo-carrier-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.geo-carrier-chip {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 11px; border-radius: var(--radius-ctl);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  transition: border-color .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+.geo-carrier-chip:hover { border-color: var(--stratum); transform: translateY(-2px); }
+.geo-carrier-chip strong { font-size: 12.5px; color: var(--accent); }
+.geo-carrier-chip span { font-size: 11.5px; color: var(--text-2); }
+
+/* 矿床分布成矿带 */
+.geo-dist-sub { font-size: 12.5px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; }
+.geo-belt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.geo-belt-item {
+  position: relative; overflow: hidden;
+  padding: 10px 12px; border-radius: var(--radius-ctl);
+  background: var(--bg); border: 1px solid var(--border);
+  transition: border-color .18s ease, box-shadow .22s ease;
+}
+.geo-belt-item::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--stratum) 14%, transparent) 0%, transparent 72%);
+  transition: opacity .22s ease;
+}
+.geo-belt-item > * { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .geo-belt-item:hover { border-color: var(--stratum); }
+  .geo-belt-item:hover::before { opacity: 1; }
+}
+.gbi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.gbi-head strong { font-size: 13px; }
+.gbi-meta { font-size: 12px; line-height: 1.55; }
+
+/* 右侧栏：行情锚点、矿物标签、规模三阶动画标尺 */
+.gpa-val { font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.6px; }
+.gmg-label { font-size: 11.5px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.geo-mineral-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.geo-mineral-chip {
+  font-size: 11.5px; padding: 2px 8px; border-radius: 2px;
+  background: var(--bg); border: 1px solid var(--border); color: var(--text-2);
+}
+.geo-mineral-chip.primary {
+  background: var(--stratum-soft); border-color: color-mix(in srgb, var(--stratum) 40%, transparent);
+  color: var(--text); font-weight: 600;
+}
+
+.geo-scale-tiers { display: flex; flex-direction: column; gap: 9px; }
+.geo-scale-row { display: flex; flex-direction: column; gap: 4px; }
+.gsr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
+.gsr-top span { color: var(--text-2); font-weight: 600; }
+.gsr-top b { font-size: 12px; text-align: right; }
+.geo-scale-bar { height: 7px; border-radius: 1px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+.geo-scale-fill {
+  display: block; height: 100%; transform-origin: left;
+  transform: scaleX(0); background: var(--accent);
+  transition: transform .68s cubic-bezier(.22, 1, .36, 1);
+}
+.geo-scale-fill.is-grown { transform: scaleX(1); }
+.geo-scale-fill.tier-m { opacity: .72; transition-delay: 80ms; }
+.geo-scale-fill.tier-s { opacity: .44; transition-delay: 160ms; }
+.geo-scale-fill.geo-cat-ferrous { background: var(--geo-ferrous); }
+.geo-scale-fill.geo-cat-nonferrous { background: var(--geo-nonferrous); }
+.geo-scale-fill.geo-cat-precious { background: var(--geo-precious); }
+.geo-scale-fill.geo-cat-rare { background: var(--geo-rare); }
+.geo-scale-fill.geo-cat-nonmetal { background: var(--geo-nonmetal); }
+
+/* 矿产地质手册页面（#/geology） */
+.geo-filter-card { padding: 12px 14px; margin-bottom: 14px; }
+.atlas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(294px, 1fr)); gap: 12px; }
+.atlas-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 14px 14px 12px;
+  border-top: 3px solid var(--stratum);
+  transform-style: preserve-3d;
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, box-shadow .26s ease;
+}
+.atlas-card.geo-cat-ferrous { border-top-color: var(--geo-ferrous); }
+.atlas-card.geo-cat-nonferrous { border-top-color: var(--geo-nonferrous); }
+.atlas-card.geo-cat-precious { border-top-color: var(--geo-precious); }
+.atlas-card.geo-cat-rare { border-top-color: var(--geo-rare); }
+.atlas-card.geo-cat-nonmetal { border-top-color: var(--geo-nonmetal); }
+.atlas-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--stratum) 16%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 9%, transparent) 42%, transparent 74%);
+  transition: opacity .24s ease;
+}
+.atlas-card::after {
+  content: ""; position: absolute; top: 7px; right: 7px; width: 7px; height: 7px;
+  border-top: 1.5px solid var(--stratum); border-right: 1.5px solid var(--stratum);
+  opacity: 0; transform: translate(3px, -3px); pointer-events: none; z-index: 2;
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), opacity .2s ease;
+}
+.atlas-card > * { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .atlas-card:hover { border-color: var(--stratum); box-shadow: var(--shadow-hover); }
+  .atlas-card:hover::before { opacity: 1; }
+  .atlas-card:hover::after { opacity: .88; transform: translate(0, 0); }
+}
+.atlas-stagger {
+  opacity: 0;
+  animation: strataRise .44s cubic-bezier(.22, 1, .36, 1) var(--i-delay, 0ms) forwards;
+}
+.ac-top { display: flex; align-items: center; gap: 9px; }
+.ac-title { display: flex; flex-direction: column; min-width: 0; }
+.ac-title strong { font-family: var(--font-serif); font-size: 15px; line-height: 1.25; }
+.ac-std { font-size: 10.5px; color: var(--text-2); }
+.ac-price { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ac-price b { font-size: 14px; }
+.ac-price span { font-size: 11px; font-weight: 600; }
+.ac-specs {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 8px 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border);
+  font-size: 12px; line-height: 1.5;
+}
+.ac-specs > div { display: flex; gap: 8px; }
+.ac-k { flex: 0 0 54px; color: var(--text-2); font-weight: 600; }
+.ac-foot { display: flex; gap: 8px; margin-top: auto; }
+
 /* ------------------------------------------------------------------ 动效层 */
 
 #view.geo-enter > * { animation: tectonicIn .42s cubic-bezier(.22, 1, .36, 1) both; }
@@ -1240,6 +1638,33 @@ html[data-theme="dark"] .pick.on { background: var(--stratum); border-color: var
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cmdPop { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes ivpulse { 0% { box-shadow: 0 0 0 0 rgba(166, 58, 43, .45); } 70% { box-shadow: 0 0 0 6px rgba(166, 58, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(166, 58, 43, 0); } }
+@keyframes geoLineIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes geoBorePop {
+  0% { opacity: 0; transform: scale(.25); }
+  65% { opacity: 1; transform: scale(1.18); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes geoBorePing {
+  0% { opacity: .65; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.85); }
+}
+@keyframes geoInfPop {
+  0% { opacity: 0; transform: scale(0); }
+  70% { opacity: 1; transform: scale(1.3); }
+  100% { opacity: .95; transform: scale(1); }
+}
+@keyframes geoDimFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes geoGridSweep {
+  0% { opacity: 0; transform: translateX(0); }
+  12% { opacity: 1; }
+  88% { opacity: .9; }
+  100% { opacity: 0; transform: translateX(520px); }
+}
+@keyframes geoTargetPulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--stratum) 62%, transparent); border-color: var(--stratum); }
+  45% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--stratum) 18%, transparent); border-color: var(--stratum); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
 
 /* ------------------------------------------------------------------ 响应式与减动效 */
 
@@ -1259,6 +1684,8 @@ html[data-theme="dark"] .pick.on { background: var(--stratum); border-color: var
   .cmd-trigger { min-width: 150px; }
   .strata-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ref-gallery { grid-template-columns: 1fr; }
+  .geo-type-grid, .geo-genesis-grid, .geo-belt-list { grid-template-columns: 1fr; }
+  .mode-meta { display: none; }
 }
 
 @media (max-width: 768px) {
@@ -1288,7 +1715,13 @@ html[data-theme="dark"] .pick.on { background: var(--stratum); border-color: var
   .price-big { font-size: 34px; }
   .specimen-emblem { width: 58px; height: 58px; }
   .specimen-emblem .se-sym { font-size: 16px; }
-  .var-grid, .tray-grid { grid-template-columns: 1fr; }
+  .var-grid, .tray-grid, .atlas-grid { grid-template-columns: 1fr; }
+  .geo-anchor-bar { top: var(--header-h); }
+  .gdh-inner, .gah-body { padding: 14px; }
+  .geo-section-card { padding: 13px 14px; }
+  .geo-filter-card .toolbar .spacer { display: none; }
+  .geo-filter-card .filter-input { width: 100%; min-width: 0 !important; flex: 1 1 100%; }
+  .geo-section-card, .geo-atlas-hero, .geo-dossier-head { max-width: 100%; overflow-x: clip; }
   .watch-strip { grid-template-columns: repeat(2, 1fr); }
   .tbl-spark { width: 88px; }
   .div-track { display: none; }
@@ -1319,5 +1752,7 @@ html[data-theme="dark"] .pick.on { background: var(--stratum); border-color: var
   }
   .ticker-track { animation: none !important; }
   .mc-line-draw, .mc-ma-draw, .mc-spark-draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
-  .mc-area-fade, .mc-fault-fade, .reveal-ready { opacity: 1 !important; transform: none !important; }
+  .mc-area-fade, .mc-fault-fade, .reveal-ready, .atlas-stagger, .geo-grid-line, .geo-bh-node, .geo-inf-node, .geo-dim-fade { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .geo-bh-ping, .geo-grid-sweep { display: none !important; }
+  .geo-scale-fill { transform: scaleX(1) !important; }
 }
