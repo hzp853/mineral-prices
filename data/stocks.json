@@ -1,1120 +1,1120 @@
 {
-    "generatedAt":  "2026-12-21T14:15:41",
-    "source":  "新浪财经实时行情（A股：hq.sinajs.cn；港股同源）",
-    "companies":  [
-                      {
-                          "id":  "zijin",
-                          "name":  "紫金矿业",
-                          "code":  "sh601899",
-                          "market":  "A",
-                          "price":  24.79,
-                          "prevClose":  25.04,
-                          "change":  -0.25,
-                          "changePct":  -1,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cu",
-                                            "au",
-                                            "intl-copper",
-                                            "lme-cu",
-                                            "comex-cu",
-                                            "comex-au"
-                                        ]
-                      },
-                      {
-                          "id":  "jxty",
-                          "name":  "江西铜业",
-                          "code":  "sh600362",
-                          "market":  "A",
-                          "price":  29.51,
-                          "prevClose":  29.48,
-                          "change":  0.03,
-                          "changePct":  0.1,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cu",
-                                            "intl-copper",
-                                            "lme-cu",
-                                            "comex-cu",
-                                            "selenium"
-                                        ]
-                      },
-                      {
-                          "id":  "tlxy",
-                          "name":  "铜陵有色",
-                          "code":  "sz000630",
-                          "market":  "A",
-                          "price":  4.45,
-                          "prevClose":  4.46,
-                          "change":  -0.01,
-                          "changePct":  -0.22,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cu",
-                                            "lme-cu",
-                                            "selenium"
-                                        ]
-                      },
-                      {
-                          "id":  "ynxy",
-                          "name":  "云南铜业",
-                          "code":  "sz000878",
-                          "market":  "A",
-                          "price":  12.61,
-                          "prevClose":  12.65,
-                          "change":  -0.04,
-                          "changePct":  -0.32,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cu",
-                                            "lme-cu",
-                                            "selenium"
-                                        ]
-                      },
-                      {
-                          "id":  "lymy",
-                          "name":  "洛阳钼业",
-                          "code":  "sh603993",
-                          "market":  "A",
-                          "price":  12.57,
-                          "prevClose":  12.53,
-                          "change":  0.04,
-                          "changePct":  0.32,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cu",
-                                            "moly-conc",
-                                            "cobalt",
-                                            "lme-cu",
-                                            "comex-cu",
-                                            "rhenium"
-                                        ]
-                      },
-                      {
-                          "id":  "zgly",
-                          "name":  "中国铝业",
-                          "code":  "sh601600",
-                          "market":  "A",
-                          "price":  7.73,
-                          "prevClose":  7.84,
-                          "change":  -0.11,
-                          "changePct":  -1.4,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "al",
-                                            "alumina",
-                                            "gallium",
-                                            "lme-al"
-                                        ]
-                      },
-                      {
-                          "id":  "ylgf",
-                          "name":  "云铝股份",
-                          "code":  "sz000807",
-                          "market":  "A",
-                          "price":  20.15,
-                          "prevClose":  20.22,
-                          "change":  -0.07,
-                          "changePct":  -0.35,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "al",
-                                            "lme-al"
-                                        ]
-                      },
-                      {
-                          "id":  "tsly",
-                          "name":  "天山铝业",
-                          "code":  "sz002532",
-                          "market":  "A",
-                          "price":  10.26,
-                          "prevClose":  10.35,
-                          "change":  -0.09,
-                          "changePct":  -0.87,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "al"
-                                        ]
-                      },
-                      {
-                          "id":  "shgf",
-                          "name":  "神火股份",
-                          "code":  "sz000933",
-                          "market":  "A",
-                          "price":  21.23,
-                          "prevClose":  21.49,
-                          "change":  -0.26,
-                          "changePct":  -1.21,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "al"
-                                        ]
-                      },
-                      {
-                          "id":  "chxz",
-                          "name":  "驰宏锌锗",
-                          "code":  "sh600497",
-                          "market":  "A",
-                          "price":  6.86,
-                          "prevClose":  6.86,
-                          "change":  0,
-                          "changePct":  0,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "pb",
-                                            "zn",
-                                            "cadmium",
-                                            "germanium",
-                                            "lme-pb",
-                                            "lme-zn"
-                                        ]
-                      },
-                      {
-                          "id":  "zjln",
-                          "name":  "中金岭南",
-                          "code":  "sz000060",
-                          "market":  "A",
-                          "price":  4.68,
-                          "prevClose":  4.68,
-                          "change":  0,
-                          "changePct":  0,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "pb",
-                                            "zn",
-                                            "lme-pb",
-                                            "lme-zn"
-                                        ]
-                      },
-                      {
-                          "id":  "xkyy",
-                          "name":  "西部矿业",
-                          "code":  "sh601168",
-                          "market":  "A",
-                          "price":  25.85,
-                          "prevClose":  25.75,
-                          "change":  0.1,
-                          "changePct":  0.39,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "pb",
-                                            "zn",
-                                            "lme-pb",
-                                            "lme-zn"
-                                        ]
-                      },
-                      {
-                          "id":  "xygf",
-                          "name":  "锡业股份",
-                          "code":  "sz000960",
-                          "market":  "A",
-                          "price":  21.22,
-                          "prevClose":  21.24,
-                          "change":  -0.02,
-                          "changePct":  -0.09,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "sn",
-                                            "lme-sn"
-                                        ]
-                      },
-                      {
-                          "id":  "hxsy",
-                          "name":  "华锡有色",
-                          "code":  "sh600301",
-                          "market":  "A",
-                          "price":  44.92,
-                          "prevClose":  44.9,
-                          "change":  0.02,
-                          "changePct":  0.04,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "sn",
-                                            "antimony"
-                                        ]
-                      },
-                      {
-                          "id":  "hygy",
-                          "name":  "华友钴业",
-                          "code":  "sh603799",
-                          "market":  "A",
-                          "price":  33.88,
-                          "prevClose":  33.5,
-                          "change":  0.38,
-                          "changePct":  1.13,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cobalt",
-                                            "ni",
-                                            "lme-ni"
-                                        ]
-                      },
-                      {
-                          "id":  "hrky",
-                          "name":  "寒锐钴业",
-                          "code":  "sz300618",
-                          "market":  "A",
-                          "price":  23.08,
-                          "prevClose":  22.71,
-                          "change":  0.37,
-                          "changePct":  1.63,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cobalt"
-                                        ]
-                      },
-                      {
-                          "id":  "tygy",
-                          "name":  "腾远钴业",
-                          "code":  "sz301219",
-                          "market":  "A",
-                          "price":  31.62,
-                          "prevClose":  31.22,
-                          "change":  0.4,
-                          "changePct":  1.28,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cobalt"
-                                        ]
-                      },
-                      {
-                          "id":  "sdhj",
-                          "name":  "山东黄金",
-                          "code":  "sh600547",
-                          "market":  "A",
-                          "price":  24.17,
-                          "prevClose":  25.05,
-                          "change":  -0.88,
-                          "changePct":  -3.51,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "au",
-                                            "comex-au"
-                                        ]
-                      },
-                      {
-                          "id":  "zjhj",
-                          "name":  "中金黄金",
-                          "code":  "sh600489",
-                          "market":  "A",
-                          "price":  19.3,
-                          "prevClose":  19.44,
-                          "change":  -0.14,
-                          "changePct":  -0.72,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "au",
-                                            "comex-au"
-                                        ]
-                      },
-                      {
-                          "id":  "cfg",
-                          "name":  "赤峰黄金",
-                          "code":  "sh600988",
-                          "market":  "A",
-                          "price":  35.94,
-                          "prevClose":  39.11,
-                          "change":  -3.17,
-                          "changePct":  -8.11,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "au",
-                                            "comex-au"
-                                        ]
-                      },
-                      {
-                          "id":  "sdzy",
-                          "name":  "盛达资源",
-                          "code":  "sz000603",
-                          "market":  "A",
-                          "price":  27.47,
-                          "prevClose":  28.01,
-                          "change":  -0.54,
-                          "changePct":  -1.93,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "ag",
-                                            "comex-ag"
-                                        ]
-                      },
-                      {
-                          "id":  "byys",
-                          "name":  "白银有色",
-                          "code":  "sh601212",
-                          "market":  "A",
-                          "price":  4.43,
-                          "prevClose":  4.43,
-                          "change":  0,
-                          "changePct":  0,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "ag",
-                                            "comex-ag"
-                                        ]
-                      },
-                      {
-                          "id":  "hnhj",
-                          "name":  "湖南黄金",
-                          "code":  "sz002155",
-                          "market":  "A",
-                          "price":  17.98,
-                          "prevClose":  18.22,
-                          "change":  -0.24,
-                          "changePct":  -1.32,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "antimony",
-                                            "au"
-                                        ]
-                      },
-                      {
-                          "id":  "tqly",
-                          "name":  "天齐锂业",
-                          "code":  "sz002466",
-                          "market":  "A",
-                          "price":  32.92,
-                          "prevClose":  32.55,
-                          "change":  0.37,
-                          "changePct":  1.14,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "lithium-carbonate",
-                                            "lithium-hydroxide"
-                                        ]
-                      },
-                      {
-                          "id":  "gfly",
-                          "name":  "赣锋锂业",
-                          "code":  "sz002460",
-                          "market":  "A",
-                          "price":  34.22,
-                          "prevClose":  33.64,
-                          "change":  0.58,
-                          "changePct":  1.72,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "lithium-carbonate",
-                                            "lithium-hydroxide"
-                                        ]
-                      },
-                      {
-                          "id":  "yhg",
-                          "name":  "盐湖股份",
-                          "code":  "sz000792",
-                          "market":  "A",
-                          "price":  23.76,
-                          "prevClose":  23.99,
-                          "change":  -0.23,
-                          "changePct":  -0.96,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "lithium-carbonate",
-                                            "potash"
-                                        ]
-                      },
-                      {
-                          "id":  "zgky",
-                          "name":  "藏格矿业",
-                          "code":  "sz000408",
-                          "market":  "A",
-                          "price":  62.21,
-                          "prevClose":  62.21,
-                          "change":  0,
-                          "changePct":  0,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "lithium-carbonate",
-                                            "potash"
-                                        ]
-                      },
-                      {
-                          "id":  "yxcl",
-                          "name":  "永兴材料",
-                          "code":  "sz002756",
-                          "market":  "A",
-                          "price":  33.1,
-                          "prevClose":  32.76,
-                          "change":  0.34,
-                          "changePct":  1.04,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "lithium-carbonate"
-                                        ]
-                      },
-                      {
-                          "id":  "zkzy",
-                          "name":  "中矿资源",
-                          "code":  "sz002738",
-                          "market":  "A",
-                          "price":  33.21,
-                          "prevClose":  33.21,
-                          "change":  0,
-                          "changePct":  0,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "lithium-carbonate"
-                                        ]
-                      },
-                      {
-                          "id":  "zyjt",
-                          "name":  "株冶集团",
-                          "code":  "sh600961",
-                          "market":  "A",
-                          "price":  16.02,
-                          "prevClose":  16.13,
-                          "change":  -0.11,
-                          "changePct":  -0.68,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "bismuth",
-                                            "cadmium",
-                                            "indium",
-                                            "tellurium",
-                                            "selenium"
-                                        ]
-                      },
-                      {
-                          "id":  "yny",
-                          "name":  "云南锗业",
-                          "code":  "sz002428",
-                          "market":  "A",
-                          "price":  71.17,
-                          "prevClose":  69.19,
-                          "change":  1.98,
-                          "changePct":  2.86,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "germanium",
-                                            "gallium",
-                                            "indium"
-                                        ]
-                      },
-                      {
-                          "id":  "btgf",
-                          "name":  "宝钛股份",
-                          "code":  "sh600456",
-                          "market":  "A",
-                          "price":  23.69,
-                          "prevClose":  22.99,
-                          "change":  0.7,
-                          "changePct":  3.04,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "titanium-sponge"
-                                        ]
-                      },
-                      {
-                          "id":  "lbjt",
-                          "name":  "龙佰集团",
-                          "code":  "sz002601",
-                          "market":  "A",
-                          "price":  14.48,
-                          "prevClose":  14.03,
-                          "change":  0.45,
-                          "changePct":  3.21,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "titanium-sponge"
-                                        ]
-                      },
-                      {
-                          "id":  "zgt",
-                          "name":  "中钢天源",
-                          "code":  "sz002057",
-                          "market":  "A",
-                          "price":  7.25,
-                          "prevClose":  7.2,
-                          "change":  0.05,
-                          "changePct":  0.69,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "mn-si",
-                                            "electrolytic-mn"
-                                        ]
-                      },
-                      {
-                          "id":  "xtdh",
-                          "name":  "湘潭电化",
-                          "code":  "sz002125",
-                          "market":  "A",
-                          "price":  10.26,
-                          "prevClose":  10.14,
-                          "change":  0.12,
-                          "changePct":  1.18,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "electrolytic-mn"
-                                        ]
-                      },
-                      {
-                          "id":  "hsgy",
-                          "name":  "合盛硅业",
-                          "code":  "sh603260",
-                          "market":  "A",
-                          "price":  26.86,
-                          "prevClose":  26.22,
-                          "change":  0.64,
-                          "changePct":  2.44,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "industrial-silicon",
-                                            "silicon-metal",
-                                            "ferrosilicon"
-                                        ]
-                      },
-                      {
-                          "id":  "egds",
-                          "name":  "鄂尔多斯",
-                          "code":  "sh600295",
-                          "market":  "A",
-                          "price":  14.78,
-                          "prevClose":  14.89,
-                          "change":  -0.11,
-                          "changePct":  -0.74,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "ferrosilicon",
-                                            "mn-si"
-                                        ]
-                      },
-                      {
-                          "id":  "zwgx",
-                          "name":  "中钨高新",
-                          "code":  "sz000657",
-                          "market":  "A",
-                          "price":  36.68,
-                          "prevClose":  35.98,
-                          "change":  0.7,
-                          "changePct":  1.95,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "tungsten-conc",
-                                            "apt"
-                                        ]
-                      },
-                      {
-                          "id":  "xmwy",
-                          "name":  "厦门钨业",
-                          "code":  "sh600549",
-                          "market":  "A",
-                          "price":  34.76,
-                          "prevClose":  33.9,
-                          "change":  0.86,
-                          "changePct":  2.54,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "tungsten-conc",
-                                            "apt"
-                                        ]
-                      },
-                      {
-                          "id":  "zyw",
-                          "name":  "章源钨业",
-                          "code":  "sz002378",
-                          "market":  "A",
-                          "price":  16,
-                          "prevClose":  15.84,
-                          "change":  0.16,
-                          "changePct":  1.01,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "tungsten-conc"
-                                        ]
-                      },
-                      {
-                          "id":  "jm",
-                          "name":  "金钼股份",
-                          "code":  "sh601958",
-                          "market":  "A",
-                          "price":  16.67,
-                          "prevClose":  16.35,
-                          "change":  0.32,
-                          "changePct":  1.96,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "moly-conc",
-                                            "rhenium"
-                                        ]
-                      },
-                      {
-                          "id":  "jszy",
-                          "name":  "金石资源",
-                          "code":  "sh603505",
-                          "market":  "A",
-                          "price":  11.02,
-                          "prevClose":  10.99,
-                          "change":  0.03,
-                          "changePct":  0.27,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "fluorite"
-                                        ]
-                      },
-                      {
-                          "id":  "yhgf",
-                          "name":  "永和股份",
-                          "code":  "sh605020",
-                          "market":  "A",
-                          "price":  29.38,
-                          "prevClose":  29.16,
-                          "change":  0.22,
-                          "changePct":  0.75,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "fluorite"
-                                        ]
-                      },
-                      {
-                          "id":  "yth",
-                          "name":  "云天化",
-                          "code":  "sh600096",
-                          "market":  "A",
-                          "price":  27.22,
-                          "prevClose":  27.12,
-                          "change":  0.1,
-                          "changePct":  0.37,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "phosphate-rock"
-                                        ]
-                      },
-                      {
-                          "id":  "xfg",
-                          "name":  "兴发集团",
-                          "code":  "sh600141",
-                          "market":  "A",
-                          "price":  21.1,
-                          "prevClose":  21.05,
-                          "change":  0.05,
-                          "changePct":  0.24,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "phosphate-rock"
-                                        ]
-                      },
-                      {
-                          "id":  "chgf",
-                          "name":  "川恒股份",
-                          "code":  "sz002895",
-                          "market":  "A",
-                          "price":  33.01,
-                          "prevClose":  33.56,
-                          "change":  -0.55,
-                          "changePct":  -1.64,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "phosphate-rock"
-                                        ]
-                      },
-                      {
-                          "id":  "jcx",
-                          "name":  "金诚信",
-                          "code":  "sh603979",
-                          "market":  "A",
-                          "price":  47.03,
-                          "prevClose":  46.95,
-                          "change":  0.08,
-                          "changePct":  0.17,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cu",
-                                            "iron-ore",
-                                            "phosphate-rock"
-                                        ]
-                      },
-                      {
-                          "id":  "hczy",
-                          "name":  "河钢资源",
-                          "code":  "sz000923",
-                          "market":  "A",
-                          "price":  13.14,
-                          "prevClose":  13.22,
-                          "change":  -0.08,
-                          "changePct":  -0.61,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "iron-ore",
-                                            "vanadium"
-                                        ]
-                      },
-                      {
-                          "id":  "hnky",
-                          "name":  "海南矿业",
-                          "code":  "sh601969",
-                          "market":  "A",
-                          "price":  7.16,
-                          "prevClose":  7.28,
-                          "change":  -0.12,
-                          "changePct":  -1.65,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "iron-ore"
-                                        ]
-                      },
-                      {
-                          "id":  "dzky",
-                          "name":  "大中矿业",
-                          "code":  "sz001203",
-                          "market":  "A",
-                          "price":  16.36,
-                          "prevClose":  16.08,
-                          "change":  0.28,
-                          "changePct":  1.74,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "iron-ore"
-                                        ]
-                      },
-                      {
-                          "id":  "jlky",
-                          "name":  "金岭矿业",
-                          "code":  "sz000655",
-                          "market":  "A",
-                          "price":  5.76,
-                          "prevClose":  5.66,
-                          "change":  0.1,
-                          "changePct":  1.77,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "iron-ore"
-                                        ]
-                      },
-                      {
-                          "id":  "twgf",
-                          "name":  "通威股份",
-                          "code":  "sh600438",
-                          "market":  "A",
-                          "price":  12,
-                          "prevClose":  11.8,
-                          "change":  0.2,
-                          "changePct":  1.69,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "polysilicon"
-                                        ]
-                      },
-                      {
-                          "id":  "dqny",
-                          "name":  "大全能源",
-                          "code":  "sh688303",
-                          "market":  "A",
-                          "price":  17.61,
-                          "prevClose":  17.1,
-                          "change":  0.51,
-                          "changePct":  2.98,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "polysilicon"
-                                        ]
-                      },
-                      {
-                          "id":  "tbdg",
-                          "name":  "特变电工",
-                          "code":  "sh600089",
-                          "market":  "A",
-                          "price":  18.23,
-                          "prevClose":  18.15,
-                          "change":  0.08,
-                          "changePct":  0.44,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "polysilicon"
-                                        ]
-                      },
-                      {
-                          "id":  "bwmy",
-                          "name":  "宝武镁业",
-                          "code":  "sz002182",
-                          "market":  "A",
-                          "price":  10.66,
-                          "prevClose":  10.24,
-                          "change":  0.42,
-                          "changePct":  4.1,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "magnesium"
-                                        ]
-                      },
-                      {
-                          "id":  "zghq",
-                          "name":  "中国宏桥",
-                          "code":  "hk01378",
-                          "market":  "HK",
-                          "price":  17.05,
-                          "prevClose":  17.15,
-                          "change":  -0.1,
-                          "changePct":  -0.58,
-                          "currency":  "HKD",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "al",
-                                            "lme-al"
-                                        ]
-                      },
-                      {
-                          "id":  "wku",
-                          "name":  "五矿资源",
-                          "code":  "hk01208",
-                          "market":  "HK",
-                          "price":  5.73,
-                          "prevClose":  5.9,
-                          "change":  -0.16,
-                          "changePct":  -2.8,
-                          "currency":  "HKD",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "cu",
-                                            "lme-cu"
-                                        ]
-                      },
-                      {
-                          "id":  "zjhk",
-                          "name":  "紫金矿业H",
-                          "code":  "hk02899",
-                          "market":  "HK",
-                          "price":  24.62,
-                          "prevClose":  25.04,
-                          "change":  -0.42,
-                          "changePct":  -1.68,
-                          "currency":  "HKD",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "au",
-                                            "cu",
-                                            "comex-au",
-                                            "comex-cu"
-                                        ]
-                      },
-                      {
-                          "id":  "zjhkg",
-                          "name":  "招金矿业",
-                          "code":  "hk01818",
-                          "market":  "HK",
-                          "price":  15.38,
-                          "prevClose":  15.9,
-                          "change":  -0.52,
-                          "changePct":  -3.27,
-                          "currency":  "HKD",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "au",
-                                            "comex-au"
-                                        ]
-                      },
-                      {
-                          "id":  "bfxt",
-                          "name":  "北方稀土",
-                          "code":  "sh600111",
-                          "market":  "A",
-                          "price":  33.35,
-                          "prevClose":  32.87,
-                          "change":  0.48,
-                          "changePct":  1.46,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "pr-nd-oxide",
-                                            "dy-oxide"
-                                        ]
-                      },
-                      {
-                          "id":  "zgxt",
-                          "name":  "中国稀土",
-                          "code":  "sz000831",
-                          "market":  "A",
-                          "price":  43.72,
-                          "prevClose":  43.25,
-                          "change":  0.47,
-                          "changePct":  1.09,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "dy-oxide",
-                                            "pr-nd-oxide"
-                                        ]
-                      },
-                      {
-                          "id":  "shzy",
-                          "name":  "盛和资源",
-                          "code":  "sh600392",
-                          "market":  "A",
-                          "price":  14.47,
-                          "prevClose":  14.1,
-                          "change":  0.37,
-                          "changePct":  2.62,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "pr-nd-oxide",
-                                            "dy-oxide",
-                                            "zirconium"
-                                        ]
-                      },
-                      {
-                          "id":  "pgft",
-                          "name":  "攀钢钒钛",
-                          "code":  "sz000629",
-                          "market":  "A",
-                          "price":  2.51,
-                          "prevClose":  2.49,
-                          "change":  0.02,
-                          "changePct":  0.8,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "vanadium",
-                                            "titanium-sponge"
-                                        ]
-                      },
-                      {
-                          "id":  "gyby",
-                          "name":  "贵研铂业",
-                          "code":  "sh600459",
-                          "market":  "A",
-                          "price":  15.06,
-                          "prevClose":  14.96,
-                          "change":  0.1,
-                          "changePct":  0.67,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "pt",
-                                            "pd",
-                                            "rh",
-                                            "ru",
-                                            "ir"
-                                        ]
-                      },
-                      {
-                          "id":  "dfgy",
-                          "name":  "东方锆业",
-                          "code":  "sz002167",
-                          "market":  "A",
-                          "price":  11.92,
-                          "prevClose":  11.77,
-                          "change":  0.15,
-                          "changePct":  1.27,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "zirconium"
-                                        ]
-                      },
-                      {
-                          "id":  "dfty",
-                          "name":  "东方钽业",
-                          "code":  "sz000962",
-                          "market":  "A",
-                          "price":  34.73,
-                          "prevClose":  34.7,
-                          "change":  0.03,
-                          "changePct":  0.09,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "niobium",
-                                            "beryllium"
-                                        ]
-                      },
-                      {
-                          "id":  "yjgj",
-                          "name":  "亚钾国际",
-                          "code":  "sz000893",
-                          "market":  "A",
-                          "price":  32.09,
-                          "prevClose":  32.6,
-                          "change":  -0.51,
-                          "changePct":  -1.56,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "potash"
-                                        ]
-                      },
-                      {
-                          "id":  "yxyy",
-                          "name":  "远兴能源",
-                          "code":  "sz000683",
-                          "market":  "A",
-                          "price":  6.5,
-                          "prevClose":  6.56,
-                          "change":  -0.06,
-                          "changePct":  -0.91,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "soda-ash"
-                                        ]
-                      },
-                      {
-                          "id":  "sxjm",
-                          "name":  "山西焦煤",
-                          "code":  "sz000983",
-                          "market":  "A",
-                          "price":  6.34,
-                          "prevClose":  6.34,
-                          "change":  0,
-                          "changePct":  0,
-                          "currency":  "CNY",
-                          "asOf":  "2026-12-21",
-                          "varieties":  [
-                                            "coking-coal"
-                                        ]
-                      }
-                  ]
+  "generatedAt": "2026-12-21T06:30:26",
+  "source": "新浪财经实时行情（A股：hq.sinajs.cn；港股同源）",
+  "companies": [
+    {
+      "id": "zijin",
+      "name": "紫金矿业",
+      "code": "sh601899",
+      "market": "A",
+      "price": 24.82,
+      "prevClose": 25.04,
+      "change": -0.22,
+      "changePct": -0.88,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cu",
+        "au",
+        "intl-copper",
+        "lme-cu",
+        "comex-cu",
+        "comex-au"
+      ]
+    },
+    {
+      "id": "jxty",
+      "name": "江西铜业",
+      "code": "sh600362",
+      "market": "A",
+      "price": 29.53,
+      "prevClose": 29.48,
+      "change": 0.05,
+      "changePct": 0.17,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cu",
+        "intl-copper",
+        "lme-cu",
+        "comex-cu",
+        "selenium"
+      ]
+    },
+    {
+      "id": "tlxy",
+      "name": "铜陵有色",
+      "code": "sz000630",
+      "market": "A",
+      "price": 4.44,
+      "prevClose": 4.46,
+      "change": -0.02,
+      "changePct": -0.45,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cu",
+        "lme-cu",
+        "selenium"
+      ]
+    },
+    {
+      "id": "ynxy",
+      "name": "云南铜业",
+      "code": "sz000878",
+      "market": "A",
+      "price": 12.63,
+      "prevClose": 12.65,
+      "change": -0.02,
+      "changePct": -0.16,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cu",
+        "lme-cu",
+        "selenium"
+      ]
+    },
+    {
+      "id": "lymy",
+      "name": "洛阳钼业",
+      "code": "sh603993",
+      "market": "A",
+      "price": 12.56,
+      "prevClose": 12.53,
+      "change": 0.03,
+      "changePct": 0.24,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cu",
+        "moly-conc",
+        "cobalt",
+        "lme-cu",
+        "comex-cu",
+        "rhenium"
+      ]
+    },
+    {
+      "id": "zgly",
+      "name": "中国铝业",
+      "code": "sh601600",
+      "market": "A",
+      "price": 7.73,
+      "prevClose": 7.84,
+      "change": -0.11,
+      "changePct": -1.4,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "al",
+        "alumina",
+        "gallium",
+        "lme-al"
+      ]
+    },
+    {
+      "id": "ylgf",
+      "name": "云铝股份",
+      "code": "sz000807",
+      "market": "A",
+      "price": 20.17,
+      "prevClose": 20.22,
+      "change": -0.05,
+      "changePct": -0.25,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "al",
+        "lme-al"
+      ]
+    },
+    {
+      "id": "tsly",
+      "name": "天山铝业",
+      "code": "sz002532",
+      "market": "A",
+      "price": 10.32,
+      "prevClose": 10.35,
+      "change": -0.03,
+      "changePct": -0.29,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "al"
+      ]
+    },
+    {
+      "id": "shgf",
+      "name": "神火股份",
+      "code": "sz000933",
+      "market": "A",
+      "price": 21.25,
+      "prevClose": 21.49,
+      "change": -0.24,
+      "changePct": -1.12,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "al"
+      ]
+    },
+    {
+      "id": "chxz",
+      "name": "驰宏锌锗",
+      "code": "sh600497",
+      "market": "A",
+      "price": 6.86,
+      "prevClose": 6.86,
+      "change": 0.0,
+      "changePct": 0.0,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "pb",
+        "zn",
+        "cadmium",
+        "germanium",
+        "lme-pb",
+        "lme-zn"
+      ]
+    },
+    {
+      "id": "zjln",
+      "name": "中金岭南",
+      "code": "sz000060",
+      "market": "A",
+      "price": 4.69,
+      "prevClose": 4.68,
+      "change": 0.01,
+      "changePct": 0.21,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "pb",
+        "zn",
+        "lme-pb",
+        "lme-zn"
+      ]
+    },
+    {
+      "id": "xkyy",
+      "name": "西部矿业",
+      "code": "sh601168",
+      "market": "A",
+      "price": 25.88,
+      "prevClose": 25.75,
+      "change": 0.13,
+      "changePct": 0.5,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "pb",
+        "zn",
+        "lme-pb",
+        "lme-zn"
+      ]
+    },
+    {
+      "id": "xygf",
+      "name": "锡业股份",
+      "code": "sz000960",
+      "market": "A",
+      "price": 21.25,
+      "prevClose": 21.24,
+      "change": 0.01,
+      "changePct": 0.05,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "sn",
+        "lme-sn"
+      ]
+    },
+    {
+      "id": "hxsy",
+      "name": "华锡有色",
+      "code": "sh600301",
+      "market": "A",
+      "price": 44.92,
+      "prevClose": 44.9,
+      "change": 0.02,
+      "changePct": 0.04,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "sn",
+        "antimony"
+      ]
+    },
+    {
+      "id": "hygy",
+      "name": "华友钴业",
+      "code": "sh603799",
+      "market": "A",
+      "price": 33.9,
+      "prevClose": 33.5,
+      "change": 0.4,
+      "changePct": 1.19,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cobalt",
+        "ni",
+        "lme-ni"
+      ]
+    },
+    {
+      "id": "hrky",
+      "name": "寒锐钴业",
+      "code": "sz300618",
+      "market": "A",
+      "price": 23.12,
+      "prevClose": 22.71,
+      "change": 0.41,
+      "changePct": 1.81,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cobalt"
+      ]
+    },
+    {
+      "id": "tygy",
+      "name": "腾远钴业",
+      "code": "sz301219",
+      "market": "A",
+      "price": 31.63,
+      "prevClose": 31.22,
+      "change": 0.41,
+      "changePct": 1.31,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cobalt"
+      ]
+    },
+    {
+      "id": "sdhj",
+      "name": "山东黄金",
+      "code": "sh600547",
+      "market": "A",
+      "price": 24.19,
+      "prevClose": 25.05,
+      "change": -0.86,
+      "changePct": -3.43,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "au",
+        "comex-au"
+      ]
+    },
+    {
+      "id": "zjhj",
+      "name": "中金黄金",
+      "code": "sh600489",
+      "market": "A",
+      "price": 19.28,
+      "prevClose": 19.44,
+      "change": -0.16,
+      "changePct": -0.82,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "au",
+        "comex-au"
+      ]
+    },
+    {
+      "id": "cfg",
+      "name": "赤峰黄金",
+      "code": "sh600988",
+      "market": "A",
+      "price": 35.89,
+      "prevClose": 39.11,
+      "change": -3.22,
+      "changePct": -8.23,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "au",
+        "comex-au"
+      ]
+    },
+    {
+      "id": "sdzy",
+      "name": "盛达资源",
+      "code": "sz000603",
+      "market": "A",
+      "price": 27.51,
+      "prevClose": 28.01,
+      "change": -0.5,
+      "changePct": -1.79,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "ag",
+        "comex-ag"
+      ]
+    },
+    {
+      "id": "byys",
+      "name": "白银有色",
+      "code": "sh601212",
+      "market": "A",
+      "price": 4.45,
+      "prevClose": 4.43,
+      "change": 0.02,
+      "changePct": 0.45,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "ag",
+        "comex-ag"
+      ]
+    },
+    {
+      "id": "hnhj",
+      "name": "湖南黄金",
+      "code": "sz002155",
+      "market": "A",
+      "price": 17.97,
+      "prevClose": 18.22,
+      "change": -0.25,
+      "changePct": -1.37,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "antimony",
+        "au"
+      ]
+    },
+    {
+      "id": "tqly",
+      "name": "天齐锂业",
+      "code": "sz002466",
+      "market": "A",
+      "price": 32.96,
+      "prevClose": 32.55,
+      "change": 0.41,
+      "changePct": 1.26,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "lithium-carbonate",
+        "lithium-hydroxide"
+      ]
+    },
+    {
+      "id": "gfly",
+      "name": "赣锋锂业",
+      "code": "sz002460",
+      "market": "A",
+      "price": 34.27,
+      "prevClose": 33.64,
+      "change": 0.63,
+      "changePct": 1.87,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "lithium-carbonate",
+        "lithium-hydroxide"
+      ]
+    },
+    {
+      "id": "yhg",
+      "name": "盐湖股份",
+      "code": "sz000792",
+      "market": "A",
+      "price": 23.78,
+      "prevClose": 23.99,
+      "change": -0.21,
+      "changePct": -0.88,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "lithium-carbonate",
+        "potash"
+      ]
+    },
+    {
+      "id": "zgky",
+      "name": "藏格矿业",
+      "code": "sz000408",
+      "market": "A",
+      "price": 62.22,
+      "prevClose": 62.21,
+      "change": 0.01,
+      "changePct": 0.02,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "lithium-carbonate",
+        "potash"
+      ]
+    },
+    {
+      "id": "yxcl",
+      "name": "永兴材料",
+      "code": "sz002756",
+      "market": "A",
+      "price": 33.15,
+      "prevClose": 32.76,
+      "change": 0.39,
+      "changePct": 1.19,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "lithium-carbonate"
+      ]
+    },
+    {
+      "id": "zkzy",
+      "name": "中矿资源",
+      "code": "sz002738",
+      "market": "A",
+      "price": 33.28,
+      "prevClose": 33.21,
+      "change": 0.07,
+      "changePct": 0.21,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "lithium-carbonate"
+      ]
+    },
+    {
+      "id": "zyjt",
+      "name": "株冶集团",
+      "code": "sh600961",
+      "market": "A",
+      "price": 16.03,
+      "prevClose": 16.13,
+      "change": -0.1,
+      "changePct": -0.62,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "bismuth",
+        "cadmium",
+        "indium",
+        "tellurium",
+        "selenium"
+      ]
+    },
+    {
+      "id": "yny",
+      "name": "云南锗业",
+      "code": "sz002428",
+      "market": "A",
+      "price": 71.24,
+      "prevClose": 69.19,
+      "change": 2.05,
+      "changePct": 2.96,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "germanium",
+        "gallium",
+        "indium"
+      ]
+    },
+    {
+      "id": "btgf",
+      "name": "宝钛股份",
+      "code": "sh600456",
+      "market": "A",
+      "price": 23.7,
+      "prevClose": 22.99,
+      "change": 0.71,
+      "changePct": 3.09,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "titanium-sponge"
+      ]
+    },
+    {
+      "id": "lbjt",
+      "name": "龙佰集团",
+      "code": "sz002601",
+      "market": "A",
+      "price": 14.48,
+      "prevClose": 14.03,
+      "change": 0.45,
+      "changePct": 3.21,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "titanium-sponge"
+      ]
+    },
+    {
+      "id": "zgt",
+      "name": "中钢天源",
+      "code": "sz002057",
+      "market": "A",
+      "price": 7.26,
+      "prevClose": 7.2,
+      "change": 0.06,
+      "changePct": 0.83,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "mn-si",
+        "electrolytic-mn"
+      ]
+    },
+    {
+      "id": "xtdh",
+      "name": "湘潭电化",
+      "code": "sz002125",
+      "market": "A",
+      "price": 10.26,
+      "prevClose": 10.14,
+      "change": 0.12,
+      "changePct": 1.18,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "electrolytic-mn"
+      ]
+    },
+    {
+      "id": "hsgy",
+      "name": "合盛硅业",
+      "code": "sh603260",
+      "market": "A",
+      "price": 26.86,
+      "prevClose": 26.22,
+      "change": 0.64,
+      "changePct": 2.44,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "industrial-silicon",
+        "silicon-metal",
+        "ferrosilicon"
+      ]
+    },
+    {
+      "id": "egds",
+      "name": "鄂尔多斯",
+      "code": "sh600295",
+      "market": "A",
+      "price": 14.76,
+      "prevClose": 14.89,
+      "change": -0.13,
+      "changePct": -0.87,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "ferrosilicon",
+        "mn-si"
+      ]
+    },
+    {
+      "id": "zwgx",
+      "name": "中钨高新",
+      "code": "sz000657",
+      "market": "A",
+      "price": 36.78,
+      "prevClose": 35.98,
+      "change": 0.8,
+      "changePct": 2.22,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "tungsten-conc",
+        "apt"
+      ]
+    },
+    {
+      "id": "xmwy",
+      "name": "厦门钨业",
+      "code": "sh600549",
+      "market": "A",
+      "price": 34.79,
+      "prevClose": 33.9,
+      "change": 0.89,
+      "changePct": 2.63,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "tungsten-conc",
+        "apt"
+      ]
+    },
+    {
+      "id": "zyw",
+      "name": "章源钨业",
+      "code": "sz002378",
+      "market": "A",
+      "price": 16.02,
+      "prevClose": 15.84,
+      "change": 0.18,
+      "changePct": 1.14,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "tungsten-conc"
+      ]
+    },
+    {
+      "id": "jm",
+      "name": "金钼股份",
+      "code": "sh601958",
+      "market": "A",
+      "price": 16.68,
+      "prevClose": 16.35,
+      "change": 0.33,
+      "changePct": 2.02,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "moly-conc",
+        "rhenium"
+      ]
+    },
+    {
+      "id": "jszy",
+      "name": "金石资源",
+      "code": "sh603505",
+      "market": "A",
+      "price": 11.03,
+      "prevClose": 10.99,
+      "change": 0.04,
+      "changePct": 0.36,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "fluorite"
+      ]
+    },
+    {
+      "id": "yhgf",
+      "name": "永和股份",
+      "code": "sh605020",
+      "market": "A",
+      "price": 29.39,
+      "prevClose": 29.16,
+      "change": 0.23,
+      "changePct": 0.79,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "fluorite"
+      ]
+    },
+    {
+      "id": "yth",
+      "name": "云天化",
+      "code": "sh600096",
+      "market": "A",
+      "price": 27.23,
+      "prevClose": 27.12,
+      "change": 0.11,
+      "changePct": 0.41,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "phosphate-rock"
+      ]
+    },
+    {
+      "id": "xfg",
+      "name": "兴发集团",
+      "code": "sh600141",
+      "market": "A",
+      "price": 21.14,
+      "prevClose": 21.05,
+      "change": 0.09,
+      "changePct": 0.43,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "phosphate-rock"
+      ]
+    },
+    {
+      "id": "chgf",
+      "name": "川恒股份",
+      "code": "sz002895",
+      "market": "A",
+      "price": 33.04,
+      "prevClose": 33.56,
+      "change": -0.52,
+      "changePct": -1.55,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "phosphate-rock"
+      ]
+    },
+    {
+      "id": "jcx",
+      "name": "金诚信",
+      "code": "sh603979",
+      "market": "A",
+      "price": 47.15,
+      "prevClose": 46.95,
+      "change": 0.2,
+      "changePct": 0.43,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cu",
+        "iron-ore",
+        "phosphate-rock"
+      ]
+    },
+    {
+      "id": "hczy",
+      "name": "河钢资源",
+      "code": "sz000923",
+      "market": "A",
+      "price": 13.14,
+      "prevClose": 13.22,
+      "change": -0.08,
+      "changePct": -0.61,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "iron-ore",
+        "vanadium"
+      ]
+    },
+    {
+      "id": "hnky",
+      "name": "海南矿业",
+      "code": "sh601969",
+      "market": "A",
+      "price": 7.18,
+      "prevClose": 7.28,
+      "change": -0.1,
+      "changePct": -1.37,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "iron-ore"
+      ]
+    },
+    {
+      "id": "dzky",
+      "name": "大中矿业",
+      "code": "sz001203",
+      "market": "A",
+      "price": 16.35,
+      "prevClose": 16.08,
+      "change": 0.27,
+      "changePct": 1.68,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "iron-ore"
+      ]
+    },
+    {
+      "id": "jlky",
+      "name": "金岭矿业",
+      "code": "sz000655",
+      "market": "A",
+      "price": 5.76,
+      "prevClose": 5.66,
+      "change": 0.1,
+      "changePct": 1.77,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "iron-ore"
+      ]
+    },
+    {
+      "id": "twgf",
+      "name": "通威股份",
+      "code": "sh600438",
+      "market": "A",
+      "price": 11.97,
+      "prevClose": 11.8,
+      "change": 0.17,
+      "changePct": 1.44,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "polysilicon"
+      ]
+    },
+    {
+      "id": "dqny",
+      "name": "大全能源",
+      "code": "sh688303",
+      "market": "A",
+      "price": 17.59,
+      "prevClose": 17.1,
+      "change": 0.49,
+      "changePct": 2.87,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "polysilicon"
+      ]
+    },
+    {
+      "id": "tbdg",
+      "name": "特变电工",
+      "code": "sh600089",
+      "market": "A",
+      "price": 18.23,
+      "prevClose": 18.15,
+      "change": 0.08,
+      "changePct": 0.44,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "polysilicon"
+      ]
+    },
+    {
+      "id": "bwmy",
+      "name": "宝武镁业",
+      "code": "sz002182",
+      "market": "A",
+      "price": 10.71,
+      "prevClose": 10.24,
+      "change": 0.47,
+      "changePct": 4.59,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "magnesium"
+      ]
+    },
+    {
+      "id": "zghq",
+      "name": "中国宏桥",
+      "code": "hk01378",
+      "market": "HK",
+      "price": 17.02,
+      "prevClose": 17.15,
+      "change": -0.13,
+      "changePct": -0.76,
+      "currency": "HKD",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "al",
+        "lme-al"
+      ]
+    },
+    {
+      "id": "wku",
+      "name": "五矿资源",
+      "code": "hk01208",
+      "market": "HK",
+      "price": 5.73,
+      "prevClose": 5.9,
+      "change": -0.16,
+      "changePct": -2.8,
+      "currency": "HKD",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "cu",
+        "lme-cu"
+      ]
+    },
+    {
+      "id": "zjhk",
+      "name": "紫金矿业H",
+      "code": "hk02899",
+      "market": "HK",
+      "price": 24.6,
+      "prevClose": 25.04,
+      "change": -0.44,
+      "changePct": -1.76,
+      "currency": "HKD",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "au",
+        "cu",
+        "comex-au",
+        "comex-cu"
+      ]
+    },
+    {
+      "id": "zjhkg",
+      "name": "招金矿业",
+      "code": "hk01818",
+      "market": "HK",
+      "price": 15.39,
+      "prevClose": 15.9,
+      "change": -0.51,
+      "changePct": -3.21,
+      "currency": "HKD",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "au",
+        "comex-au"
+      ]
+    },
+    {
+      "id": "bfxt",
+      "name": "北方稀土",
+      "code": "sh600111",
+      "market": "A",
+      "price": 33.36,
+      "prevClose": 32.87,
+      "change": 0.49,
+      "changePct": 1.49,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "pr-nd-oxide",
+        "dy-oxide"
+      ]
+    },
+    {
+      "id": "zgxt",
+      "name": "中国稀土",
+      "code": "sz000831",
+      "market": "A",
+      "price": 43.8,
+      "prevClose": 43.25,
+      "change": 0.55,
+      "changePct": 1.27,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "dy-oxide",
+        "pr-nd-oxide"
+      ]
+    },
+    {
+      "id": "shzy",
+      "name": "盛和资源",
+      "code": "sh600392",
+      "market": "A",
+      "price": 14.47,
+      "prevClose": 14.1,
+      "change": 0.37,
+      "changePct": 2.62,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "pr-nd-oxide",
+        "dy-oxide",
+        "zirconium"
+      ]
+    },
+    {
+      "id": "pgft",
+      "name": "攀钢钒钛",
+      "code": "sz000629",
+      "market": "A",
+      "price": 2.5,
+      "prevClose": 2.49,
+      "change": 0.01,
+      "changePct": 0.4,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "vanadium",
+        "titanium-sponge"
+      ]
+    },
+    {
+      "id": "gyby",
+      "name": "贵研铂业",
+      "code": "sh600459",
+      "market": "A",
+      "price": 15.07,
+      "prevClose": 14.96,
+      "change": 0.11,
+      "changePct": 0.74,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "pt",
+        "pd",
+        "rh",
+        "ru",
+        "ir"
+      ]
+    },
+    {
+      "id": "dfgy",
+      "name": "东方锆业",
+      "code": "sz002167",
+      "market": "A",
+      "price": 11.93,
+      "prevClose": 11.77,
+      "change": 0.16,
+      "changePct": 1.36,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "zirconium"
+      ]
+    },
+    {
+      "id": "dfty",
+      "name": "东方钽业",
+      "code": "sz000962",
+      "market": "A",
+      "price": 34.74,
+      "prevClose": 34.7,
+      "change": 0.04,
+      "changePct": 0.12,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "niobium",
+        "beryllium"
+      ]
+    },
+    {
+      "id": "yjgj",
+      "name": "亚钾国际",
+      "code": "sz000893",
+      "market": "A",
+      "price": 32.11,
+      "prevClose": 32.6,
+      "change": -0.49,
+      "changePct": -1.5,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "potash"
+      ]
+    },
+    {
+      "id": "yxyy",
+      "name": "远兴能源",
+      "code": "sz000683",
+      "market": "A",
+      "price": 6.5,
+      "prevClose": 6.56,
+      "change": -0.06,
+      "changePct": -0.91,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "soda-ash"
+      ]
+    },
+    {
+      "id": "sxjm",
+      "name": "山西焦煤",
+      "code": "sz000983",
+      "market": "A",
+      "price": 6.33,
+      "prevClose": 6.34,
+      "change": -0.01,
+      "changePct": -0.16,
+      "currency": "CNY",
+      "asOf": "2026-12-21",
+      "varieties": [
+        "coking-coal"
+      ]
+    }
+  ]
 }
