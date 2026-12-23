@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:58:14",
+  "generatedAt": "2026-12-23T17:13:12",
   "tradeDate": "2026-12-24",
   "count": 20,
   "note": "分时数据为新浪期货「主力合约连续」，与站内现货/交易所日线口径不同，仅用于日内走势参考。",
@@ -11,8 +11,8 @@
       "unit": "元/克",
       "date": "2026-12-24",
       "prevClose": 778.56,
-      "count": 117,
-      "kb": 6.1
+      "count": 252,
+      "kb": 12.9
     },
     "ag-sge-td": {
       "file": "ag-sge-td.json",
@@ -21,8 +21,8 @@
       "unit": "元/千克",
       "date": "2026-12-24",
       "prevClose": 9821.0,
-      "count": 118,
-      "kb": 6.2
+      "count": 253,
+      "kb": 13.0
     },
     "cu-shfe-cathode": {
       "file": "cu-shfe-cathode.json",
@@ -31,8 +31,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 90850.0,
-      "count": 117,
-      "kb": 6.2
+      "count": 241,
+      "kb": 12.7
     },
     "al-shfe-a00": {
       "file": "al-shfe-a00.json",
@@ -41,8 +41,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 18765.0,
-      "count": 118,
-      "kb": 6.3
+      "count": 240,
+      "kb": 12.6
     },
     "pb-shfe-1": {
       "file": "pb-shfe-1.json",
@@ -51,8 +51,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 15460.0,
-      "count": 117,
-      "kb": 6.2
+      "count": 231,
+      "kb": 12.1
     },
     "zn-shfe-0": {
       "file": "zn-shfe-0.json",
@@ -61,8 +61,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 23805.0,
-      "count": 117,
-      "kb": 6.2
+      "count": 240,
+      "kb": 12.6
     },
     "ni-shfe-1": {
       "file": "ni-shfe-1.json",
@@ -71,8 +71,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 112790.0,
-      "count": 117,
-      "kb": 6.4
+      "count": 241,
+      "kb": 12.9
     },
     "sn-shfe-1": {
       "file": "sn-shfe-1.json",
@@ -81,8 +81,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 317800.0,
-      "count": 118,
-      "kb": 6.4
+      "count": 241,
+      "kb": 12.9
     },
     "intl-copper-sina-main": {
       "file": "intl-copper-sina-main.json",
@@ -91,8 +91,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 84470.0,
-      "count": 116,
-      "kb": 6.2
+      "count": 223,
+      "kb": 11.7
     },
     "iron-ore-sina-main": {
       "file": "iron-ore-sina-main.json",
@@ -101,8 +101,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 621.5,
-      "count": 118,
-      "kb": 6.1
+      "count": 120,
+      "kb": 6.2
     },
     "lithium-carbonate-sina-main": {
       "file": "lithium-carbonate-sina-main.json",
@@ -141,8 +141,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 2647.0,
-      "count": 119,
-      "kb": 6.2
+      "count": 241,
+      "kb": 12.4
     },
     "ferrosilicon-sina-main": {
       "file": "ferrosilicon-sina-main.json",
@@ -191,8 +191,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 1395.0,
-      "count": 118,
-      "kb": 6.2
+      "count": 121,
+      "kb": 6.3
     },
     "soda-ash-sina-main": {
       "file": "soda-ash-sina-main.json",
@@ -201,8 +201,8 @@
       "unit": "元/吨",
       "date": "2026-12-24",
       "prevClose": 1032.0,
-      "count": 118,
-      "kb": 6.2
+      "count": 121,
+      "kb": 6.3
     }
   }
 }

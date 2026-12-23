@@ -1267,5 +1267,142 @@
       }
     ],
     "varieties": 62
+  },
+  {
+    "ranAt": "2026-12-23T17:12:49+00:00",
+    "dataAsOf": "2026-12-23",
+    "demoSeries": [],
+    "realSeries": [
+      "iron-ore-sina-main",
+      "ferrosilicon-sina-main",
+      "mn-si-sina-main",
+      "coking-coal-sina-main",
+      "alumina-sina-main",
+      "intl-copper-sina-main",
+      "comex-cu-sina-global",
+      "pt-sina-main",
+      "pd-sina-main",
+      "comex-au-sina-global",
+      "comex-ag-sina-global",
+      "lithium-carbonate-sina-main",
+      "industrial-silicon-sina-main",
+      "polysilicon-sina-main",
+      "soda-ash-sina-main",
+      "lme-cu-westmetall",
+      "lme-al-westmetall",
+      "lme-zn-westmetall",
+      "lme-pb-westmetall",
+      "lme-ni-westmetall",
+      "lme-sn-westmetall",
+      "cu-shfe-cathode",
+      "al-shfe-a00",
+      "pb-shfe-1",
+      "zn-shfe-0",
+      "ni-shfe-1",
+      "sn-shfe-1",
+      "au-sge-9999",
+      "ag-sge-td",
+      "cr-cnmn",
+      "vanadium-cnmn",
+      "cobalt-cnmn",
+      "antimony-cnmn",
+      "magnesium-cnmn",
+      "bismuth-cnmn",
+      "indium-cnmn",
+      "gallium-cnmn",
+      "cadmium-cnmn",
+      "tellurium-cnmn",
+      "germanium-cnmn",
+      "selenium-cnmn",
+      "rhenium-cnmn",
+      "titanium-sponge-cnmn",
+      "electrolytic-mn-cnmn",
+      "silicon-metal-cnmn",
+      "rh-cnmn",
+      "ru-cnmn",
+      "ir-cnmn",
+      "lithium-hydroxide-cnmn",
+      "zirconium-cnmn",
+      "niobium-cnmn",
+      "beryllium-cnmn",
+      "tungsten-conc-kekuang",
+      "apt-kekuang",
+      "moly-conc-kekuang",
+      "pr-nd-oxide-100ppi",
+      "dy-oxide-100ppi",
+      "fluorite-100ppi",
+      "phosphate-rock-100ppi",
+      "sulfur-100ppi",
+      "potash-100ppi",
+      "boric-acid-100ppi",
+      "cu-ccmn",
+      "al-ccmn",
+      "pb-ccmn",
+      "zn-ccmn",
+      "ni-ccmn",
+      "sn-ccmn",
+      "ferrosilicon-czce-main",
+      "mn-si-czce-main",
+      "soda-ash-czce-main",
+      "pt-cnmn",
+      "pd-cnmn",
+      "lithium-carbonate-cnmn",
+      "tungsten-conc-100ppi",
+      "vanadium-v2o5-100ppi"
+    ],
+    "steps": [
+      {
+        "seriesId": "cu-shfe-cathode",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "al-shfe-a00",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "pb-shfe-1",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "zn-shfe-0",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "ni-shfe-1",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "sn-shfe-1",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "au-sge-9999",
+        "added": 0,
+        "status": "noop"
+      },
+      {
+        "seriesId": "ag-sge-td",
+        "added": 0,
+        "status": "noop"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T17:19:48",
+    "series": 76,
+    "dataAsOf": "2026-12-23",
+    "varieties": 62,
+    "missing": [
+      {
+        "variety": "石墨",
+        "reason": "科矿网未找到 鳞片石墨"
+      }
+    ]
   }
 ]
