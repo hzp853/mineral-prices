@@ -1,92 +1,92 @@
 [
   {
-    "name": "上海期货交易所",
-    "type": "exchange",
     "id": "shfe",
-    "trust": "A",
     "freq": "daily",
+    "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。",
     "url": "https://www.shfe.com.cn/",
-    "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。"
+    "name": "上海期货交易所",
+    "trust": "A",
+    "type": "exchange"
   },
   {
-    "name": "上海黄金交易所",
-    "type": "exchange",
     "id": "sge",
-    "trust": "A",
     "freq": "daily",
+    "note": "交易所官方每日行情。",
     "url": "https://www.sge.com.cn/",
-    "note": "交易所官方每日行情。"
-  },
-  {
-    "name": "郑州商品交易所",
-    "type": "exchange",
-    "id": "czce",
+    "name": "上海黄金交易所",
     "trust": "A",
+    "type": "exchange"
+  },
+  {
+    "id": "czce",
     "freq": "daily",
+    "note": "交易所官方每日行情文件，按最大持仓量选取主力合约收盘价。",
     "url": "http://www.czce.com.cn/",
-    "note": "交易所官方每日行情文件，按最大持仓量选取主力合约收盘价。"
+    "name": "郑州商品交易所",
+    "trust": "A",
+    "type": "exchange"
   },
   {
-    "name": "新浪财经",
-    "type": "media",
     "id": "sina",
-    "trust": "B",
     "freq": "daily",
+    "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。",
     "url": "https://finance.sina.com.cn/futures/",
-    "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。"
+    "name": "新浪财经",
+    "trust": "B",
+    "type": "media"
   },
   {
-    "name": "新浪外盘期货",
-    "type": "media",
     "id": "sina-global",
-    "trust": "B",
     "freq": "daily",
+    "note": "COMEX 国际期货日线，美元/盎司或美分/磅，用于内外盘比价。",
     "url": "https://finance.sina.com.cn/futures/",
-    "note": "COMEX 国际期货日线，美元/盎司或美分/磅，用于内外盘比价。"
+    "name": "新浪外盘期货",
+    "trust": "B",
+    "type": "media"
   },
   {
-    "name": "中国有色网",
-    "type": "media",
     "id": "cnmn",
-    "trust": "B",
     "freq": "daily",
+    "note": "上海金属现货报价（小金属、稀贵金属、钴锂），每日更新，取区间中间值。",
     "url": "https://www.cnmn.com.cn/",
-    "note": "上海金属现货报价（小金属、稀贵金属、钴锂），每日更新，取区间中间值。"
+    "name": "中国有色网",
+    "trust": "B",
+    "type": "media"
   },
   {
-    "name": "长江有色现货",
-    "type": "media",
     "id": "ccmn",
-    "trust": "B",
     "freq": "daily",
+    "note": "长江有色金属现货市场每日均价（通过中国有色网专栏同步），含税现货口径。",
     "url": "https://www.cnmn.com.cn/ShowNewsList.aspx?id=95410",
-    "note": "长江有色金属现货市场每日均价（通过中国有色网专栏同步），含税现货口径。"
+    "name": "长江有色现货",
+    "trust": "B",
+    "type": "media"
   },
   {
-    "name": "科矿网",
-    "type": "media",
     "id": "kekuang",
-    "trust": "B",
     "freq": "irregular",
+    "note": "稀土与非金属矿报价，不定期更新（偏周更）。",
     "url": "http://www.kekuang.cn/",
-    "note": "稀土与非金属矿报价，不定期更新（偏周更）。"
+    "name": "科矿网",
+    "trust": "B",
+    "type": "media"
   },
   {
-    "name": "Westmetall（LME 镜像）",
-    "type": "media",
     "id": "westmetall",
-    "trust": "B",
     "freq": "daily",
+    "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。",
     "url": "https://www.westmetall.com/en/markdaten.php",
-    "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。"
+    "name": "Westmetall（LME 镜像）",
+    "trust": "B",
+    "type": "media"
   },
   {
-    "name": "生意社（100ppi）",
-    "type": "media",
     "id": "100ppi",
-    "trust": "B",
     "freq": "daily",
+    "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价（dlist 历史 + rawmex 实时基准）。",
     "url": "https://www.100ppi.com/",
-    "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价（dlist 历史 + rawmex 实时基准）。"
+    "name": "生意社（100ppi）",
+    "trust": "B",
+    "type": "media"
   }
 ]

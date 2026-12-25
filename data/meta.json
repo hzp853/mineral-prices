@@ -1,10 +1,10 @@
 {
-  "countVariety": 62,
-  "countSeries": 76,
+  "siteName": "矿产地质行情台",
   "demoData": false,
   "version": "3.7.0",
-  "siteName": "矿产地质行情台",
-  "dataAsOf": "2026-12-24",
-  "disclaimer": "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。",
-  "generatedAt": "2026-12-24T17:21:07"
+  "countSeries": 76,
+  "generatedAt": "2026-12-25T14:58:48",
+  "dataAsOf": "2026-12-25",
+  "countVariety": 62,
+  "disclaimer": "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。"
 }
