@@ -1,92 +1,92 @@
 [
   {
+    "type": "exchange",
     "trust": "A",
     "note": "交易所官方日行情，收盘价/结算价，主力合约按持仓量滚动选取。",
-    "freq": "daily",
-    "id": "shfe",
-    "type": "exchange",
     "url": "https://www.shfe.com.cn/",
-    "name": "上海期货交易所"
+    "name": "上海期货交易所",
+    "id": "shfe",
+    "freq": "daily"
   },
   {
+    "type": "exchange",
     "trust": "A",
     "note": "交易所官方每日行情。",
-    "freq": "daily",
-    "id": "sge",
-    "type": "exchange",
     "url": "https://www.sge.com.cn/",
-    "name": "上海黄金交易所"
+    "name": "上海黄金交易所",
+    "id": "sge",
+    "freq": "daily"
   },
   {
+    "type": "exchange",
     "trust": "A",
     "note": "交易所官方每日行情文件，按最大持仓量选取主力合约收盘价。",
-    "freq": "daily",
-    "id": "czce",
-    "type": "exchange",
     "url": "http://www.czce.com.cn/",
-    "name": "郑州商品交易所"
+    "name": "郑州商品交易所",
+    "id": "czce",
+    "freq": "daily"
   },
   {
+    "type": "media",
     "trust": "B",
     "note": "国内期货主力连续日线，转载自交易所行情，用于无官方接口的品种。",
-    "freq": "daily",
-    "id": "sina",
-    "type": "media",
     "url": "https://finance.sina.com.cn/futures/",
-    "name": "新浪财经"
+    "name": "新浪财经",
+    "id": "sina",
+    "freq": "daily"
   },
   {
+    "type": "media",
     "trust": "B",
     "note": "COMEX 国际期货日线，美元/盎司或美分/磅，用于内外盘比价。",
-    "freq": "daily",
-    "id": "sina-global",
-    "type": "media",
     "url": "https://finance.sina.com.cn/futures/",
-    "name": "新浪外盘期货"
+    "name": "新浪外盘期货",
+    "id": "sina-global",
+    "freq": "daily"
   },
   {
+    "type": "media",
     "trust": "B",
     "note": "上海金属现货报价（小金属、稀贵金属、钴锂），每日更新，取区间中间值。",
-    "freq": "daily",
-    "id": "cnmn",
-    "type": "media",
     "url": "https://www.cnmn.com.cn/",
-    "name": "中国有色网"
+    "name": "中国有色网",
+    "id": "cnmn",
+    "freq": "daily"
   },
   {
+    "type": "media",
     "trust": "B",
     "note": "长江有色金属现货市场每日均价（通过中国有色网专栏同步），含税现货口径。",
-    "freq": "daily",
-    "id": "ccmn",
-    "type": "media",
     "url": "https://www.cnmn.com.cn/ShowNewsList.aspx?id=95410",
-    "name": "长江有色现货"
+    "name": "长江有色现货",
+    "id": "ccmn",
+    "freq": "daily"
   },
   {
+    "type": "media",
     "trust": "B",
     "note": "稀土与非金属矿报价，不定期更新（偏周更）。",
-    "freq": "irregular",
-    "id": "kekuang",
-    "type": "media",
     "url": "http://www.kekuang.cn/",
-    "name": "科矿网"
+    "name": "科矿网",
+    "id": "kekuang",
+    "freq": "irregular"
   },
   {
+    "type": "media",
     "trust": "B",
     "note": "LME 官方现货结算价与库存的免费镜像，美元/吨，含约一年历史。",
-    "freq": "daily",
-    "id": "westmetall",
-    "type": "media",
     "url": "https://www.westmetall.com/en/markdaten.php",
-    "name": "Westmetall（LME 镜像）"
+    "name": "Westmetall（LME 镜像）",
+    "id": "westmetall",
+    "freq": "daily"
   },
   {
+    "type": "media",
     "trust": "B",
     "note": "生意社基准价：基于撮合报价与价格模型生成的交易指导价，非交易所结算价（dlist 历史 + rawmex 实时基准）。",
-    "freq": "daily",
-    "id": "100ppi",
-    "type": "media",
     "url": "https://www.100ppi.com/",
-    "name": "生意社（100ppi）"
+    "name": "生意社（100ppi）",
+    "id": "100ppi",
+    "freq": "daily"
   }
 ]
