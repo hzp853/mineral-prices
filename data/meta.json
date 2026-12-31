@@ -1,10 +1,10 @@
 {
-  "dataAsOf": "2026-12-31",
-  "countVariety": 59,
-  "disclaimer": "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。",
-  "siteName": "矿产地质行情台",
-  "generatedAt": "2026-12-31T15:29:31",
+  "generatedAt": "2026-12-31T17:57:59",
   "countSeries": 72,
+  "countVariety": 59,
   "demoData": false,
-  "version": "3.7.0"
+  "version": "3.7.0",
+  "dataAsOf": "2026-12-31",
+  "disclaimer": "价格口径以各来源为准，本站仅做汇总展示，不构成任何交易或投资建议。",
+  "siteName": "矿产地质行情台"
 }
